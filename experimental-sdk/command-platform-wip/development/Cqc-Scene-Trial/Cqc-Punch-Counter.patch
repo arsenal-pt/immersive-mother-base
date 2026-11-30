@@ -1,0 +1,226 @@
+--- a/core/GameDir/mod/nlab/NativeCqcTraining.lua
++++ b/core/GameDir/mod/nlab/NativeCqcTraining.lua
+@@ -1,5 +1,5 @@
+ -- Ambient native CQC rehearsal. No player/camera/pad calls, attacks, spawns or forced realization.
+-local M={version="0.3.0-scene-cycles"}
++local M={version="0.3.0-scene-counter"}
+ function M.Create(core,world,layout,soldiers,proof)
+  local root=InfCore.paths.mod.."nlab/"
+  local policy=assert(loadfile(root.."CqcRosterPolicy.lua"))()
+@@ -24,6 +24,15 @@
+  local punchStart={x=0.4806535840034485,y=0.0004494786262512207,z=0.8024905920028687}
+  local punchEnd={initiator={x=-0.20328252017498016,y=-0.0012041329173371196,z=0.11174553632736206},
+   receiver={x=1.0854811668395996,y=0.005964398384094238,z=1.3630176782608032}}
++ -- The opening and reply share both actors' decoded pose and the scene origin at frame 2157.
++ scenePaths.punch_counter=scenePaths.punch
++ local replyPaths={
++  initiator="/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_p51_010040_dd_stagger.gani",
++  receiver="/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_p51_010040_dd_counter.gani"}
++ local replyEnd={initiator={x=-0.9629077315330505,y=-0.0017753839492797852,z=0.11151999235153198},
++  receiver={x=0.8769710063934326,y=-0.0005928277969360352,z=0.957427978515625}}
++ local function punchScene(scene)return scene=="punch" or scene=="punch_counter" end
++ local function finalScenePaths(scene)return scene=="punch_counter" and replyPaths or scenePaths[scene] end
+  local receiverGetupDelta={x=-0.17362797260284424,y=0.0,z=1.0863455440849066}
+  local receiverNeutralDelta={x=-0.17362592122731257,y=0.0,z=1.0863476799495402}
+  local function copyPoint(p)return{x=p.x,y=p.y,z=p.z}end
+@@ -250,7 +259,7 @@
+    ended=raw(),cleanupComplete=#r.session.cleanupErrors==0,cleanupErrors=r.session.cleanupErrors,mode=mode,assemblyMoves=r.assemblyMoves,roleExchangeRequests=r.roleExchangeRequests,fixedPartners=true,
+    validationOnly=r.validation,contactThrows=paired and r.scene==nil,nativeAttacks=false,motionFailure=r.motionFailure,terminalReadiness=r.terminalReadiness}
+   if r.scene then
+-   last.rehearsal={technique=r.scene,ends=r.sceneEnds,returns=r.sceneReturns,finished=last.state=="FINISHED" and last.cleanupComplete}
++   last.rehearsal={technique=r.scene,ends=r.sceneEnds,openingEnds=r.openEnds,returns=r.sceneReturns,finished=last.state=="FINISHED" and last.cleanupComplete}
+   end
+   for _,a in ipairs(r.actors)do
+    last.participants[#last.participants+1]={id=a.id,identity=a.identity,label=a.label,assemblyDispatch=copyDispatch(a.assemblyDispatch)}
+@@ -315,7 +324,7 @@
+   end
+   api.serial=api.serial+1
+   local epoch="cqc_"..tostring(math.floor(raw()*1000)).."_"..api.serial
+-  local r={actors=selected,byId={},epoch=epoch,events=0,validation=validation==true,pairs={},scene=scene,sceneEnds=scene and {} or nil,sceneReturns=scene=="punch" and {} or nil}
++  local r={actors=selected,byId={},epoch=epoch,events=0,validation=validation==true,pairs={},scene=scene,sceneEnds=scene and {} or nil,sceneReturns=punchScene(scene) and {} or nil,openEnds=scene=="punch_counter" and {} or nil}
+   for _,a in ipairs(selected)do
+    a.logicalActor=world.actors[a.id];a.staff=a.logicalActor.nativeStaffId;a.info=soldiers.GetNativeInfo()[a.id]
+    assert(a.info and not a.info.activityOwner,"native actor already reserved");r.byId[a.id]=a
+@@ -365,9 +374,9 @@
+    if a.info.activityOwner and actor.activityOwner~=epoch then return nil end
+    -- Read Fox's reported object position independently of the animated root.
+    -- Different actions may report the common anchor, the entry, or the animated endpoint.
+-   if r.scene=="punch" and phase=="recover" and a.ended and not a.sceneExit then
++   if punchScene(r.scene) and phase=="recover" and a.ended and not a.sceneExit then
+     local ended=assert(a.roleEndProof)
+-    local terminal=formation.ScenePoint(a.pair.anchor,a.pair.heading,punchEnd[ended.role])
++    local terminal=formation.ScenePoint(a.pair.anchor,a.pair.heading,(r.scene=="punch_counter" and replyEnd or punchEnd)[ended.role])
+     local entry=assert(a.expectedNeutralAnchor)
+     local nearest,best
+     local function compare(label,point)
+@@ -488,10 +497,10 @@
+      assert(actor and actor.name==a.identity and same(a)and a.info.activityOwner==r.epoch and actor.activityOwner==r.epoch and a.info.lifeControlled==true,"role exchange identity/lease changed")
+      assert(not policy.UrgentNeed(actor,world.config.deferUnboundNeeds),"role exchange urgent need")
+      assert(a.ended==true and ended and ended.epoch==r.epoch and ended.round==r.session.roundSerial-1,"role exchange missing previous role end")
+-     if r.scene=="punch" then
++     if punchScene(r.scene) then
+       assert(a.motionOwned and a.motionStage=="scene_ended" and same(a) and ended.id==a.id and ended.staff==a.staff
+        and ended.identity==a.identity and motion and not motion.disabled and motion.commandId==ended.commandId
+-       and motion.path==ended.path and ended.path==scenePaths.punch[ended.role] and a.sceneExit,"previous punch role changed")
++       and motion.path==ended.path and ended.path==finalScenePaths(r.scene)[ended.role] and a.sceneExit,"previous punch role changed")
+       local live=position(a.id)
+       assert((live.x-a.sceneExit.x)^2+(live.z-a.sceneExit.z)^2<=.04 and math.abs(live.y-a.sceneExit.y)<.2,
+        "participant left the punch station before the role swap")
+@@ -522,7 +531,7 @@
+     if r.scene then
+      local firstMark,secondMark=planned.common,planned.neutral
+      if pair.reverse then firstMark,secondMark=secondMark,firstMark end
+-     planned=r.scene=="punch" and formation.SceneMarks(firstMark,secondMark,punchStart)
++     planned=punchScene(r.scene) and formation.SceneMarks(firstMark,secondMark,punchStart)
+       or formation.ArmCheckMarks(firstMark,secondMark)
+      active.anchor,active.heading=planned.common,planned.heading
+     else
+@@ -540,7 +549,7 @@
+       else point=targetIndex==1 and planned.common or planned.getup end
+       target.x,target.y,target.z=point.x,point.y,point.z;a.target=target
+      end
+-     a.sceneReturn=nil;a.sceneExit=nil
++     a.sceneReturn=nil;a.sceneExit=nil;a.openCommand=nil;a.openEnd=nil
+      a.ended=false;a.played=false;a.prepared=not firstAssembly and not exchange;a.prepareEndProof=nil;a.roleExchangeRound=exchange and r.session.roundSerial or nil;a.motionStage=nil;a.pair=active;a.roleEndProof=nil;a.neutralSeq=0;a.neutralCommand=nil;a.neutralPath=nil;a.neutralEndProof=nil;a.neutralOrigin=nil;a.neutralStationAnchor=nil;a.neutralDisplacement=nil;a.neutralVertical=nil;a.neutralPositionDelta=nil;a.calibrationGetupStart=nil;a.expectedNeutralAnchor=nil;a.requestedExpectedAnchor=nil;a.neutralEntry=nil;a.neutralEntryMotion=nil
+      if roleCalibration then
+       local receiver=a.id==pair.receiver
+@@ -586,18 +595,57 @@
+    end
+    return true
+   end
++  r.playStationReplies=function(now)
++  if r.scene~="punch_counter" or r.session.state~="PLAYING" or now>=r.session.phaseDeadline then return end
++  for _,pair in ipairs(r.pairs)do
++   local first,second=r.byId[pair.initiator],r.byId[pair.receiver]
++   if not pair.replySent and first.openEnd and second.openEnd then
++    for _,a in ipairs({first,second})do
++     local actor=world.actors[a.id];local ended=a.openEnd;local motion=a.lastMotion
++     assert(actor==a.logicalActor and same(a) and actor.activityOwner==r.epoch and a.info.activityOwner==r.epoch
++      and a.info.lifeControlled and not policy.UrgentNeed(actor,world.config.deferUnboundNeeds),"counter participant changed")
++     assert(a.motionStage=="punch_open" and ended.epoch==r.epoch and ended.round==r.session.roundSerial
++      and ended.slot==pair.slot and motion and not motion.disabled and motion.commandId==ended.commandId
++      and motion.path==ended.path and ended.receivedAt<=now,"opening motion changed")
++     local allowed=r.observe(a.id,a.identity,"play")
++     assert(allowed and allowed.available and allowed.supported,"participant unavailable before counter")
++     local live=position(a.id)
++     local terminal=formation.ScenePoint(pair.anchor,pair.heading,punchEnd[ended.role])
++     local found=false
++     for _,p in ipairs({terminal,a.expectedNeutralAnchor,pair.anchor})do
++      if math.abs(live.y-p.y)<.2 and (live.x-p.x)^2+(live.z-p.z)^2<=.04 then found=true;break end
++     end
++     assert(found,"participant left the opening station before counter")
++     ended.reportedPosition=copyPoint(live)
++    end
++    pair.replySent=true
++    for _,a in ipairs({first,second})do
++     a.motionStage="punch_reply";a.openEnd.replySentAt=now
++     request(a,{id="SpecialAction",action="PlayMotion",path=replyPaths[a.openEnd.role],commandId=a.command,
++      startPos=Vector3(pair.anchor.x,pair.anchor.y,pair.anchor.z),startRot=pair.heading,startFrame=0,interpFrame=0,
++      autoFinish=false,override=true,enableMessage=true,enableFinishInterrupted=false,enableGravity=false,enableCollision=false})
++    end
++   end
++  end
++ end
+   port.CommandId=function(epoch,round,id)return InfCore.StrCode32(epoch..":"..round..":"..id)end
+   port.Play=function(id,identity,role,partner,command)
+    local a=r.byId[id];a.command=command;a.ended=false;a.played=true;a.motionOwned=true;a.info.target=nil
+     a.motionStage=role=="receiver"and paired and "receive"or "throw"
+     a.recoveryCommand=InfCore.StrCode32(epoch..":recover:"..r.session.roundSerial..":"..a.id)
+      a.settleCommand=InfCore.StrCode32(epoch..":settle:"..r.session.roundSerial..":"..a.id)
++   local firstCommand=command
++   if r.scene=="punch_counter" then
++    firstCommand=InfCore.StrCode32(epoch..":punch_open:"..r.session.roundSerial..":"..id)
++    assert(not r.session.usedCommands[firstCommand] and firstCommand~=a.alignCommand,"opening command collision")
++    r.session.usedCommands[firstCommand]=true;a.openCommand=firstCommand;a.motionStage="punch_open"
++   end
+    setPhase(r,"practising")
+    -- Paired body playback has no damage, native attacks, player camera or pad commands.
+    request(a,{id="SpecialAction",action="PlayMotion",path=r.scene and scenePaths[r.scene][role] or paired and role=="receiver"and proof.receiverPath or proof.techniquePath,
+      startPos=paired and Vector3(a.pair.anchor.x,a.pair.anchor.y,a.pair.anchor.z)or nil,
+      startRot=paired and a.pair.heading or nil,autoFinish=not paired,override=true,enableMessage=true,enableFinishInterrupted=false,
+-    enableGravity=false,enableCollision=false,interpFrame=0,startFrame=0,commandId=command})
++    enableGravity=false,enableCollision=false,interpFrame=0,startFrame=0,commandId=firstCommand})
+    return true
+   end
+   port.Release=function(id,identity,saved,reason)
+@@ -670,7 +718,7 @@
+   local planner={Build=function(actors,mode)return formation.Build(pairs,actors,mode)end}
+   r.session=drill.New(planner,selected,port,{drillId=epoch,motionMode=mode,pairedPlaybackVerified=paired,
+    techniquePlaybackVerified=proof.techniquePlaybackVerified==true,reversibleOwnershipVerified=proof.reversibleOwnershipVerified==true,
+-   singleRehearsal=r.scene=="arm_check",rehearsalRounds=r.scene=="punch" and 4 or nil,clockKind="monotonic-real-seconds",layoutMode="parallel",initialAlignSeconds=r.arrivalReview and 12 or 180,alignSeconds=12,playSeconds=12,restSeconds=0,
++   singleRehearsal=r.scene=="arm_check",rehearsalRounds=punchScene(r.scene) and 4 or nil,clockKind="monotonic-real-seconds",layoutMode="parallel",initialAlignSeconds=r.arrivalReview and 12 or 180,alignSeconds=12,playSeconds=12,restSeconds=0,
+    trainingSeconds=300,totalSeconds=1200})
+   local originalStop=r.session.Stop
+   r.session.Stop=function(reason)
+@@ -686,17 +734,29 @@
+    subscriptions[#subscriptions+1]={class=InfCore.StrCode32("GameObject"),message=InfCore.StrCode32("SpecialActionEnd"),sender=a.id,
+     handler=function(id,action,command)
+      if run~=r or id~=a.id then return end
+-     if command==a.command or command==a.alignCommand or command==a.recoveryCommand or command==a.settleCommand or command==a.neutralCommand then a.lastEnd={commandId=command,receivedAt=raw(),stage=a.motionStage}end
++     if command==a.command or (a.openCommand and command==a.openCommand) or command==a.alignCommand or command==a.recoveryCommand or command==a.settleCommand or command==a.neutralCommand then a.lastEnd={commandId=command,receivedAt=raw(),stage=a.motionStage}end
+      if r.movementTrace then r.movementTrace.Try("End",a,command)end
+      if command==a.alignCommand and a.motionStage=="prepare"and (not r.scene or (not a.prepared and raw()<r.session.phaseDeadline))then
+       a.prepareEndProof={epoch=r.epoch,round=r.session.roundSerial,commandId=command,stage="prepare",receivedAt=a.lastEnd.receivedAt}
+       a.prepared=true;r.events=r.events+1
++     elseif r.scene=="punch_counter" and a.openCommand and command==a.openCommand then
++      local motion=a.lastMotion
++      local role=a.pair.initiator==id and "initiator" or "receiver"
++      if not a.openEnd and a.motionStage=="punch_open" and r.session.state=="PLAYING"
++       and same(a) and world.actors[id]==a.logicalActor and a.logicalActor.activityOwner==r.epoch
++       and a.info.activityOwner==r.epoch and a.info.lifeControlled and motion and not motion.disabled
++       and motion.commandId==command and motion.path==scenePaths.punch[role]
++       and a.lastEnd.receivedAt>=motion.sentAt and a.lastEnd.receivedAt<r.session.phaseDeadline then
++       a.openEnd={id=id,staff=a.staff,identity=a.identity,epoch=r.epoch,round=r.session.roundSerial,
++        slot=a.pair.slot,role=role,path=motion.path,commandId=command,sentAt=motion.sentAt,receivedAt=a.lastEnd.receivedAt}
++       r.openEnds[#r.openEnds+1]=a.openEnd
++      end
+      elseif r.scene and a.played and command==a.command then
+       local role=a.pair.initiator==id and "initiator" or "receiver"
+       local motion=a.lastMotion
+       if not a.ended and same(a) and world.actors[id]==a.logicalActor and a.logicalActor.activityOwner==r.epoch
+         and a.info.activityOwner==r.epoch and a.info.lifeControlled and motion and not motion.disabled and motion.commandId==command
+-       and motion.path==scenePaths[r.scene][role] and a.lastEnd.receivedAt>=motion.sentAt
++       and motion.path==finalScenePaths(r.scene)[role] and a.lastEnd.receivedAt>=motion.sentAt
+        and a.lastEnd.receivedAt<r.session.phaseDeadline and r.session.OnEnd(id,command) then
+        a.ended=true;a.motionStage="scene_ended";r.events=r.events+1
+        local ended={id=id,staff=a.staff,identity=a.identity,slot=a.pair.slot,role=role,
+@@ -755,6 +815,7 @@
+     local ok,e=pcall(function()
+      if aliasTrial then r.neutralUpdateSerial=(r.neutralUpdateSerial or 0)+1;r.neutralUpdateWorldNow=world.realNow end
+      if r.arrivalReview and not r.arrivalReview.released then r.arrivalReview.inspect()end
++     r.playStationReplies(now)
+      for _,a in ipairs(r.actors)do
+       local actor=world.actors[a.id]
+       assert(actor and same(a),"participant identity changed")
+@@ -862,7 +923,7 @@
+          for _,a in ipairs({first,second})do
+           a.motionStage="prepare";a.info.target=nil
+           local target=a.expectedNeutralAnchor
+-          if r.scene=="punch" then
++          if punchScene(r.scene) then
+            a.sceneReturn={id=a.id,staff=a.staff,identity=a.identity,round=r.session.roundSerial,slot=pair.slot,
+             requested=copyPoint(target),reportedStart=copyPoint(a.exchangeOrigin),commandId=a.alignCommand}
+            r.sceneReturns[#r.sceneReturns+1]=a.sceneReturn
+@@ -907,7 +968,7 @@
+    label=roleCalibration and "Paired CQC with partner-facing stance"or aliasTrial and "CQC unarmed idle alias trial (native acceptance pending)"or paired and "Paired CQC practice (animation only)"or "CQC technique practice (no contact throws)",minimumSeconds=300,debugProfile="cqc-fast-feedback-r2-20261103",debugAlignSeconds=12,debugRestSeconds=0,debugRequiresExternalFiniteStop=true,clock="real seconds",fixedPartners=true,fixedStations=true,manualPreparesRoutine=true,lastOwnershipTest=api.lastOwnershipTest,nextAutomatic=api.nextAutomatic,
+    scope="Current streamed Command platform soldiers; new eligible staff join the next cohort",last=last,history=api.history,manualFourReadiness=readiness}
+   if run then local r=run;local d=r.session
+-   s.active={state=d.state,rehearsal=r.scene,sceneEnds=r.sceneEnds,sceneReturns=r.sceneReturns,participants={},round=d.round,completedRounds=d.completedRounds,completedCycles=d.completedCycles,
++   s.active={state=d.state,rehearsal=r.scene,sceneEnds=r.sceneEnds,openingEnds=r.openEnds,sceneReturns=r.sceneReturns,participants={},round=d.round,completedRounds=d.completedRounds,completedCycles=d.completedCycles,
+     trainingStarted=d.trainingStarted,deadline=d.trainingDeadline,remaining=d.trainingDeadline and math.max(0,d.trainingDeadline-raw())or nil,
+     phaseDeadline=d.phaseDeadline,assemblyMoves=r.assemblyMoves,roleExchangePreparations=r.roleExchangePreparations,stations={},events=r.events,validationOnly=r.validation,epoch=r.epoch}
+    for slot,station in ipairs(r.stations or{})do s.active.stations[#s.active.stations+1]={slot=slot,first=station.first,second=station.second,anchor=station.anchor}end
+--- a/core/GameDir/mod/modules/NpcLife.lua
++++ b/core/GameDir/mod/modules/NpcLife.lua
+@@ -287,9 +287,9 @@
+  if command=="ih_staff_release"then assert(NpcIHStaff,"IH staff adapter missing");NpcIHStaff.ReleasePilot();nextPublish=0;return end
+  local ihRole=command:match("^ih_staff_pilot_([a-z_]+)$")
+  if ihRole then assert(NpcIHStaff,"IH staff adapter missing");NpcIHStaff.StartPilot(ihRole,now);nextPublish=0;return end
+- if command=="cqc"or command=="cqc_verify"or command=="cqc_four"or command=="cqc_arm_check"or command=="cqc_punch"then
++ if command=="cqc"or command=="cqc_verify"or command=="cqc_four"or command=="cqc_arm_check"or command=="cqc_punch"or command=="cqc_punch_counter"then
+   local roster,observations=registryApi.Collect(registry)
+-  local scene=command=="cqc_arm_check" and "arm_check" or command=="cqc_punch" and "punch" or nil
++  local scene=command=="cqc_arm_check" and "arm_check" or command=="cqc_punch" and "punch" or command=="cqc_punch_counter" and "punch_counter" or nil
+   local count=(command=="cqc_four" or scene) and 4 or 6
+   cqcTraining.Start(roster,observations,count,command=="cqc_verify",command~="cqc_verify",scene)
+   nextPublish=0;return

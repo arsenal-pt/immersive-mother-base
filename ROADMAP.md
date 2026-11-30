@@ -1,5 +1,9 @@
 # Immersive Mother Base - roadmap
 
+## Current development snapshot — November 2026
+
+Follow the [full v1.0 roadmap](experimental-sdk/command-platform-wip/ROADMAP.md) and [native test status](experimental-sdk/command-platform-wip/gameplay-status.json). The immediate priority is clean, partner-facing CQC with natural walk-back resets. Standing strikes, arm checks, grounded counters and weapon-counter animations have completed two native role cycles per station. Kick recovery remains open. Continue the shared planner/roster workspace, actual shower and sick call, scheduled gatherings, placeable shooting targets and construction-aware platform coverage.
+
 No promised dates. GPL-3.0-only selected; public source published as pre-alpha. No promised playable-release dates.
 
 1. Curated pre-alpha: source/provenance/license audit; regular-soldier core without our IH adoption experiment; externally installed framework; repaired-hook/library audit; one menu; portable core/optional dashboard; exact-package install/restore/native/performance checks.

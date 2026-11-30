@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-30",
+  "sourceSyntax": {
+    "lua51": 81,
+    "python": 531,
+    "javascript": 3
+  },
+  "offlineChecks": {
+    "core": {
+      "passed": 94,
+      "behavioralChecks": 31
+    },
+    "companion": {
+      "passed": 13
+    },
+    "map": {
+      "passed": 9
+    },
+    "readiness": {
+      "passed": 16
+    },
+    "installer": {
+      "tests": 31,
+      "skipped": 1,
+      "reason": "Windows symlink privilege unavailable"
+    }
+  },
+  "nativeGameplay": "Existing per-drill results are recorded in gameplay-status.json",
+  "publicCredentialScan": "passed",
+  "newNativeAssetFiles": 0
+}

@@ -1,5 +1,9 @@
 # Immersive Mother Base
 
+## November 2026 work in progress
+
+The current [Command Platform source snapshot](experimental-sdk/command-platform-wip/README.md) contains the scene-derived CQC runtime, menu, development tools and native-test status. The [planner workspace source](companion/floor-planner-wip/README.md), [v1.0 development roadmap](experimental-sdk/command-platform-wip/ROADMAP.md) and [37-second progress clip](media/showcase/20261130-wip/wip-update.mp4) are available for review. Four CQC drill types have repeated two-station gameplay passes. Kick recovery, further animation polish, facilities, shooting practice and wider platform coverage remain in development.
+
 Immersive Mother Base aims to make **Mother Base in Metal Gear Solid V: The Phantom Pain** feel like a living, working military or mercenary base. Soldiers should have daily routines: patrol, rest, eat, train, use facilities, work on equipment and maintain the base. The long-term goal is to turn its unused spaces into places people can actually enter and use, including barracks, mess halls, workshops, clinics and offices. Reusing and repurposing the game's existing assets is the preferred approach, with routines and facilities adapting as your base grows. These are project goals; the current download's supported features and unfinished parts are listed below.
 
 **AI/LLM development disclosure:** To date, this project's original mod implementation and companion tooling have been developed entirely using AI large language models (LLMs), through Codex. Arsenal-pt conceived the project, defines its requirements, directs development and tests gameplay. This is an AI-developed project, not a claim that a human programming team hand-wrote the implementation. Existing game assets, Infinite Heaven/IHHook and other upstream tools were created by their respective authors and are not claimed as this project's AI-generated work.

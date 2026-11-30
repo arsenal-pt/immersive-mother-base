@@ -1,5 +1,13 @@
 # Development history
 
+## 2026-11-30 WIP source snapshot
+
+- Published the current authored Command 1 runtime, consolidated drill menu, animation/route builders and focused regression fixtures.
+- Published the combined planner/live-roster workspace source and target-practice/facility prototypes.
+- Added the full placement-ready v1.0 roadmap and precise per-drill native status.
+- Added the 37-second captioned November gameplay update and post text.
+- Retained the outstanding kick recovery, contact/footwork polish, facility and shooting acceptance work.
+
 ## 2026-10-16 - native asset quality references
 
 Added the nine lower native LOD views for the existing folding chair, rolling stool and wheelchair, preserving originalLOD0IDs/media. The three selected models now expose all twelve distinct native face sets through static comparisons and individually loaded turntables. Quality/LOD/triangle and actual base texture pixels/native mip fields are separate. Retained duplicate models/texture contents map once; no higher retained mesh/base texture version was found in this bounded source scope. No new model family, extraction, mip cross-product, upscaling, shader recreation, game/native test, release/version or tag change.

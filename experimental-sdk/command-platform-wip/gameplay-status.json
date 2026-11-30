@@ -1,0 +1,99 @@
+{
+  "snapshotDate": "2026-11-30",
+  "gameplayDate": "2026-11-25",
+  "location": "Command Platform 1",
+  "nativeControllerSHA256": "e5cea800f0fd297d78c375a12d482527c1e8ca6e50458c5bc6e19e6d4de88230",
+  "v1Acceptance": "in progress",
+  "drills": {
+    "punch_counter": {
+      "state": "FINISHED",
+      "reason": null,
+      "stations": [
+        {
+          "station": 1,
+          "rounds": 4,
+          "cycles": 2,
+          "cleanupComplete": true
+        },
+        {
+          "station": 2,
+          "rounds": 4,
+          "cycles": 2,
+          "cleanupComplete": true
+        }
+      ]
+    },
+    "arm_check_cycle": {
+      "state": "FINISHED",
+      "reason": null,
+      "stations": [
+        {
+          "station": 1,
+          "rounds": 4,
+          "cycles": 2,
+          "cleanupComplete": true
+        },
+        {
+          "station": 2,
+          "rounds": 4,
+          "cycles": 2,
+          "cleanupComplete": true
+        }
+      ]
+    },
+    "grounded_counter": {
+      "state": "FINISHED",
+      "reason": null,
+      "stations": [
+        {
+          "station": 1,
+          "rounds": 4,
+          "cycles": 2,
+          "cleanupComplete": true
+        },
+        {
+          "station": 2,
+          "rounds": 4,
+          "cycles": 2,
+          "cleanupComplete": true
+        }
+      ]
+    },
+    "gun_counter": {
+      "state": "FINISHED",
+      "reason": null,
+      "stations": [
+        {
+          "station": 1,
+          "rounds": 4,
+          "cycles": 2,
+          "cleanupComplete": true
+        },
+        {
+          "station": 2,
+          "rounds": 4,
+          "cycles": 2,
+          "cleanupComplete": true
+        }
+      ]
+    },
+    "kick_cycle": {
+      "state": "INTERRUPTED",
+      "reason": "phase deadline",
+      "stations": [
+        {
+          "station": 1,
+          "rounds": 0,
+          "cycles": 0,
+          "cleanupComplete": true
+        },
+        {
+          "station": 2,
+          "rounds": 1,
+          "cycles": 0,
+          "cleanupComplete": true
+        }
+      ]
+    }
+  }
+}

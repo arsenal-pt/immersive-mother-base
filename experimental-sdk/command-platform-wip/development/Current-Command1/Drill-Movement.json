@@ -1,0 +1,18 @@
+{
+  "mod/nlab/NativeCqcTraining.lua": {
+    "before": "7124a0ca4d10393ee4f4b29c869f0cea80dc5bcbc5dc832ffc52d1254cd9ace7",
+    "after": "e5cea800f0fd297d78c375a12d482527c1e8ca6e50458c5bc6e19e6d4de88230"
+  },
+  "mod/nlab/CqcDrillSession.lua": {
+    "before": "7a72d9e11cc44f2fb922fe63d7af08cc6407de0bcb767eb809559a9efca87f94",
+    "after": "5276698621289cfc56b49c4a1963122d24efc1df43bd6d98909572bd5065e151"
+  },
+  "mod/modules/NpcSoldiers.lua": {
+    "before": "44a3e768e5a8536560bf53d9bbf91591ab5ef69b2442425139cf934a8e5aab57",
+    "after": "5a0fcd34f170bd461783d3932d928c86558bdff1e51750ebf4ee8b0dbf8bdf0c"
+  },
+  "mod/nlab/CqcRosterPolicy.lua": {
+    "before": "59d34e41e3b8f109102fe8f4eb735c72ef023bbdb0db41598fbe8a6861101c5c",
+    "after": "7aad880a71669ce1cfdc9fcfe9735992e8ce632dd778d50ca9cd663a6a8b9fd9"
+  }
+}

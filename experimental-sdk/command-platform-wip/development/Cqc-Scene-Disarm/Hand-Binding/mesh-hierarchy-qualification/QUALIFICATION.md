@@ -1,0 +1,3 @@
+# Bloody-model hierarchy qualification
+
+The frozen base leaf-only predicate is not effective visibility. Each of the four geometry leaves has an event-hidden ancestor, as traced from the actual9168-byte BL00 overlay model. The parent hashes are392adc276f82 and633f21e29598, commanded0 at frame0; later model show3265 alone does not resolve inherited/native visibility. Treat suppression as a hierarchy interpretation, not native FOVA/material proof. The clean-blade diagnostic intentionally omits this overlay. All hand/prop transforms, same-object limits and base artifacts remain unchanged. See the exact per-leaf chains in BLOOD-HIERARCHY-QUALIFICATION.PRIVATE.json.

@@ -1,0 +1,867 @@
+--- a/mod/nlab/NativeCqcTraining.lua
++++ b/mod/nlab/NativeCqcTraining.lua
+@@ -1,6 +1,6 @@
+ -- Ambient native CQC rehearsal. No player/camera/pad calls, attacks, spawns or forced realization.
+ local forwardCounter=(function()
+--- One stationary reference frame per soldier for the complete two-round sequence.
++-- The first four forward clips form an exchange. Fox navigation swaps the soldiers between exchanges.
+ local Pair = {}
+ 
+ local function copy(p) return {x=p.x, y=p.y, z=p.z} end
+@@ -22,6 +22,16 @@
+     local sx,cz=math.sin(location.walkHeading),math.cos(location.walkHeading)
+     local left=dx*sx+dz*cz
+     local lateral=math.abs(dx*cz-dz*sx)
++    -- A soldier turning round at the entry can arc around the standing partner.
++    -- A curved approach requires a visited entry, a later inward step and a planted exit.
++    if math.abs(p.y-location.mark.y)<=.08 then
++        if not route.visitedEntry and math.abs(left-.6)<=.14 and lateral<=.10 then
++            route.visitedEntry={position=copy(p),remaining=left,time=now}
++        elseif route.visitedEntry and not route.turningStep and now>route.visitedEntry.time
++            and left>=.07 and left<=.45 and lateral<=.18 and route.visitedEntry.remaining-left>=.12 then
++            route.turningStep={position=copy(p),remaining=left,time=now}
++        end
++    end
+     if math.abs(p.y-location.mark.y)>.08 or lateral>.065 or left<-.025 or left>.68 then
+         route.lastApproachRemaining=nil
+         route.approachSample=nil
+@@ -37,7 +47,7 @@
+     route.lastApproachRemaining=left
+     if not old and left>=.12 then
+         route.approachSample={position=copy(p),remaining=left,time=now}
+-    elseif old and left>.025 and old.remaining-left>=.06 then
++    elseif old and old.remaining-left>=.06 then
+         -- Require a separate moving sample before arrival as well as the settled end.
+         route.observedInwardWalk={from=old.position,via=copy(p),fromAt=old.time,viaAt=now,
+                                   progress=old.remaining-left}
+@@ -50,8 +60,9 @@
+     local adapter, sides, used = {}, {}, {}
+     local walk, anchors, previousPosition = {}, {}, {}
+     local arranged, stableUpdate = false, nil
++    local priorExchange = {}
+     local evidence = {station=stationNumber, epoch=run.epoch, profile=profile.version,
+-                      fixedHeading=station.heading, routes={}, starts={}, ends={}, nativeContinuityVerified=false}
++                      fixedHeading=station.heading, routes={}, returns={}, starts={}, ends={}, nativeContinuityVerified=false}
+     adapter.evidence = evidence
+ 
+     local function owns(a)
+@@ -59,16 +70,34 @@
+     end
+ 
+     function adapter.Arrange(round, leases, placements, mode)
+-        assert(not arranged and mode=="parallel" and #round==1 and not round[1].reverse,
+-               "counter needs one initial paired arrangement")
++        assert(mode=="parallel" and #round==1,"counter needs one paired station")
++        local firstAssembly=not arranged
+         local pair=round[1]
++        -- Validate both completed recoveries before releasing either soldier.
++        if not firstAssembly then
++            for _,actor in ipairs(run.actors) do
++                owns(actor)
++                local ended=assert(actor.roleEndProof,"counter recovery has not ended")
++                local motion=assert(actor.lastMotion)
++                assert(actor.ended and actor.sceneExit and ended.round==run.session.roundSerial-1
++                    and ended.actionIndex==4 and ended.id==actor.id and ended.staff==actor.staff
++                    and ended.epoch==run.epoch and ended.identity==actor.identity
++                    and ended.path==profile.actions[4][sides[actor.id]].path
++                    and ended.commandId==motion.commandId and ended.motionRequests==actor.motionRequests
++                    and not motion.disabled,"counter exchange no longer owns both recoveries")
++                priorExchange[actor.id]=ended
++            end
++        end
++        stableUpdate=nil;previousPosition={};anchors={};walk={}
+         local a,b=assert(run.byId[pair.initiator]),assert(run.byId[pair.receiver])
+         assert(a.id~=b.id and a.identity~=b.identity, "counter requires two distinct soldiers")
+         owns(a); owns(b)
+         arranged=true
+-        run.stations={{first=a.id,second=b.id,sourceSlot=stationNumber,anchor=copy(station.A.mark)}}
++        if firstAssembly then
++            run.stations={{first=a.id,second=b.id,sourceSlot=stationNumber,anchor=copy(station.A.mark)}}
++        end
+         run.pairs={{initiator=a.id,receiver=b.id,slot=1,sourceSlot=stationNumber,
+-                    heading=station.heading,anchor=copy(station.A.mark),reverse=false}}
++                    heading=station.heading,anchor=copy(station.A.mark),reverse=pair.reverse}}
+         env.phase("assembling")
+         for i,actor in ipairs({a,b}) do
+             local side=i==1 and "A" or "B"
+@@ -76,16 +105,23 @@
+             sides[actor.id]=side
+             actor.pair=run.pairs[1]
+             local target=env.target(i,location)
++            target.trainingCall=firstAssembly
+             actor.target=target
+             actor.stanceHeading=location.walkHeading
+             actor.expectedNeutralAnchor=copy(location.mark)
+-            actor.ended=false; actor.played=false
++            actor.ended=false; actor.played=false; actor.roleEndProof=nil; actor.sceneExit=nil
+             walk[side]={id=actor.id, identity=actor.identity, staff=actor.staff, route=location.route,
+                         routePoint=location.routePoint, standingNode=location.terminalPoint,
+                         intendedHeading=location.walkHeading, registeredMark=copy(location.mark)}
+-            evidence.routes[side]=walk[side]
++            local trip=walk[side]
++            trip.from=copy(env.position(actor));trip.round=run.session.roundSerial;trip.toSide=side
++            if firstAssembly then
++                evidence.routes[side]=trip;run.assemblyMoves=(run.assemblyMoves or 0)+1
++            else
++                trip.afterCommand=priorExchange[actor.id].commandId
++                evidence.returns[#evidence.returns+1]=trip
++            end
+             env.walk(actor,target)
+-            run.assemblyMoves=(run.assemblyMoves or 0)+1
+         end
+         return true
+     end
+@@ -105,7 +141,10 @@
+         local a,b=current.A,current.B
+         local da,db=station.A.mark,station.B.mark
+         local dx,dz=(b.x-a.x)-(db.x-da.x),(b.z-a.z)-(db.z-da.z)
+-        local settled=walk.A.observedInwardWalk and walk.B.observedInwardWalk
++        local function walked(trip)
++            return trip.observedInwardWalk or (trip.visitedEntry and trip.turningStep)
++        end
++        local settled=walked(walk.A) and walked(walk.B)
+             and near(a,da,.02,.025) and near(b,db,.02,.025)
+             and dx*dx+dz*dz<=.01^2 and math.abs((b.y-a.y)-(db.y-da.y))<=.01
+             and previousPosition.A and near(a,previousPosition.A,.002,.002)
+@@ -135,18 +174,34 @@
+                    "counter end belongs to a different motion")
+             local clip=profile.actions[ended.actionIndex][side]
+             local anchor=anchors[side]
+-            local finish=scenePoint(anchor,station.heading,clip.finish)
+-            local entry=scenePoint(anchor,station.heading,clip.entry)
++            -- Fox reports root travel in the incoming soldier’s facing frame. The paired
++            -- clips still share their authored playback heading and origin convention.
++            local rootHeading=station[side].walkHeading
++            local finish=scenePoint(anchor,rootHeading,clip.finish)
++            local entry=scenePoint(anchor,rootHeading,clip.entry)
++            -- A new PlayMotion can restart the navigation root at the planted anchor.
++            -- Its translation is relative to this clip's first root rotation.
++            local relativeHeading=rootHeading+profile.actions[1][side].entryRootYaw-clip.entryRootYaw
++            local travel=scenePoint(anchor,relativeHeading,{
++                x=clip.finish.x-clip.entry.x,y=clip.finish.y-clip.entry.y,z=clip.finish.z-clip.entry.z})
+             -- Fox may expose the navigation anchor while the render skeleton moves.
+             local basis=near(p,finish,.02,.025) and "animated_finish"
+                 or near(p,entry,.02,.025) and "animated_entry"
+                 or near(p,anchor,.02,.025) and "navigation_anchor"
++                or near(p,travel,.02,.025) and "clip_relative_finish"
+             assert(basis,"counter ended outside the observed actor frame")
+             ended.reportedPosition=copy(p); ended.sourceTerminal=finish; ended.positionBasis=basis
++            ended.rootTravelHeading=rootHeading
++            ended.clipRelativeEnd=travel;ended.clipRelativeHeading=relativeHeading
+             actor.sceneExit=copy(p)
+             recovered=allowed and supported
+         end
+-        return {identity=actor.identity,available=allowed,supported=supported,
++        -- The walk to the pads may begin outside the training circle. Contact and
++        -- recovery still require ground-deck support, exact arrivals and owned actors.
++        local trip=side and walk[side]
++        local joining=phase=="align" and trip and not trip.afterCommand and not actor.played
++            and not trip.observedArrival and env.owns(actor)
++        return {identity=actor.identity,available=allowed,supported=supported or joining==true,
+                 aligned=allowed and supported and aligned==true,recovered=recovered}
+     end
+ 
+@@ -159,15 +214,16 @@
+             and pair[role=="initiator" and "receiver" or "initiator"]==partner
+             and run.session.actionIndex==index and not used[command],"counter dispatch identity or index changed")
+         local iteration=run.session.roundSerial
+-        local first=iteration==1 and index==1
+-        local prior=actor.roleEndProof
++        local first=index==1
++        local prior=first and priorExchange[id] or actor.roleEndProof
+         local observed=env.position(actor)
+         if first then
+-            assert(stableUpdate==env.update() and not actor.played and not prior
++            assert(stableUpdate==env.update() and not actor.played
++                and (iteration==1 or prior and prior.round==iteration-1 and prior.role~=role)
+                 and near(observed,assert(anchors[side]),.002,.002),"counter walk-in is incomplete")
+         else
+-            local priorIndex=index==1 and 10 or index-1
+-            local priorRound=index==1 and iteration-1 or iteration
++            local priorIndex=index-1
++            local priorRound=iteration
+             local motion=assert(actor.lastMotion)
+             assert(actor.ended and actor.sceneExit and prior and prior.positionBasis
+                 and prior.epoch==run.epoch and prior.id==id and prior.identity==identity and prior.staff==actor.staff
+@@ -180,7 +236,7 @@
+         local action=profile.actions[index]
+         local clip=action[side]
+         local start={id=id,identity=identity,staff=actor.staff,epoch=run.epoch,slot=1,station=stationNumber,
+-                     side=side,role=role,sourceRole=clip.sourceRole,sourceRound=action.sourceRound,
++                     side=side,role=role,sourceRole=clip.sourceRole,sourceRound=action.sourceRound,walkedRound=iteration,
+                      round=iteration,actionIndex=index,action=action.name,frames=action.frames,path=clip.path,
+                      bodySHA256=clip.bodySHA256,commandId=command,priorCommand=prior and prior.commandId,
+                      priorEndReceivedAt=prior and prior.receivedAt,anchor=copy(anchors[side]),heading=station.heading}
+@@ -237,6 +293,7 @@
+       ["A"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_a01_original_action.gani",
+         ["bodySHA256"] = "13a364a5db2012f91c031c4888e2b43638c02c52a0c24cdb601ff3c04c89e248",
++          ["entryRootYaw"] = 0,
+         ["sourceRole"] = "gun_player",
+         ["entry"] = {
+           ["x"] = 0,
+@@ -252,6 +309,7 @@
+       ["B"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_b01_original_action.gani",
+         ["bodySHA256"] = "728376a729fd24478ae5ff63134bba7559e0a1e6ec569547e1e145f56fdefb16",
++          ["entryRootYaw"] = 3.141592741013,
+         ["sourceRole"] = "gun_soldier",
+         ["entry"] = {
+           ["x"] = 0,
+@@ -273,6 +331,7 @@
+       ["A"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_a02_bridge.gani",
+         ["bodySHA256"] = "356aa20653271d2f75c6621cbacef22e27ee45296a73fc1bd21e4e92b8f4772b",
++          ["entryRootYaw"] = 0,
+         ["sourceRole"] = "gun_player",
+         ["entry"] = {
+           ["x"] = -0.056684352,
+@@ -288,6 +347,7 @@
+       ["B"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_b02_bridge.gani",
+         ["bodySHA256"] = "cbb342a80cc884602953ad6ca5233cf5f6ac43268309fef4ba34128f6e553396",
++          ["entryRootYaw"] = 2.688190936039,
+         ["sourceRole"] = "gun_soldier",
+         ["entry"] = {
+           ["x"] = -0.5789125,
+@@ -309,6 +369,7 @@
+       ["A"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_a03_recovery_a.gani",
+         ["bodySHA256"] = "eaa79181e59ec9ba6199c6ab1e3ec1f881c254cb7c8995a933584e9d79b3abcf",
++          ["entryRootYaw"] = -0.2631419528828,
+         ["sourceRole"] = "gun_player",
+         ["entry"] = {
+           ["x"] = -0.05654648,
+@@ -324,6 +385,7 @@
+       ["B"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_b03_recovery_a.gani",
+         ["bodySHA256"] = "2807d4353522a7b535e38546fad4a07319e53f0bab76c09fc4a874f128858417",
++          ["entryRootYaw"] = 2.712740672924,
+         ["sourceRole"] = "gun_soldier",
+         ["entry"] = {
+           ["x"] = -0.5637127,
+@@ -345,6 +407,7 @@
+       ["A"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_a04_recovery_b.gani",
+         ["bodySHA256"] = "5ac1cd28a15436480ddff72a6d85330dc2d715602abfd589331793d276f51efe",
++          ["entryRootYaw"] = -0.2631419528828,
+         ["sourceRole"] = "gun_player",
+         ["entry"] = {
+           ["x"] = -0.05654648,
+@@ -360,6 +423,7 @@
+       ["B"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_b04_recovery_b.gani",
+         ["bodySHA256"] = "f9378f4e86324187ce63b84e577b3f3781af2f4bf0474bbe8072781100a8fca7",
++          ["entryRootYaw"] = 2.712740672924,
+         ["sourceRole"] = "gun_soldier",
+         ["entry"] = {
+           ["x"] = -0.61966664,
+@@ -381,6 +445,7 @@
+       ["A"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_a05_opposite_role_step.gani",
+         ["bodySHA256"] = "385a5f8d4361ea1d2fd04bc89f0b5b98566401ed978ba77c370ea93d24357b67",
++          ["entryRootYaw"] = -0.2631419528828,
+         ["sourceRole"] = "gun_player",
+         ["entry"] = {
+           ["x"] = -0.05654648,
+@@ -396,6 +461,7 @@
+       ["B"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_b05_opposite_role_step.gani",
+         ["bodySHA256"] = "60b016065fb4905ceb9e9b4d74039747102938f31970b8249b5510de6833f9ec",
++          ["entryRootYaw"] = 2.712740672924,
+         ["sourceRole"] = "gun_soldier",
+         ["entry"] = {
+           ["x"] = -0.49635616,
+@@ -417,6 +483,7 @@
+       ["A"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_a06_original_action.gani",
+         ["bodySHA256"] = "15094e7212a2e00580dd03bad0fc3079d3743a9ee39addfd4889343d5c1f6ebc",
++          ["entryRootYaw"] = 0,
+         ["sourceRole"] = "gun_soldier",
+         ["entry"] = {
+           ["x"] = -0.31779844,
+@@ -432,6 +499,7 @@
+       ["B"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_b06_original_action.gani",
+         ["bodySHA256"] = "851040c99e7b72fbf1dd99ecf9ab5a343818152dae500a1e60fb7e27db9e5d7c",
++          ["entryRootYaw"] = 3.141592741013,
+         ["sourceRole"] = "gun_player",
+         ["entry"] = {
+           ["x"] = -0.31779844,
+@@ -453,6 +521,7 @@
+       ["A"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_a07_bridge.gani",
+         ["bodySHA256"] = "ea2cd2f9039853454ee6466048ccd0af9b8d115579a171ea6e87cd80ce62d0a4",
++          ["entryRootYaw"] = -0.453402029363,
+         ["sourceRole"] = "gun_soldier",
+         ["entry"] = {
+           ["x"] = 0.26111406,
+@@ -468,6 +537,7 @@
+       ["B"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_b07_bridge.gani",
+         ["bodySHA256"] = "15c0830c971856f4508809c5c6f7ae65be2607efe3492b426706106026b45e14",
++          ["entryRootYaw"] = 3.141592741013,
+         ["sourceRole"] = "gun_player",
+         ["entry"] = {
+           ["x"] = -0.26111406,
+@@ -489,6 +559,7 @@
+       ["A"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_a08_recovery_a.gani",
+         ["bodySHA256"] = "4d0abbff9213053ee5fd016d14551480940a7ab062f2a39c74f2a7c9a8c3f26c",
++          ["entryRootYaw"] = -0.4288523579557,
+         ["sourceRole"] = "gun_soldier",
+         ["entry"] = {
+           ["x"] = 0.24591428,
+@@ -504,6 +575,7 @@
+       ["B"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_b08_recovery_a.gani",
+         ["bodySHA256"] = "6898f46e5868bb896c352beb9bc26f97c7dcc20396b84ab6c27404ff62433222",
++          ["entryRootYaw"] = 2.878450879151,
+         ["sourceRole"] = "gun_player",
+         ["entry"] = {
+           ["x"] = -0.26125193,
+@@ -525,6 +597,7 @@
+       ["A"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_a09_recovery_b.gani",
+         ["bodySHA256"] = "36e34ce63a9a46a2d400ad035de7c2307fa00665470e8218f54617f9b6748af2",
++          ["entryRootYaw"] = -0.4288523579557,
+         ["sourceRole"] = "gun_soldier",
+         ["entry"] = {
+           ["x"] = 0.3018682,
+@@ -540,6 +613,7 @@
+       ["B"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_b09_recovery_b.gani",
+         ["bodySHA256"] = "5d85ce58325aa898b7d0e7707c5f027a3e0c2b54a49251123457aa7ed7d300aa",
++          ["entryRootYaw"] = 2.878450879151,
+         ["sourceRole"] = "gun_player",
+         ["entry"] = {
+           ["x"] = -0.26125193,
+@@ -561,6 +635,7 @@
+       ["A"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_a10_opposite_role_step.gani",
+         ["bodySHA256"] = "2feea039ffc09152df5821d14d688048288c9606792fdf755577a3501e10e684",
++          ["entryRootYaw"] = -0.4288523579557,
+         ["sourceRole"] = "gun_soldier",
+         ["entry"] = {
+           ["x"] = 0.17855772,
+@@ -576,6 +651,7 @@
+       ["B"] = {
+         ["path"] = "/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_ddgun_b10_opposite_role_step.gani",
+         ["bodySHA256"] = "10c1164a6fc278e178f23f1b5e525e7b0f7c0af3b5c72a60b7e31de457872219",
++          ["entryRootYaw"] = 2.878450879151,
+         ["sourceRole"] = "gun_player",
+         ["entry"] = {
+           ["x"] = -0.26125196,
+@@ -1361,10 +1437,10 @@
+  local kickPrefix="/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_p51_010040_dd_"
+  local kickHolds={initiator=kickPrefix.."kick_hold.gani",receiver=kickPrefix.."fall_hold.gani"}
+  local kickActions={
+-  {name="strike",frames=318,initiator={path=kickPrefix.."kick_strike.gani",entry={x=0,y=0,z=0},finish={x=0,y=0,z=0}},receiver={path=kickPrefix.."fall_strike.gani",entry={x=0,y=0,z=0},finish={x=0.10199815395498568,y=-0.0035456663463264704,z=0.6663548483098598}}},
+-  {name="watch",frames=256,initiator={path=kickPrefix.."kick_watch.gani",entry={x=0,y=0,z=0},finish={x=0,y=0,z=0}},receiver={path=kickPrefix.."fall_watch.gani",entry={x=0.10199815395498568,y=-0.0035456663463264704,z=0.6663548483098598},finish={x=0.099001530438902918,y=0.0010879874462261796,z=0.65878815786491352}}},
+-  {name="rise",frames=145,initiator={path=kickPrefix.."kick_rise.gani",entry={x=0,y=0,z=0},finish={x=0,y=0,z=0}},receiver={path=kickPrefix.."fall_rise.gani",entry={x=0.099001530438902918,y=0.0010879874462261796,z=0.65878815786491352},finish={x=-0.0012754761872262321,y=0.0080984737724065781,z=0.74252457754264789}}},
+-  {name="return",frames=247,initiator={path=kickPrefix.."kick_return.gani",entry={x=0,y=0,z=0},finish={x=0,y=0,z=0}},receiver={path=kickPrefix.."fall_return.gani",entry={x=-0.0012754761872262321,y=0.0080984737724065781,z=0.74252457754264789},finish={x=0,y=0,z=0}}},
++  {name="strike",frames=318,initiator={path=kickPrefix.."kick_strike.gani",sourceRootYaw=-1.00576995298,entry={x=0,y=0,z=0},finish={x=0,y=0,z=0}},receiver={path=kickPrefix.."fall_strike.gani",sourceRootYaw=1.46300804807,entry={x=0,y=0,z=0},finish={x=0.10199815395498568,y=-0.0035456663463264704,z=0.6663548483098598}}},
++  {name="watch",frames=256,initiator={path=kickPrefix.."kick_watch.gani",sourceRootYaw=-1.00576995298,entry={x=0,y=0,z=0},finish={x=0,y=0,z=0}},receiver={path=kickPrefix.."fall_watch.gani",sourceRootYaw=-1.10396880363,entry={x=0.10199815395498568,y=-0.0035456663463264704,z=0.6663548483098598},finish={x=0.099001530438902918,y=0.0010879874462261796,z=0.65878815786491352}}},
++  {name="rise",frames=145,initiator={path=kickPrefix.."kick_rise.gani",sourceRootYaw=-1.00576995298,entry={x=0,y=0,z=0},finish={x=0,y=0,z=0}},receiver={path=kickPrefix.."fall_rise.gani",sourceRootYaw=-1.4246491385,entry={x=0.099001530438902918,y=0.0010879874462261796,z=0.65878815786491352},finish={x=-0.0012754761872262321,y=0.0080984737724065781,z=0.74252457754264789}}},
++  {name="return",frames=247,initiator={path=kickPrefix.."kick_return.gani",sourceRootYaw=-1.00576995298,entry={x=0,y=0,z=0},finish={x=0,y=0,z=0}},receiver={path=kickPrefix.."fall_return.gani",sourceRootYaw=2.13121987751,entry={x=-0.0012754761872262321,y=0.0080984737724065781,z=0.74252457754264789},finish={x=0,y=0,z=0}}},
+  }
+  scenePaths.kick_cycle=kickActions[1]
+  scenePaths.gun_counter={initiator=forwardCounter.profile.actions[1].A.path,receiver=forwardCounter.profile.actions[1].B.path,provider=forwardCounter}
+@@ -1545,22 +1621,67 @@
+  end
+  -- Fox can report the held action's common origin, role entry, section entry or animated endpoint.
+  -- Only release the held action when the object is away from every registered position.
+- local function readyAtNextRole(a, live)
++ -- An early native route stop can differ from the authored root by centimeters.
++ -- This bounds route admission only. The motion starts at the observed planted feet.
++ local punchRouteRadius=.08
++ local punchFitRadius=.04
++ trainingApproaches.entry={
++  ["nlab_c1_kick_s1_lead_00274"]={x=10.1925773621,y=0,z=-21.3549385071},
++  ["nlab_c1_kick_s1_partner_00387"]={x=9.63376808167,y=0,z=-17.8587188721},
++  ["nlab_c1_kick_s2_lead_00001"]={x=14.9999504089,y=0,z=-21.4124622345},
++  ["nlab_c1_kick_s2_partner_00076"]={x=14.4411411285,y=0,z=-17.9162406921},
++  ["nlab_c1_punch_s1_lead_00794"]={x=10.0816936493,y=0,z=-20.661157608},
++  ["nlab_c1_punch_s1_partner_00039"]={x=9.74465179443,y=0,z=-18.5524997711},
++  ["nlab_c1_punch_s2_lead_00761"]={x=14.8890666962,y=0,z=-20.7186813354},
++  ["nlab_c1_punch_s2_partner_00225"]={x=14.5520248413,y=0,z=-18.6100215912},
++  ["nlab_c1_counter_s1_lead_01602"]={x=10.0761795044,y=0,z=-20.966999054},
++  ["nlab_c1_counter_s1_partner_20508"]={x=9.75016593933,y=0,z=-18.2466545105},
++  ["nlab_c1_counter_s2_lead_25136"]={x=14.8835525513,y=0,z=-21.024520874},
++  ["nlab_c1_counter_s2_partner_51387"]={x=14.5575389862,y=0,z=-18.3041782379},
++ }
++ trainingApproaches.punchWalkOut={
++  ["nlab_c1_punch_s1_lead_00794"]={route="nlab_c1_kick_s1_lead_00274",x=10.0978860855,y=0,z=-20.7624568939,routePoint=0,standingNode=1,trainingCall=true},
++  ["nlab_c1_punch_s1_partner_00039"]={route="nlab_c1_kick_s1_partner_00387",x=9.72848796844,y=0,z=-18.4511947632,routePoint=0,standingNode=1,trainingCall=true},
++  ["nlab_c1_punch_s2_lead_00761"]={route="nlab_c1_kick_s2_lead_00001",x=14.9052591324,y=0,z=-20.8199806213,routePoint=0,standingNode=1,trainingCall=true},
++  ["nlab_c1_punch_s2_partner_00225"]={route="nlab_c1_kick_s2_partner_00076",x=14.5358610153,y=0,z=-18.5087165833,routePoint=0,standingNode=1,trainingCall=true},
++ }
++ trainingApproaches.hasWalkIn={punch_counter=true,kick_cycle=true,grounded_counter=true}
++ -- The route stays with Fox from entry to the standing event.
++ local function observeWalkIn(a,p)
++  local trip=a.walkIn
++  if trip and not trip.via and nearMark(p,trip.entry,.18,.10) then
++   trip.via=copyPoint(p);trip.enteredAt=raw()
++  end
++ end
++ local function readyAtNextRole(a, live, punch)
+   local walk = a.exchangeWalk
+   if not walk then
+-   for _, point in ipairs(assert(a.returnReferences, "missing completed role positions")) do
+-    if nearMark(live, point, .005, .01) then return true end
+-   end
+-   walk = {from=copyPoint(live), route=a.target.route, issued=raw()}
++   -- End the owned fight pose before giving Fox its normal navigation task.
++   -- A stationary navigation root can coexist with a displaced animation root.
++   walk = {from=copyPoint(live), goal=copyPoint(a.target), route=a.target.route, point=a.target.routePoint, issued=raw()}
+    a.exchangeWalk = walk
+    request(a, {id="SpecialAction", action="PlayMotion", isDisable=true})
+    a.motionOwned = false
+    a.motionStage = "return_walk"
+-   local result = soldiers.ApplyLifeAction({actor=a.id, kind="move", target=a.target}, world.realNow)
++   -- Fox keeps the standing event when given the route it is already on. The kick
++   -- station on this same physical side leads just beyond the punch walk-in.
++   walk.outbound=punch and assert(trainingApproaches.punchWalkOut[a.target.route]) or nil
++   local result = soldiers.ApplyLifeAction({actor=a.id, kind="move", target=walk.outbound or a.target}, world.realNow)
+    assert(result ~= false, "station return route refused")
+    return false
+   end
+-  if not nearMark(live, a.target, .005, .01) then
++  if walk.outbound and not walk.turn then
++   if nearMark(live,a.walkIn.entry,.18,.10) and not nearMark(live,walk.from,.35,.10) then
++    walk.turn=copyPoint(live);a.walkIn.via=copyPoint(live)
++    local result=soldiers.ApplyLifeAction({actor=a.id,kind="move",target=a.target},world.realNow)
++    assert(result~=false,"standing partner's inward route was refused")
++   end
++   return false
++  end
++  if not walk.middle and not nearMark(live,walk.from,.10,.08)
++   and not nearMark(live,walk.goal,.10,.08) then walk.middle=copyPoint(live) end
++  if (a.walkIn and not a.walkIn.via) or not walk.middle
++   or not nearMark(live,a.target,punch and punchRouteRadius or .02,.025) then
+    walk.arrival = nil
+    return false
+   end
+@@ -1712,9 +1833,9 @@
+  local function serviceDue(actor)
+   return core.DueService(world,actor)~=nil
+  end
+- local function selectCohort(roster,observations,limit,prepare,validation)
++ local function selectCohort(roster,observations,limit,prepare,validation,nearestFirst)
+   return policy.Select(roster,world.actors,observations,trainingSite,limit or 6,
+-   world.config.deferUnboundNeeds,prepare,validation~=true and serviceDue or nil)
++   world.config.deferUnboundNeeds,prepare,validation~=true and serviceDue or nil,nearestFirst)
+  end
+  local readiness
+  local nextReadiness=0
+@@ -1842,7 +1963,7 @@
+  local function item(a,round)
+   return armProfile.rounds[((round-1)%2)+1][a.armSide]
+  end
+- local function mark(a)return marks[a.armSide=="a" and 1 or 2]end
++ local function mark(a)return assert(a.armDestination,"arm participant has no assigned mark")end
+  local function point(m)return {x=m.xyz[1],y=m.xyz[2],z=m.xyz[3]}end
+  local function shapeReady()
+   local aa=evidence.physicalActors.a;local bb=evidence.physicalActors.b
+@@ -1851,8 +1972,9 @@
+   local p,q=a.observedPosition,b.observedPosition
+   if not p or not q then return false end
+   local dx,dz=q.x-p.x,q.z-p.z
+-  local mx,mz=marks[2].xyz[1]-marks[1].xyz[1],marks[2].xyz[3]-marks[1].xyz[3]
+-  return (dx-mx)^2+(dz-mz)^2<=.01^2 and math.abs(q.y-p.y)<=.01
++  local ma,mb=mark(a).xyz,mark(b).xyz
++   local mx,mz=mb[1]-ma[1],mb[3]-ma[3]
++   return (dx-mx)^2+(dz-mz)^2<=.02^2 and math.abs((q.y-p.y)-(mb[2]-ma[2]))<=.01
+  end
+  local function currentEnd(a,e)
+   local motion=a.lastMotion
+@@ -1880,20 +2002,29 @@
+   r.stations=r.stations or {};local station=r.stations[1]
+   if not station then station={first=first,second=second};r.stations[1]=station end
+   assert(station.first==first and station.second==second,"arm physical partners changed")
++  -- The authored second exchange reverses the roles. Rotate the whole paired scene
++  -- around its midpoint so both soldiers can reach the new marks on normal routes.
++  local swapped=pair.reverse==true
++  local function destination(index)return marks[swapped and 3-index or index]end
++  local function facing(source)
++   if not swapped then return source.heading end
++   return source.heading>=0 and source.heading-math.pi or source.heading+math.pi
++  end
+   local active={initiator=pair.initiator,receiver=pair.receiver,slot=1,sourceSlot=stationNumber,
+-   reverse=pair.reverse,anchor=point(marks[1]),heading=marks[1].heading}
++   reverse=pair.reverse,anchor=point(destination(1)),heading=facing(marks[1])}
+   r.pairs={active};setPhase(r,firstAssembly and "assembling" or "practising")
+   for index,id in ipairs({station.first,station.second})do
+-   local a=r.byId[id];own(a);local side=index==1 and "a" or "b";local m=marks[index]
++   local a=r.byId[id];own(a);local side=index==1 and "a" or "b";local m=destination(index)
+    if a.armSide then assert(a.armSide==side,"arm physical side changed")end
+-   a.armSide=side;a.armHeading=m.heading;a.pair=active;a.armRound=r.session.roundSerial
++   a.armDestination=m;a.armSide=side;a.armHeading=facing(marks[index]);a.pair=active;a.armRound=r.session.roundSerial
+    evidence.physicalActors[side]={id=a.id,staff=a.staff,identity=a.identity,side=side,station=stationNumber,epoch=r.epoch,model="UNKNOWN_NOT_OBSERVED",
+-    route=m.name,routePoint=0,standingNode=1,registeredMark=point(m),requestedHeading=m.heading}
+-   local target={};for k,v in next,layout.gather.sites[1].formations["2"][index]do target[k]=v end
++    route=m.name,routePoint=0,standingNode=1,registeredMark=point(m),requestedHeading=a.armHeading}
++   local target={};for k,v in next,layout.gather.sites[stationNumber].formations["2"][swapped and 3-index or index]do target[k]=v end
+    target.x,target.y,target.z=m.xyz[1],m.xyz[2],m.xyz[3]
+-   target.route=m.name;target.routePoint=0;target.point=nil;target.standingNode=1;a.target=target
++   target.route=m.name;target.standingNode=1;target.routePoint=0
++   target.trainingCall=firstAssembly;target.point=nil;a.target=target
+    local old=previous[id]
+-   a.armPriorEnd=old and old.ended or nil;a.armContinueEnd=a.armPriorEnd;a.armPreviousAnchor=old and old.anchor or nil
++   a.armPriorEnd=old and old.ended or nil;a.armContinueEnd=nil;a.armPreviousAnchor=old and old.anchor or nil
+    a.armWalk=nil;a.armArrival=nil;a.armAdmission=nil;a.armSetup=nil
+    a.prepared=false;a.prepareEndProof=nil;a.ended=false;a.played=false;a.sceneExit=nil
+    a.roleEndProof=nil;a.roleExchangeRound=nil
+@@ -1904,9 +2035,9 @@
+     assert(soldiers.ApplyLifeAction({actor=id,kind="move",target=target},world.realNow)~=false,
+      "arm approach route refused")
+     a.armState="walking";r.assemblyMoves=(r.assemblyMoves or 0)+1
+-   elseif nearMark(old.live,old.anchor,.005,.01) and nearMark(old.live,target,.02,.025)then
+-    a.motionStage="arm_continued";a.armState="continued"
+-   else a.armContinueEnd=nil;a.motionStage="arm_return_needed";a.armState="needs_walk" end
++   else
++    a.motionStage="arm_return_needed";a.armState="needs_walk"
++   end
+   end
+   return true
+  end
+@@ -1948,13 +2079,17 @@
+     local p=position(a.id)
+     if a.armState=="needs_walk"then
+      local walk={id=a.id,staff=a.staff,identity=a.identity,side=a.armSide,round=r.session.roundSerial,
+-      route=a.target.route,routePoint=0,standingNode=1,from=copyPoint(p),issuedAt=raw(),priorEndCommandId=a.armPriorEnd and a.armPriorEnd.commandId or nil,priorEndReceivedAt=a.armPriorEnd and a.armPriorEnd.receivedAt or nil}
++      route=a.target.route,routePoint=a.target.routePoint,standingNode=a.target.standingNode,from=copyPoint(p),issuedAt=raw(),priorEndCommandId=a.armPriorEnd and a.armPriorEnd.commandId or nil,priorEndReceivedAt=a.armPriorEnd and a.armPriorEnd.receivedAt or nil}
+      a.armWalk=walk;evidence.walkedRecoveries[#evidence.walkedRecoveries+1]=walk
+      request(a,{id="SpecialAction",action="PlayMotion",isDisable=true});a.motionOwned=false
+      assert(soldiers.ApplyLifeAction({actor=a.id,kind="move",target=a.target},world.realNow)~=false,
+       "arm recovery route refused");a.armState="walking";a.motionStage="arm_return_walk"
+     end
+-    if nearMark(p,a.target,.02,.025)then
++    if a.armWalk and not a.armWalk.middle and math.abs(p.y-a.target.y)<.08
++      and not nearMark(p,a.armWalk.from,.12,.08) and not nearMark(p,a.target,.12,.08) then
++      a.armWalk.middle=copyPoint(p);a.armWalk.middleAt=raw()
++     end
++     if (not a.armWalk or a.armWalk.middle) and nearMark(p,a.target,.02,.025) and shapeReady() then
+      local last=a.armArrival;a.armArrival=copyPoint(p)
+      if last and nearMark(p,last,.002,.002)then
+       local resource=item(a,r.session.roundSerial);a.armAnchor=copyPoint(p);a.expectedNeutralAnchor=copyPoint(p)
+@@ -2295,11 +2430,16 @@
+     local planned=calibrationSites[slot]
+     if r.scene then
+      local firstMark,secondMark=planned.common,planned.neutral
+-     if station.walkedMarks then firstMark,secondMark=station.walkedMarks[1],station.walkedMarks[2] end
+-     if pair.reverse then firstMark,secondMark=secondMark,firstMark end
++     -- Standing partners keep their physical sides. Swap the opening role and fit its
++     -- facing to the two planted feet after their ordinary walk back to their marks.
++     if r.scene=="punch_counter" and pair.reverse then firstMark,secondMark=secondMark,firstMark end
++     if not trainingApproaches.hasWalkIn[r.scene] then
++      if station.walkedMarks then firstMark,secondMark=station.walkedMarks[1],station.walkedMarks[2] end
++      if pair.reverse then firstMark,secondMark=secondMark,firstMark end
++     end
+      planned=usesSceneMarks(r.scene) and formation.SceneMarks(firstMark,secondMark,sceneOffset(r.scene))
+       or formation.ArmCheckMarks(firstMark,secondMark)
+-     if usesMatchedHold(r.scene) and station.walkedMarks then
++     if usesMatchedHold(r.scene) and not trainingApproaches.hasWalkIn[r.scene] and station.walkedMarks then
+       planned.common,planned.neutral=copyPoint(firstMark),copyPoint(secondMark)
+      end
+      active.anchor,active.heading=planned.common,planned.heading
+@@ -2318,10 +2458,19 @@
+       else point=targetIndex==1 and planned.common or planned.getup end
+       target.x,target.y,target.z=point.x,point.y,point.z
+       if usesMatchedHold(r.scene) then
+-       target.route=trainingApproaches[r.scene][slot][index]
++       local entrance=index
++       if trainingApproaches.hasWalkIn[r.scene] and r.scene~="punch_counter" then entrance=id==pair.initiator and 1 or 2 end
++       target.route=trainingApproaches[r.scene][slot][entrance]
+        target.routePoint=0
++       target.trainingCall=firstAssembly or r.scene=="punch_counter" or r.scene=="kick_cycle"
++       target.standingNode=1
+       end
+       a.target=target
++      a.walkIn=nil
++      if trainingApproaches.hasWalkIn[r.scene] then
++       local dx,dz=planned.neutral.x-planned.common.x,planned.neutral.z-planned.common.z
++       a.walkIn={entry=assert(trainingApproaches.entry[target.route],"unregistered walking approach"),stationSpan=math.sqrt(dx*dx+dz*dz)}
++      end
+      end
+      a.sceneReturn=nil;a.sceneExit=nil;a.continuousStart=nil;a.actionStart=nil;a.roundPlaybackAnchor=nil;a.counterReadySent=nil;a.counterArrivalSample=nil
+      a.ended=false;a.played=false;a.prepared=not firstAssembly and not exchange;a.prepareEndProof=nil;a.roleExchangeRound=exchange and r.session.roundSerial or nil;a.motionStage=nil;a.pair=active;a.roleEndProof=nil;a.neutralSeq=0;a.neutralCommand=nil;a.neutralPath=nil;a.neutralEndProof=nil;a.neutralOrigin=nil;a.neutralStationAnchor=nil;a.neutralDisplacement=nil;a.neutralVertical=nil;a.neutralPositionDelta=nil;a.calibrationGetupStart=nil;a.expectedNeutralAnchor=nil;a.requestedExpectedAnchor=nil;a.neutralEntry=nil;a.neutralEntryMotion=nil
+@@ -2332,19 +2481,20 @@
+       if not r.scene then a.calibrationGetupStart=copyPoint(receiver and planned.getup or planned.common) end
+       a.expectedNeutralAnchor=copyPoint(receiver and planned.neutral or planned.common)
+      end
+-     a.punchContinuation=previousPunch[a.id]
++     a.punchContinuation=nil -- Each role exchange now returns through normal locomotion.
+      a.punchPriorEnd=previousPunch[a.id] and previousPunch[a.id].ended or nil
+      a.punchAdmission=nil
+      a.alignCommand=InfCore.StrCode32(epoch..":align:"..r.session.roundSerial..":"..a.id)
+      if firstAssembly then
+       request(a,{id="SpecialAction",action="PlayMotion",isDisable=true})
++      local dispatchTarget=a.target
+       local dispatch
+       if r.arrivalReview then
+        -- Callback/cache telemetry only: source-effective point is not an engine readback/ack.
+        dispatch={schema="cqc-assembly-dispatch-v1",token=r.arrivalReview.token,epoch=r.epoch,round=r.session.roundSerial,id=a.id,identity=a.identity,kind="move",
+-        intendedRoute=a.target.route,intendedPoint=a.target.point,intendedPointSpecified=a.target.point~=nil,
+-        intendedRoutePoint=a.target.routePoint,intendedRoutePointSpecified=a.target.routePoint~=nil,
+-        effectiveRoute=a.target.route,effectivePoint=a.target.routePoint or 0,effectivePointBasis="pinned-provider-routePoint-default",
++        intendedRoute=dispatchTarget.route,intendedPoint=dispatchTarget.point,intendedPointSpecified=dispatchTarget.point~=nil,
++        intendedRoutePoint=dispatchTarget.routePoint,intendedRoutePointSpecified=dispatchTarget.routePoint~=nil,
++        effectiveRoute=dispatchTarget.route,effectivePoint=dispatchTarget.routePoint or 0,effectivePointBasis="pinned-provider-routePoint-default",
+         startedRaw=raw(),worldRealNow=world.realNow,returnedNormally=false,nativePcallObserved=false,nativeAcceptanceVerified=false}
+        local needs=world.actors[a.id].needs
+        for _,key in ipairs({"hunger","thirst","fatigue","hygiene","social","bladder"})do
+@@ -2354,11 +2504,11 @@
+        a.assemblyDispatch=dispatch
+       end
+       local diagnostics=dispatch and{record=dispatch,ownerInfo=a.info,control=r.arrivalReview.control}or nil
+-      local result=soldiers.ApplyLifeAction({actor=a.id,kind="move",target=a.target},world.realNow,diagnostics)
++      local result=soldiers.ApplyLifeAction({actor=a.id,kind="move",target=dispatchTarget},world.realNow,diagnostics)
+       if dispatch then
+        dispatch.returnedRaw=raw();dispatch.returnedNormally=true;dispatch.firstResultType=type(result)
+        dispatch.cachedRouteAfter=a.info.route;dispatch.cachedRoutePointAfter=a.info.routePoint
+-       dispatch.cachedAssignedAtAfter=a.info.assignedAt;dispatch.cachedTargetSameAfter=a.info.target==a.target
++       dispatch.cachedAssignedAtAfter=a.info.assignedAt;dispatch.cachedTargetSameAfter=a.info.target==dispatchTarget
+        if type(result)=="boolean"then dispatch.firstResult=result
+        elseif type(result)=="number"then
+         dispatch.firstResultFinite=result==result and math.abs(result)<math.huge
+@@ -2387,7 +2537,7 @@
+      local prev=assert(a.lastMotion)
+      assert(a.identity==identity and same(a) and a.logicalActor==world.actors[id] and a.logicalActor.activityOwner==r.epoch
+       and a.info.activityOwner==r.epoch and a.info.lifeControlled and a.motionOwned and not prev.disabled
+-      and (groundedChild or prev.startRot==a.pair.heading) and command~=prev.commandId,"kick action lost participant, heading or motion")
++      and (groundedChild or prev.startRot==a.pair.heading+scoreActions(r.scene)[math.max(1,actionIndex-1)][role].sourceRootYaw) and command~=prev.commandId,"kick action lost participant, heading or motion")
+      if actionIndex==1 then
+       assert(matchingPrepareEnd(r,a) and prev.commandId==a.alignCommand and prev.path==heldPath(r.scene,role),
+        "kick entry does not own the ready pose")
+@@ -2401,6 +2551,16 @@
+      actionStart={id=id,identity=identity,staff=a.staff,slot=a.pair.slot,role=role,round=r.session.roundSerial,
+       epoch=r.epoch,actionIndex=actionIndex,action=action.name,path=action[role].path,frames=action.frames,
+       fromCommand=prev.commandId,commandId=command,phaseDeadline=r.session.phaseDeadline}
++     if r.scene=="kick_cycle" then
++      local clip=action[role]
++      -- Fox subtracts the clip's first root orientation from the requested yaw.
++      -- Put each role in the same scene frame, including the prone and rising entries.
++      actionStart.requestedYaw=a.pair.heading+clip.sourceRootYaw
++      actionStart.clipEntry=formation.ScenePoint(a.expectedNeutralAnchor,a.pair.heading,clip.entry)
++      local foot=position(id)
++      assert(nearMark(foot,actionStart.clipEntry,.02,.025),"kick phase does not start at the prior planted position")
++      actionStart.plantedEntry=copyPoint(foot)
++     end
+      r.actionStarts[#r.actionStarts+1]=actionStart
+      a.sceneExit=nil;a.roleEndProof=nil;a.actionStart=actionStart
+     end
+@@ -2455,7 +2615,7 @@
+     a.continuousStart=continuous;r.continuousStarts[#r.continuousStarts+1]=continuous
+    end
+     if actionStart then a.motionStage="kick_action" end
+-    local startPoint=actionStart and a.expectedNeutralAnchor or a.pair.anchor
++    local startPoint=actionStart and (actionStart.plantedEntry or a.expectedNeutralAnchor) or a.pair.anchor
+     if r.scene=="punch_counter" then
+      startPoint=copyPoint(a.expectedNeutralAnchor)
+      -- Both continuous role clips now start at the soldier's own walked mark.
+@@ -2465,7 +2625,7 @@
+     -- Paired body playback has no damage, native attacks, player camera or pad commands.
+    request(a,{id="SpecialAction",action="PlayMotion",path=r.scene and actionPath(r.scene,role,actionIndex) or paired and role=="receiver"and proof.receiverPath or proof.techniquePath,
+      startPos=not groundedChild and paired and Vector3(startPoint.x,startPoint.y,startPoint.z)or nil,
+-     startRot=not groundedChild and paired and a.pair.heading or nil,autoFinish=not paired,override=true,enableMessage=true,enableFinishInterrupted=false,
++     startRot=not groundedChild and paired and (actionStart and actionStart.requestedYaw or a.pair.heading) or nil,autoFinish=not paired,override=true,enableMessage=true,enableFinishInterrupted=false,
+     enableGravity=false,enableCollision=false,interpFrame=0,startFrame=0,commandId=command},continuous or actionStart)
+    return true
+   end
+@@ -2585,7 +2745,7 @@
+    local planner={Build=function(actors,mode)return formation.Build(pairs,actors,mode)end}
+   r.session=drill.New(planner,selected,port,{drillId=epoch,motionMode=mode,pairedPlaybackVerified=paired,
+    techniquePlaybackVerified=proof.techniquePlaybackVerified==true,reversibleOwnershipVerified=proof.reversibleOwnershipVerified==true,
+-   continuousRoleRounds=r.scene=="arm_check_cycle" or r.scene=="punch_counter",actionScore=gunChild and "gun_counter_10" or r.actionStarts and "kick_cycle" or nil,singleRehearsal=r.scene=="arm_check",rehearsalRounds=(gunChild or usesSceneMarks(r.scene)) and 4 or nil,clockKind="monotonic-real-seconds",layoutMode="parallel",initialAlignSeconds=r.arrivalReview and 12 or 180,alignSeconds=12,playSeconds=12,restSeconds=0,
++   continuousRoleRounds=r.scene=="arm_check_cycle" or r.scene=="punch_counter",actionScore=gunChild and "gun_counter_walk" or r.actionStarts and "kick_cycle" or nil,singleRehearsal=r.scene=="arm_check",rehearsalRounds=(gunChild or usesSceneMarks(r.scene)) and 4 or nil,clockKind="monotonic-real-seconds",layoutMode="parallel",initialAlignSeconds=r.arrivalReview and 12 or 180,alignSeconds=12,playSeconds=12,restSeconds=0,
+    trainingSeconds=300,totalSeconds=1200})
+   local originalStop=r.session.Stop
+   r.session.Stop=function(reason)
+@@ -2662,7 +2822,7 @@
+       handler=function(id)if run==r and id==actor.id then r.cancelReason="participant injured or interrupted"end end}
+     end
+    end
+-   local ok,e=pcall(function()r.listener=observer.Attach(assert(InfMain.messageExecTable),subscriptions);assert(r.session.Start(raw()))end)
++   local ok,e=pcall(function()r.listener=observer.Attach(assert(InfMain.messageExecTable),subscriptions);assert(r.session.Start(raw()),r.session.reason or "training arrangement failed")end)
+   if not ok then api.Stop("start failed");error(e)end
+   return true
+  end
+@@ -2789,7 +2949,12 @@
+       if not usesMatchedHold(r.scene) then return true end
+       local firstPos,secondPos=position(first.id),position(second.id)
+       local measured=formation.SceneMarks(firstPos,secondPos,sceneOffset(r.scene))
+-      if not nearMark(firstPos,measured.common,.005,.01) or not nearMark(secondPos,measured.neutral,.005,.01) then
++      if first.walkIn and not (first.walkIn.via and second.walkIn.via) then return false end
++      local fitRadius=r.scene=="punch_counter" and punchFitRadius or r.scene=="kick_cycle" and .02 or .005
++      local radius=r.scene=="punch_counter" and punchRouteRadius or .025
++      local offRoute=first.walkIn and
++       (not nearMark(firstPos,first.target,radius,.025) or not nearMark(secondPos,second.target,radius,.025))
++      if offRoute or not nearMark(firstPos,measured.common,fitRadius,.01) or not nearMark(secondPos,measured.neutral,fitRadius,.01) then
+        pair.lastWalkedSample=nil
+        return false
+       end
+@@ -2817,7 +2982,7 @@
+       local cmd={id="SpecialAction",action="PlayMotion",path=heldPath(r.scene,role),autoFinish=false,override=true,
+        enableMessage=true,enableFinishInterrupted=false,enableGravity=false,enableCollision=false,
+        interpFrame=entering and 6 or 0,startFrame=0,startPos=not groundedChild and Vector3(target.x,target.y,target.z)or nil,
+-        startRot=not groundedChild and pair.heading or nil,commandId=a.alignCommand}
++        startRot=not groundedChild and (r.scene=="kick_cycle" and pair.heading+scoreActions(r.scene)[1][role].sourceRootYaw or pair.heading) or nil,commandId=a.alignCommand}
+       if a.sceneReturn then
+        a.sceneReturn.holdPath=cmd.path;a.sceneReturn.holdHeading=cmd.startRot
+         a.sceneReturn.holdAnchor=cmd.startPos and copyPoint(target)or nil
+@@ -2828,6 +2993,9 @@
+      end
+       for _,pair in ipairs(r.pairs)do
+        local first,second=r.byId[pair.initiator],r.byId[pair.receiver]
++       if first.walkIn then
++        observeWalkIn(first,position(first.id));observeWalkIn(second,position(second.id))
++       end
+        local function arrived(a,target)
+         local p=position(a.id);local t=target or a.target
+         return t and(p.x-t.x)^2+(p.z-t.z)^2<.25 and math.abs(p.y-t.y)<.25
+@@ -2845,20 +3013,36 @@
+           assert(same(a), "role exchange staff changed")
+           local live = position(a.id)
+           reported[a.id] = live
++          local stationRadius=a.walkIn and math.max(1.25,a.walkIn.stationSpan+.10) or 1.25
+           if a.exchangeWalk then
+-           assert(a.motionStage == "return_walk" and nearMark(live, target, 1.25, .25), "return walk left the station")
++           assert(a.motionStage == "return_walk" and nearMark(live, target, stationRadius, .25), "return walk left the station")
+           else
+            assert(a.motionOwned and nearMark(live, origin, .5, .25), "role exchange lost the previous station mark")
+           end
+-          if usesMatchedHold(r.scene) then
+-           assert(nearMark(assert(a.previousReturnMark),target,.002,.002),"authored return ends away from next role mark")
+-          end
+-          assert((origin.x-target.x)^2+(origin.z-target.z)^2<1.5625 and math.abs(origin.y-target.y)<.25,"role exchange outside calibrated station")
++          assert((origin.x-target.x)^2+(origin.z-target.z)^2<stationRadius^2 and math.abs(origin.y-target.y)<.25,"role exchange outside calibrated station")
+          end
+          local ready = true
+          if usesMatchedHold(r.scene) then
+           for _, a in ipairs({first, second}) do
+-           if not readyAtNextRole(a, reported[a.id]) then ready = false end
++           if not readyAtNextRole(a,reported[a.id],r.scene=="punch_counter") then ready=false end
++          end
++         end
++         if ready and usesMatchedHold(r.scene) then
++          -- Refit the facing from both actual feet. A stationary but misplaced
++          -- partner cannot cause the other soldier to be moved into contact.
++          local front,back=reported[first.id],reported[second.id]
++          local fit=formation.SceneMarks(front,back,sceneOffset(r.scene))
++          local fitRadius=r.scene=="punch_counter" and punchFitRadius or .02
++          ready=nearMark(front,fit.common,fitRadius,.025) and nearMark(back,fit.neutral,fitRadius,.025)
++          if ready then
++           pair.anchor,pair.heading=copyPoint(front),fit.heading
++           first.expectedNeutralAnchor,second.expectedNeutralAnchor=copyPoint(front),copyPoint(back)
++           if r.scene=="punch_counter" then
++            for _,a in ipairs({first,second})do
++             local p=reported[a.id];a.target.x,a.target.y,a.target.z=p.x,p.y,p.z
++            end
++           end
++           first.stanceHeading,second.stanceHeading=fit.initiatorHeading,fit.receiverHeading
+           end
+          end
+          if ready then
+@@ -2871,7 +3055,11 @@
+              requested=copyPoint(target),reportedStart=copyPoint(a.exchangeOrigin),commandId=a.alignCommand}
+             if a.exchangeWalk then
+              a.sceneReturn.walkedReturn = {route=a.exchangeWalk.route, from=a.exchangeWalk.from,
+-              arrived=copyPoint(a.exchangeWalk.arrival), issued=a.exchangeWalk.issued, held=raw()}
++              arrived=copyPoint(a.exchangeWalk.arrival), issued=a.exchangeWalk.issued, held=raw(),
++              approach=a.walkIn and a.walkIn.via and copyPoint(a.walkIn.via) or nil,
++             outwardRoute=a.exchangeWalk.outbound and a.exchangeWalk.outbound.route or nil,
++             outwardTurn=a.exchangeWalk.turn and copyPoint(a.exchangeWalk.turn) or nil,
++             goal=copyPoint(a.exchangeWalk.goal),middle=a.exchangeWalk.middle and copyPoint(a.exchangeWalk.middle) or nil}
+             end
+             r.sceneReturns[#r.sceneReturns+1]=a.sceneReturn
+            end
+@@ -2890,7 +3078,7 @@
+          for _,a in ipairs({first,second})do
+           if not a.counterReadySent then
+            local p=position(a.id)
+-           if nearMark(p,a.target,.02,.025) then
++           if a.walkIn and a.walkIn.via and nearMark(p,a.target,.02,.025) then
+             local previous=a.counterArrivalSample;a.counterArrivalSample=copyPoint(p)
+             if previous and nearMark(p,previous,.002,.002)then
+              a.motionOwned=true;a.motionStage="prepare";a.info.target=nil;a.expectedNeutralAnchor=copyPoint(p)
+@@ -2902,7 +3090,9 @@
+          if first.counterReadySent and second.counterReadySent then
+           local a,b=first.expectedNeutralAnchor,second.expectedNeutralAnchor
+           local measured=formation.SceneMarks(a,b,sceneOffset(r.scene))
+-          assert(nearMark(a,measured.common,.005,.01) and nearMark(b,measured.neutral,.005,.01),"counter walked spacing changed")
++          -- Both feet have already settled within the two-centimetre mark radius.
++          -- Check the pair with the same physical accuracy before advancing.
++          assert(nearMark(a,measured.common,.02,.01) and nearMark(b,measured.neutral,.02,.01),"counter walked spacing changed")
+           r.stations[pair.slot].walkedMarks={copyPoint(a),copyPoint(b)}
+           pair.anchor,pair.heading=copyPoint(a),measured.heading;pair.preparing=true
+          end
+@@ -3066,12 +3256,12 @@
+      end
+     end
+          end
+-local manualGathering=manual and (scene=="punch_counter" or scene=="kick_cycle")
+-     and world.group and world.group.kind=="GATHERING"
++    -- PrepareActivity yields a conversation to the requested class and preserves formal assemblies.
++    local manualGathering=manual and world.group and world.group.kind=="GATHERING"
+     assert(safe() and not world.assemblyReservation and (not world.group or manualGathering),"normal unreserved Command required")
+     local cohort,reason
+     if scheduled then cohort=origin.cohort
+-    else cohort,reason=selectCohort(roster,observations,4,true,false) end
++    else cohort,reason=selectCohort(roster,observations,4,true,false,manual==true) end
+     assert(cohort,reason)
+     table.sort(cohort,function(a,b)return a.identity<b.identity end)
+     local byId={};for _,a in ipairs(roster)do byId[a.id]=a end
+--- a/mod/nlab/CqcDrillSession.lua
++++ b/mod/nlab/CqcDrillSession.lua
+@@ -11,7 +11,8 @@
+  config=config or{}
+  local kickScore=config.actionScore=="kick_cycle"
+  local gunScore=config.actionScore=="gun_counter_10"
+- local scored=kickScore or gunScore
++ local walkedGun=config.actionScore=="gun_counter_walk"
++ local scored=kickScore or gunScore or walkedGun
+  local actionCount=gunScore and 10 or 4
+  local continuousRoleRounds = config.continuousRoleRounds == true
+  assert(config.actionScore==nil or scored and config.rehearsalRounds==4,"unknown action score")
+@@ -209,7 +210,7 @@
+      local aligned, problem = observe("align")
+      if problem then session.Stop(problem)
+      elseif aligned then play(now) end
+-    else session.state="RESTING";session.restUntil=now+restSeconds;if kickScore then session.nextPoll=0 end end
++    else session.state="RESTING";session.restUntil=now+restSeconds;if kickScore or walkedGun then session.nextPoll=0 end end
+    end
+   elseif now>=session.phaseDeadline then session.Stop("phase deadline")end
+  end
+--- a/mod/modules/NpcSoldiers.lua
++++ b/mod/modules/NpcSoldiers.lua
+@@ -104,7 +104,7 @@
+  elseif action.kind=='move'then
+   if not(action.target and action.target.route)then if diagnostic then diagnostic.providerExit="missing-route"end;return end
+   a.lifeControlled=true;a.target=action.target;a.reason='ordered destination';a.detourUntil=nil
+-  assign(action.actor,a,action.target.route,now,action.target.urgency=='muster',action.target.routePoint,diagnostic)
++  assign(action.actor,a,action.target.route,now,action.target.urgency=='muster' or action.target.trainingCall==true,action.target.routePoint,diagnostic)
+   if diagnostic then diagnostic.providerExit="assigned"end
+  elseif action.kind=='hold'then a.lifeControlled=true;a.target=nil;a.reason='native standing wait'
+  elseif action.kind=='nativeDuty'then a.lifeControlled=true;a.target=nil;a.reason='duty: '..tostring(action.target and action.target.duty or 'patrol');a.dutyUntil=now+120;roam(action.actor,a,now);a.reason='duty patrol';a.lifeControlled=true
+--- a/mod/nlab/CqcRosterPolicy.lua
++++ b/mod/nlab/CqcRosterPolicy.lua
+@@ -8,7 +8,7 @@
+  end
+  return nil
+ end
+-function M.Select(roster,actors,observations,site,limit,deferUnboundNeeds,prepareManual,serviceDue)
++function M.Select(roster,actors,observations,site,limit,deferUnboundNeeds,prepareManual,serviceDue,nearestFirst)
+  assert(limit==4 or limit==6,"training cohort cap must be four or six")
+  local candidates,seen,names={},{},{}
+  for _,s in ipairs(roster)do
+@@ -31,6 +31,9 @@
+   end
+  end
+  table.sort(candidates,function(a,b)
++  -- A player standing at the pads requested an immediate demonstration.
++  -- The scheduled classes continue to distribute practice by training count.
++  if nearestFirst and a.distance~=b.distance then return a.distance<b.distance end
+   if a.count~=b.count then return a.count<b.count end
+   if a.distance~=b.distance then return a.distance<b.distance end
+   return a.identity<b.identity

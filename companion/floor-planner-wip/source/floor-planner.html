@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Mother Base Floor Planner</title>
+    <link rel="stylesheet" href="/floor-planner.css">
+    <script src="/polygon-clipping.js" defer></script>
+    <script src="/map-geometry.js" defer></script>
+    <script src="/floor-planner.js" defer></script>
+</head>
+<body>
+    <nav id="workspace-tabs" role="tablist" aria-label="Mother Base workspace">
+        <button id="soldiers-tab" role="tab" aria-controls="soldiers-panel" aria-selected="false" tabindex="-1">Live soldiers</button>
+        <button id="planner-tab" role="tab" aria-controls="planner-panel" aria-selected="true">Floor planner</button>
+    </nav>
+    <section id="soldiers-panel" role="tabpanel" aria-labelledby="soldiers-tab" hidden>
+        <iframe id="soldiers-frame" title="Live soldier cards, routines and destinations"></iframe>
+    </section>
+    <section id="planner-panel" role="tabpanel" aria-labelledby="planner-tab">
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">MB</div>
+            <div><p class="eyebrow">IMMERSIVE MOTHER BASE</p><h1>Floor Planner</h1></div>
+        </div>
+        <div class="header-actions">
+            <div id="status" role="status" aria-live="polite">Loading the map…</div>
+            <details class="menu">
+                <summary>Export &amp; import</summary>
+                <div class="menu-body">
+                    <button id="export" type="button">Export draft JSON</button>
+                    <button id="placements-export" type="button">Export usable placements</button>
+                    <button id="svg-export" type="button">Export current map</button>
+                    <label class="file-button">Import draft JSON<input id="import" type="file" accept="application/json,.json"></label>
+                </div>
+            </details>
+            <button id="save" class="primary" type="button">Save draft</button>
+        </div>
+    </header>
+    <main>
+        <aside class="left panel" aria-label="Map controls">
+            <div class="section">
+                <h2>Location</h2>
+                <label class="field">Base layout<select id="layout"></select></label>
+                <label class="field">Platform<select id="platform"></select></label>
+                <label class="field">Floor<select id="floor"></select></label>
+                <p id="floor-info" class="secondary"></p>
+                <details>
+                    <summary>Survey and custom floors</summary>
+                    <label class="check"><input type="checkbox" id="raw-layers"> Show individual height layers</label>
+                    <div class="small-actions"><button id="rename-floor" type="button">Rename floor</button><button id="add-floor" type="button">Add floor</button></div>
+                    <div id="evidence" class="secondary"></div>
+                </details>
+            </div>
+            <div class="section">
+                <h2>Layers</h2>
+                <div class="player-tools"><label class="check"><input type="checkbox" id="player-layer" checked><span class="snake-key" aria-hidden="true">▲</span>Snake</label>
+                    <button id="find-snake" type="button" disabled>Find Snake</button></div>
+                <p id="player-state" class="secondary">Waiting for a live Mother Base position</p>
+                <label class="check"><input type="checkbox" id="draft-layer" checked><span class="dot draft"></span>Your draft</label>
+                <label class="check"><input type="checkbox" id="mod-layer" checked><span class="dot mod"></span>Mod layout</label>
+                <label class="check"><input type="checkbox" id="stock-layer" checked><span class="dot stock"></span>Stock fixtures</label>
+                <label class="check"><input type="checkbox" id="photo-layer" checked><span class="dot photo"></span>Photo markers</label>
+                <label class="check"><input type="checkbox" id="wall-layer" checked><span class="dot wall"></span>Mapped walls</label>
+                <label class="check"><input type="checkbox" id="roof-layer"><span class="dot roof"></span>Roof outlines</label>
+                <details>
+                    <summary>Map detail</summary>
+                    <label class="check"><input type="checkbox" id="labels" checked> Names</label>
+                    <label class="check"><input type="checkbox" id="grid-layer" checked> Grid</label>
+                    <label class="check"><input type="checkbox" id="nav-layer"> Navigation triangles</label>
+                </details>
+            </div>
+            <div class="section marks-section">
+                <h2>Map items <span id="count"></span></h2>
+                <label class="sr-only" for="item-search">Find a map item</label>
+                <label class="field" id="training-drill-field" hidden>Training drill
+                    <select id="training-drill"></select>
+                </label>
+                <input type="search" id="item-search" placeholder="Find a map item">
+                <div id="annotations" class="item-list"></div>
+            </div>
+        </aside>
+        <section class="canvas-panel" aria-label="Placement map">
+            <div class="toolbar">
+                <div class="tools" role="group" aria-label="Map tools">
+                    <button type="button" data-tool="select" aria-pressed="true" title="Select and edit (V)">Select</button>
+                    <button type="button" data-tool="pan" aria-pressed="false" title="Pan (H or Space + drag)">Pan</button>
+                    <button type="button" data-tool="point" aria-pressed="false" title="Point (P)">Point</button>
+                    <button type="button" data-tool="polygon" aria-pressed="false" title="Polygon (G)">Polygon</button>
+                    <button type="button" data-tool="circle" aria-pressed="false" title="Circle (C)">Circle</button>
+                </div>
+                <label class="inline">Snap<select id="snap"><option value="0">Off</option><option value=".25">0.25 m</option><option value=".5">0.5 m</option><option value="1" selected>1 m</option><option value="2">2 m</option><option value="5">5 m</option></select></label>
+                <div class="tools utility" role="group" aria-label="View and history">
+                    <button type="button" id="undo" aria-label="Undo" title="Undo (Ctrl+Z)">↶</button>
+                    <button type="button" id="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)">↷</button>
+                    <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+                    <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+                    <button type="button" id="fit" title="Fit the floor (Home)">Fit</button>
+                    <button type="button" id="focus-training" hidden title="Show the selected drill on Command 1">CQC stations</button>
+                </div>
+            </div>
+            <div id="draw-bar" class="draw-bar" hidden>
+                <label class="inline">Category<select id="draw-category">
+                    <option value="muster">Muster</option><option value="cqc">CQC</option>
+                    <option value="circle">Gathering</option><option value="duty">Service or duty</option>
+                    <option value="asset">Fixture or asset</option><option value="room">Room</option>
+                    <option value="shooting">Shooting practice</option><option value="staff">Staff</option>
+                    <option value="protected">Protected</option><option value="no-touch">No-touch</option>
+                </select></label>
+                <span id="draw-hint"></span>
+                <button id="finish" type="button" hidden>Finish polygon</button>
+                <button id="cancel" type="button">Cancel</button>
+            </div>
+            <div class="map">
+                <div class="map-location"><span id="map-platform">Mother Base</span><strong id="map-floor">Loading</strong></div>
+                <svg id="plan" tabindex="0" role="application" aria-label="Floor plan. Scroll to zoom. Space and drag or use arrows to pan."></svg>
+            </div>
+            <div class="map-footer"><span id="coordinates">World coordinates in metres</span><span id="scale"></span></div>
+        </section>
+        <aside class="right panel" aria-label="Photos and placement details">
+            <section class="section">
+                <div class="section-heading"><h2>In-game views</h2><span id="photo-count" class="secondary"></span></div>
+                <div id="photo-content" hidden>
+                    <button id="open-photo" class="photo-button" type="button" aria-label="Enlarge this game screenshot"><img id="photo" alt=""></button>
+                    <div class="photo-caption">
+                        <button id="previous-photo" type="button" aria-label="Previous game view">‹</button>
+                        <div><strong id="photo-title"></strong><p id="photo-subtitle" class="secondary"></p></div>
+                        <button id="next-photo" type="button" aria-label="Next game view">›</button>
+                    </div>
+                    <button id="locate-photo" class="wide" type="button">Find view on map</button>
+                </div>
+                <p id="no-photo" class="secondary">Choose a floor to see its available game views.</p>
+            </section>
+            <section class="section">
+                <h2>Placement</h2>
+                <p id="empty-selection" class="secondary">Select a map item or draw a new placement.</p>
+                <p id="station-key" class="secondary" hidden>Standing arrows show facing. Dotted lines show the walk-ins. A solid line joins standing-punch partners. Gold diamonds mark each counter soldier’s round-two position.</p>
+                <section id="feature-card" hidden>
+                    <h3 id="feature-title"></h3>
+                    <p id="feature-source" class="secondary"></p>
+                    <p id="feature-description"></p>
+                    <button id="edit-feature" type="button" class="primary wide">Edit in draft</button>
+                </section>
+                <section id="editor" hidden>
+                    <label class="field">Name<input id="label" maxlength="160"></label>
+                    <div class="two-col">
+                        <label class="field">Heading (°)<input id="heading" type="number" step="1"></label>
+                        <label class="field">Height (m)<input id="height" type="number" step="any"></label>
+                    </div>
+                    <label id="radius-label" class="field" hidden>Radius (m)<input id="radius" type="number" min=".01" max="10000" step="any"></label>
+                    <div class="small-actions">
+                        <button id="rotate-left" type="button">↶ 15°</button>
+                        <button id="rotate-right" type="button">15° ↷</button>
+                    </div>
+                    <div id="coverage-result" class="placement-result" aria-live="polite"></div>
+                    <label class="field">Notes<textarea id="notes" maxlength="4000" rows="2"></textarea></label>
+                    <details>
+                        <summary>Exact coordinates</summary>
+                        <label class="field">Category<select id="category"></select></label>
+                        <label class="field">World X, Z per vertex<textarea id="vertices" rows="4" spellcheck="false"></textarea></label>
+                        <label class="field">Move to floor<select id="move-floor"></select></label>
+                        <button id="move-to-floor" type="button">Move placement</button>
+                        <pre id="binding"></pre>
+                    </details>
+                    <div class="small-actions editor-actions">
+                        <button id="apply" type="button">Apply fields</button>
+                        <button id="move-pair" type="button" hidden title="Move and turn both soldiers and their route marks together in the draft">Move whole station here</button>
+                        <button id="delete" type="button" class="danger">Delete</button>
+                    </div>
+                    <button id="copy-location" class="primary wide" type="button">Copy location</button>
+                    <textarea id="location-reference" readonly spellcheck="false" aria-label="Placement reference" hidden></textarea>
+                </section>
+            </section>
+            <div class="section">
+                <details><summary>Draft settings</summary>
+                    <label class="field">Title<input id="title" maxlength="160"></label>
+                    <button id="recover-local" type="button" hidden>Recover browser backup</button>
+                </details>
+                <details><summary>Map controls</summary>
+                    <p class="secondary">Scroll to zoom. Space + drag, middle drag, or arrow keys pan. Drag a mark to move it. Drag a polygon corner to reshape it or double-click an edge to add a corner. Alt + click removes a corner. Drag the heading arrow to rotate.</p>
+                </details>
+            </div>
+        </aside>
+    </main>
+    <dialog id="photo-dialog"><form method="dialog"><button type="submit" aria-label="Close game view">Close</button></form><img id="full-photo" alt=""><p id="full-caption"></p></dialog>
+    </section>
+</body>
+</html>

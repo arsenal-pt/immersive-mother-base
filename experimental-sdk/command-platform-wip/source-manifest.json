@@ -1,0 +1,2879 @@
+{
+  "schema": 1,
+  "snapshotDate": "2026-11-30",
+  "sourceBaseline": "b515b2a67415b8e614e959ffcb35da68532e2131",
+  "files": {
+    "experimental-sdk/command-platform-wip/development/Animation-Research-Workflow.md": {
+      "sha256": "6a403db2ce7956415cf1e70b9317676e8bb4c3f7ec93acb7289c45adf2d5aa9f",
+      "bytes": 15356
+    },
+    "experimental-sdk/command-platform-wip/development/Command-Facilities/Shower-Doorway/ServiceAdapterTests.lua": {
+      "sha256": "098d89f9df0ffe6e09afa512fe75ae284c5a2fb76917cf357b709f288e45cc12",
+      "bytes": 24629
+    },
+    "experimental-sdk/command-platform-wip/development/Command-Facilities/Shower-Doorway/Stage-Walked-Shower.py": {
+      "sha256": "1bdeed6197d7f70e1021a0f9e9c99cdfba7b7667a8062013013fbe6717a55960",
+      "bytes": 6882
+    },
+    "experimental-sdk/command-platform-wip/development/Command-Facilities/Shower-Doorway/Verify-Walked-Shower.py": {
+      "sha256": "8a8ebb2308983005722ccb73ab9f8d61ca590731f694122ae07cf291f64c0713",
+      "bytes": 4066
+    },
+    "experimental-sdk/command-platform-wip/development/Command-Facilities/Shower-Doorway/Walked-Doorway-Visit.patch": {
+      "sha256": "05d6d30e881da4984f7030b4bd38afafc3c1ac8d6d50ed0260f5741221f09ac3",
+      "bytes": 6498
+    },
+    "experimental-sdk/command-platform-wip/development/CQC-Paired-Training-Notes.md": {
+      "sha256": "6986633c266040bf0a0c2794cd87f7938ab3a8504391df2d105eb75ac6ded291",
+      "bytes": 7678
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Partner-Facing/Build-Cqc-Facing.py": {
+      "sha256": "564e2210c9ca14b8fec4903f763b079d58f2d62d4073637d7a66876afcdf7e6e",
+      "bytes": 4811
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Partner-Facing/Cqc-Partner-Facing.patch": {
+      "sha256": "c4e2a658c19c385575b8217d948c0426f02020529e8a91d7dabe97b0b42e3df4",
+      "bytes": 10792
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Partner-Facing/Test-Cqc-Facing.lua": {
+      "sha256": "744094559e946754288633f3148b3b110d55a00e8a42d8da984a92945f0fcfdd",
+      "bytes": 6371
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Partner-Facing/Test-Cqc-Facing.py": {
+      "sha256": "14397f252fa63dd06eb7775f27363ddc94a671580f097525a72950f72ae9f95d",
+      "bytes": 2318
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/compare_blade_move_refs.py": {
+      "sha256": "507f02b439b5ef8cccedfaaae3b6c569b94b668b746cc010f4053a2eee24985a",
+      "bytes": 4441
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/freeze_disarm_source_check.py": {
+      "sha256": "a906108a1162cdcd541096965101f1593f259a0a10d49650b5a30d50a8b5e1d0",
+      "bytes": 5999
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/Hand-Binding/Analyse-Measured-Relations.py": {
+      "sha256": "59d90f19be90d1748cf0df9218de2b4e16aae3e27a89dc52548e5c7bc6b1640f",
+      "bytes": 3011
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/Hand-Binding/Audit-Model-Groups.py": {
+      "sha256": "0cecc9250b4fa84bf025944b05b1564801362589dd292403df788ab25699e173",
+      "bytes": 1467
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/Hand-Binding/Audit-Prop-Space.py": {
+      "sha256": "9ee5f39bc431b459ee7a54ce882e8b9ac43a27be478fefecef61b984e14d6e8f",
+      "bytes": 2286
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/Hand-Binding/Check-Alternate-Hands.py": {
+      "sha256": "b7b70c3c651c11e8d644e215f786c2bee939ae422e5c9b9835f554e70c5c24c6",
+      "bytes": 6949
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/Hand-Binding/Freeze-Blade-Hand-Report.py": {
+      "sha256": "0492ad2709810a59b7bf6150a606535e3c16d4c50f347994450bb0ac0f22fd7c",
+      "bytes": 17015
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/Hand-Binding/HANDOFF.md": {
+      "sha256": "ddfef9c22fe2a914b5863f700a459ffa938584cde61f5e249ac1d350d1edfcb9",
+      "bytes": 6097
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/Hand-Binding/Inspect-Inputs.py": {
+      "sha256": "51211e810a64cc73507067a1abffa24f4b7b3f9b0a44fea2fad96cadf064b931",
+      "bytes": 2028
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/Hand-Binding/Make-Final-Review.py": {
+      "sha256": "cda5e2692bd7ea499c5ecdfffefbb81eeab449c9d265ac81a6b6df5d9d6cf054",
+      "bytes": 4312
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/Hand-Binding/Measure-Blade-Hands.py": {
+      "sha256": "c404ce989010ffdafe4d7b29fac4314310bd1fa6e77258ed11a04d6b132e2ece",
+      "bytes": 11452
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/Hand-Binding/mesh-hierarchy-qualification/Audit-Blood-Hierarchy.py": {
+      "sha256": "6ee2babaf7a62c33bc2a0b5a103b9ca4cb58dcef40b3eb6ff2aff358e31aaae4",
+      "bytes": 3944
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/Hand-Binding/mesh-hierarchy-qualification/QUALIFICATION.md": {
+      "sha256": "34508726a60331cfc3269cebb94b4d9f15655615a99af5ecf5006c9ffa1ee0e3",
+      "bytes": 673
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/Hand-Binding/Ordinary-DD/Audit-DD-Prop-Provider.py": {
+      "sha256": "595ca20810f9d0fbf17e165a3a709f1143e44ceb441ea0d2d923df12e3543e62",
+      "bytes": 4091
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/Hand-Binding/Ordinary-DD/Check-DD-Fova-Source-R2.py": {
+      "sha256": "14c11e36251f6587bc24b5b682b399bcd270923cf89659938ec7c7028717fad4",
+      "bytes": 5036
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/Hand-Binding/Ordinary-DD/Read-Selected-DD-Parts.py": {
+      "sha256": "ad45e6ae624511eb68b4970f4a2b3b3ab271b9090acdde665656fa4753d53eba",
+      "bytes": 2155
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/Hand-Binding/Qualify-Intervals.py": {
+      "sha256": "9afe7f031bed90a339b715147eb2586a15b3ffc74301d05222e2792d1027b12c",
+      "bytes": 5687
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/Hand-Binding/Render-Blade-Hand-References-r4.py": {
+      "sha256": "539b12b5207e81a697d166ca3730395e26f378083e05f7d29e3059c70953cac6",
+      "bytes": 13024
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/player2-rig-index-check/close_player2_counterpart.py": {
+      "sha256": "ecbf29a22bdeb9d1856305d3a65b9ead52b742f2d8c6215f99df5a5cd81aa1b0",
+      "bytes": 5514
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/player2-rig-index-check/PlayerCounterReadback.cs": {
+      "sha256": "ec217d6917397ff6bfd0cf2ab98cefc99c85f08e571c1fd563c6a01c1c822ffc",
+      "bytes": 7635
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/player2-rig-index-check/prepare_and_verify_original.py": {
+      "sha256": "c97a1c7bcf7570fb5acbb4f8981fbed7d5a1bbf82d76ad9c3a820d214540ff0a",
+      "bytes": 4812
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/player2-rig-index-check/prepare_player_basis.py": {
+      "sha256": "ae9b7b6c7ba05bb20d7d7bd38b3d297d5a3bb53359542502a5e1aa20c3a6d5f5",
+      "bytes": 5041
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/player2-rig-index-check/ReadNormalSnakeIndex.cs": {
+      "sha256": "406bfc297bbb2f3b221a4e624ba08a679bb7d976e16e8cbd98b9470ac55b6ada",
+      "bytes": 3333
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/player2-rig-index-check/ReadNormalSnakePacks.cs": {
+      "sha256": "fd9f6120d39e6f08b7687c50045831c3ea71f8e29afea7a59f29183f78548fb5",
+      "bytes": 5400
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/player2-rig-index-check/ReadNormalSnakePacksR2.cs": {
+      "sha256": "2079593f72d7abf38e556b627005a119541914180d3a046f2e9d455bcf122c78",
+      "bytes": 5395
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/qualify_stock_knife_counter.py": {
+      "sha256": "d588d4283490651f6736dfd95769bd1fc19aed42d688322522d43370d8910946",
+      "bytes": 7446
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/qualify_stock_knife_counter_r2.py": {
+      "sha256": "ab6a0eb8b39a0952ee11fd2f3dfb81926c0ed610e6b5681c95b5959d88c48794",
+      "bytes": 8571
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/stock-counter-clock-binding/audit_counter_channels.py": {
+      "sha256": "87410c88e6d6505098d761fbb8f82e50d51b2ce4edf5b0eb18d008f019dda463",
+      "bytes": 10259
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/stock-counter-clock-binding/audit_counter_channels_r2.py": {
+      "sha256": "4d6dc86690e1c622a929b2475bf5abe4f99ef050eb7f4b47d125fb81547abb45",
+      "bytes": 10655
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/stock-counter-clock-binding/inspect_counter_graphs.py": {
+      "sha256": "afbc0dc0a6b9fc004998f23d87640ed9cbdf5c318fe075f5ee83288d1c82ce6a",
+      "bytes": 8521
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/stock-counter-clock-binding/ListOwnedClockSources.cs": {
+      "sha256": "50aeaf4b2c36096364cd0f5d890a615399974f61fa8d20f3ee598c65828d2acb",
+      "bytes": 2174
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/stock-counter-clock-binding/read_exact_motion_graphs.py": {
+      "sha256": "b366a7b8153c2bed3e04fd174dee50377ed8cd2dcb171f8b48a43d426d2833f6",
+      "bytes": 3072
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/stock-counter-clock-binding/selector-binding-check/probe_mog_selectors.py": {
+      "sha256": "29ae6493f187a5b761b92ffb3e066b82f466a59376f97587483b72ab7215f5e6",
+      "bytes": 4123
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/stock-counter-clock-binding/selector-binding-check/probe_selector_extra_descriptors.py": {
+      "sha256": "f12463ed10e062f4cd7042d945e1acb5be20aa45e87e9cf0ebe91d854b051942",
+      "bytes": 4070
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/stock-counter-clock-binding/selector-binding-check/trace_single_selectors.py": {
+      "sha256": "559e3ccfc77154bf358e347e588f7ed69fe836c6c7bf4a6bed48e43ddeda6f32",
+      "bytes": 5356
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/stock-counter-clock-binding/selector-binding-check/verify_selector_pair_extras.py": {
+      "sha256": "0f1ef57fc132fd2be275016b7defd79fdf910b090545fd5172512fbd19663736",
+      "bytes": 8233
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/stock-counter-pose-check/CounterReadback.cs": {
+      "sha256": "b7ee2ece38dabaefdb72140d5521f2edbdde94bb709243b577102dc2b1207696",
+      "bytes": 10201
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/stock-counter-pose-check/freeze_counter_pose_evidence.py": {
+      "sha256": "37c2479fa6436c068e756f00ef8581054cc1d3bbfe5f3e656d496c11294697f2",
+      "bytes": 7757
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/stock-counter-pose-check/prepare_counter_inputs.py": {
+      "sha256": "1bd6bf467b97c3bf4e23d9cba8ec491833eb87209f9a330038fe6c1a4392f6b7",
+      "bytes": 4281
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/stock-counter-pose-check/prepare_counter_inputs_r2.py": {
+      "sha256": "168d7c6a7b399a768b3a565d86e78678976a83906def8e67f6564ecc14d0f29b",
+      "bytes": 4344
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Disarm/trace_weapon_events.py": {
+      "sha256": "ae4da46e503febb84aba838a13872e7a4e8071f481e1de0fd747267bba99be87",
+      "bytes": 6865
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Motions/Append-Verified-Recovery.py": {
+      "sha256": "2c63aef6b1a8e9040d0596d4a508a2aeefcd645eb0a375728a582b81e950f557",
+      "bytes": 8095
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Motions/Plan-Scene-Stations.py": {
+      "sha256": "55815045d87150f7e114e8626e8d82d704fc5bc048f34ccbc3e3c4865270ae7d",
+      "bytes": 5262
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Motions/project_recovery.py": {
+      "sha256": "c23f5a71472dca4999243770b286c682a5719b4a6fd442d7daa35ce49f4f3171",
+      "bytes": 2973
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Motions/Read-Receiver-Window.py": {
+      "sha256": "d97881f617ef583e71cb43881bd78b4714175d5f06d323f0883c5fa8c4683980",
+      "bytes": 5170
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Motions/verify_recovery.py": {
+      "sha256": "a27c51dc2d6d8aa8d3beb56b70202b7031524f0d8e8b99dad004f5089c30b65f",
+      "bytes": 4474
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Append-Punch-Pair.py": {
+      "sha256": "0d5a540182bdd1234fccdc28c8be58d9a5899cb240b5c484a7dba2de2f9ff6bd",
+      "bytes": 9088
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Compare-Punch-Continuity.py": {
+      "sha256": "f983856a28aa9b76130681933ca3aaa3ee82beccbf6b38a68cff8bfc45c39fb3",
+      "bytes": 6110
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Make-Punch-Preview.py": {
+      "sha256": "da4fc309580accc4ee9ebce5557af96239036c30ff0bda2dc48e9837530557b6",
+      "bytes": 2781
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Preview-Punch-Followthrough.py": {
+      "sha256": "968a9c16651b979620062605a0faf3c5ca0fab8532600f4ec8de308de18a3b41",
+      "bytes": 2575
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Project-Standing-Punch.py": {
+      "sha256": "b86be6ba108c07a884877912937ca0116d70ab48c74bba271f09d7329c998ff3",
+      "bytes": 4558
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Read-Punch-Followthrough.py": {
+      "sha256": "9f2fe2a6080b6ccf73c5fa741a9b8711738d965b5e9b6294594fdc72efea4146",
+      "bytes": 5039
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Read-Standing-Strike.py": {
+      "sha256": "4418bddbc511c32e12c8e50889d87dae9e4673e17c25c2ab7d97af789d32e741",
+      "bytes": 4193
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Screen-Prekick-Exchange.py": {
+      "sha256": "9ef6d230ec6a8535484db5ba0c40e31f2923df54707255eb5417607c72692fb8",
+      "bytes": 4792
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Station-Return/Author-Station-Return.py": {
+      "sha256": "99a605d32e7fe7dd6ba6fa47cef2428609fa7c9463b66ecbc518ed737c44aab0",
+      "bytes": 9603
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Station-Return/Check-Station-Return.py": {
+      "sha256": "cfd76539d67b3dbf06fa33d75719d12dfc6b6984ebdbed72e803fbbdc23865d2",
+      "bytes": 4609
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Station-Return/Make-Station-Preview.py": {
+      "sha256": "6dd9bfbb54155f125e937167efd1a665c7938d9a2683db6bf205b8b244cf49de",
+      "bytes": 2884
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Station-Return/Measure-Return-Boots.py": {
+      "sha256": "1122ecfc8ba10399a6be0dbdadf5fa32cdc86bdd8eb2048df326b386624ace2e",
+      "bytes": 1306
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Station-Return/Read-Stock-Boot-Height.py": {
+      "sha256": "4242e2ed30c8f7ba3c3399b98045899ec741945eb98d2a9fdcb479f874edec9c",
+      "bytes": 1268
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Station-Return/Render-Station-Return.py": {
+      "sha256": "cb17c160a42850d6a96c03924500be037c3af1f2bd7cf987a385d3c7bd19b8ed",
+      "bytes": 6103
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Station-Return/StationReturnChecks.cs": {
+      "sha256": "3157b9bd87c09045a34ba0bc326de17c00ddc3f8024e0be4caa8172bf073e1f1",
+      "bytes": 7818
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Station-Return/Survey-Punch-Return.py": {
+      "sha256": "f18d54f42486b5909de68324757a113850530f5db633471541443ad147c39793",
+      "bytes": 4369
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Station-Return/Verify-Station-Return.py": {
+      "sha256": "39ac6c0b027394bf9cdb4a21578e45a02333920fcf3862466d48ea7db6e5b411",
+      "bytes": 3978
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Punch/Verify-Standing-Punch.py": {
+      "sha256": "28b6fbf8b087147687a8153a01c512ebbd856ee45328c89fb162757fc7c7b75f",
+      "bytes": 4440
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Author-Arm-Reset-R2.py": {
+      "sha256": "e9b230f613fc3bbea711faaa4327357866f6c88e910c8a0c0a85daf526400b8e",
+      "bytes": 5068
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Build-Arm-Check-Routes.py": {
+      "sha256": "e2f32270d6ba576320aa31b371c2dbac956bdfe6cf0319c625a99e552ecd7ed9",
+      "bytes": 20353
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Build-Forward-Role-Handoff.py": {
+      "sha256": "54f4153161599bc21effcfabbc7df419ad34e9a6be55ac845cd20634f4066393",
+      "bytes": 2924
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Check-Forward-Role-Handoff.py": {
+      "sha256": "4dbd2d2533cc57b81c9589c511356502fe32449a73cad9a1acac1b2739085f7f",
+      "bytes": 4476
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Controller/ArmCyclePort.inc.lua": {
+      "sha256": "42eff745bbcf6290e33370de7b5ac80d97baf860fbca9e00ac44c978c6afab53",
+      "bytes": 15051
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Controller/ArmCycleProfile.lua": {
+      "sha256": "7cb2731110bea465946dc712c8351f6e39fc402ca7b412d077edf3e3bc2abc53",
+      "bytes": 4806
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Controller/Build-Arm-Cycle-Final.py": {
+      "sha256": "b9d35bd7817e1ae75440edaacc52538e770829b89da14ecc47c13e727dbc8ff0",
+      "bytes": 13528
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Controller/Test-Arm-Cycle.lua": {
+      "sha256": "3ac0c19361dfce72e6c64654c7d4ed06810949c9603544a3f9fe8a779654d20d",
+      "bytes": 12764
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Controller/Test-Arm-Cycle.py": {
+      "sha256": "03e29870ca4835750197b931104532a6c25fb8bbc0d9126172e5ad2bf2be2d11",
+      "bytes": 3143
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Duty-Return/Exit-Checks.lua": {
+      "sha256": "5e928a1ac895b4676cd95afb95709ef87d9bcaf9087038a678eb420d059be51c",
+      "bytes": 3397
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Duty-Return/Provider-Init.lua": {
+      "sha256": "d1b2702210da88df68ee92f3845ae6b19c18ea411a5ddb8a17acf2e134febb54",
+      "bytes": 1177
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Duty-Return/Run-Exit-Duty.py": {
+      "sha256": "c030d612cb26b3cde0a92d82b0af627f1560dd1058377774555460b2c19ce819",
+      "bytes": 5275
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Exercise-Forward-Role-Handoff.lua": {
+      "sha256": "8f3d25d500bb14fe6df480bdc34a6d52b9783f92ae8ae57ecd28ab821d3b218e",
+      "bytes": 4029
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Fit-Arm-Boots-Tight-R2b.py": {
+      "sha256": "6c5ebb13a497a12bbbdd0ce4d1220a4b4533a4bb7117b20c66d12c2e4b4ba315",
+      "bytes": 3617
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Hash-Arm-Route-Names.cs": {
+      "sha256": "f1d3a95e54a2435d0cac1bfd3c8b12acb283a915d7b9f8497874aec6873c7ee0",
+      "bytes": 3836
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Inspect-Arm-Check-Alignment.py": {
+      "sha256": "2aa2fca3e15bb1adb75ec2b838c58d655225186eb9732368e70d4e2f31d3127e",
+      "bytes": 9045
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Join-Arm-Check-to-Stations.py": {
+      "sha256": "eb9d24243933ac8b0bc1ff0a64f581c5377f9544e966c0616cd63b9191d79846",
+      "bytes": 5969
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Packaging/Accept-Arm-Check-Banks.py": {
+      "sha256": "9531ffa3acf58ba42baed95ee157938eb6eb3069daee4c7ca4389df3cb22b35e",
+      "bytes": 8588
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Packaging/Accept-Ordinary-Arm-Check-Controller.py": {
+      "sha256": "e33df89fa9d2c6d4355b5d7a5c83b806318ff6a632c0c61f572782790731f491",
+      "bytes": 8289
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Packaging/Append-Closed-Arm-Bank.py": {
+      "sha256": "dcc776da7f71759f35fd3f21800fda551c140c0017eaccce380514080c60eee5",
+      "bytes": 14611
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Packaging/Build-Arm-Check-Archive.py": {
+      "sha256": "d68b390fb7586fc54d68d4f067f0be9e94f7c0b06f7e6522fbf622611d2342f3",
+      "bytes": 9338
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Packaging/Build-Packed-First-Key-Holds.py": {
+      "sha256": "153248b9f596d350bacb7c30a32a4d5f9f09b6ce5032637bb2bb9ecbd043e161",
+      "bytes": 8689
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Packaging/Check-Existing-Training-Commands.py": {
+      "sha256": "c7dcdcbd835983328c66a4c1e3298be0ef07649b0501776445a673505197f783",
+      "bytes": 3905
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Packaging/Close-Arm-Bank.py": {
+      "sha256": "3a85a9de8a9102d5dfbb69ef5719bef4797274b53f671aebe87d1f5b17379b98",
+      "bytes": 11936
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Packaging/Inspect-Arm-Bank-Order-R2.py": {
+      "sha256": "c1caf82164e644381c32e54f5c86404e2f80b8c1a9cdca212dc7107ab505c263",
+      "bytes": 6064
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Packaging/Materialize-Closed-R2-Holds.py": {
+      "sha256": "d7bf7773790d01e70913e568377ac8a9a8846a22608a639d2d5142bf7f70466f",
+      "bytes": 5670
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Packaging/Stage-Arm-Check-Training.py": {
+      "sha256": "ecc465cc78cc998e76cfa7b4a40b6d2dcb127b7477a064f76d7035234e93d2e9",
+      "bytes": 8837
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Place-Arm-Check-Stations.py": {
+      "sha256": "bae7ec2e00b482da3ac6097c44ea76bba5ab24e00897319d3a3620a7d2770cef",
+      "bytes": 5215
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Render-Arm-Reset-R2.py": {
+      "sha256": "884ab8ac17b0b186c6f5f2564f28e7576c4f3127b9adfddb1b7cce404e9984cb",
+      "bytes": 4457
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Review-Arm-R2-Final-b.py": {
+      "sha256": "2572fd91a603b3e56d73f9825fac208ce16830ac35f264319a1ff0bec40c6574",
+      "bytes": 6148
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Runtime/mod/modules/NpcLife.lua": {
+      "sha256": "d1a6702c2c8cc9197dfe72b142f4ae80fe7d64a58bc9c9696cad77ec409d0cb7",
+      "bytes": 30077
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Runtime/mod/nlab/CqcDrillSession.lua": {
+      "sha256": "0668b8991e4ea4b75579d9b8b38329f78c4e7adf7f5e71e5e9eb02b99538e232",
+      "bytes": 10740
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Runtime/mod/nlab/NativeCqcTraining.lua": {
+      "sha256": "72d29a0c3f3ed88440d8f32227df8b6cbe870b3571bdf0e2dcc5c8a80ea900be",
+      "bytes": 146015
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Trial/Prepare-Arm-Check-Trial.py": {
+      "sha256": "a81122015bd6b7b659f69afec5fcf190e376092b3e02559180bced2f5c44031d",
+      "bytes": 16028
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Trial/Review-Arm-Cycle-Session.py": {
+      "sha256": "e85754785f8b6608317043dfd37ee2efbec87518144d922ad4aab99f3bb8c68b",
+      "bytes": 24718
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Trial/Test-Arm-Cycle-Review.py": {
+      "sha256": "ac4f79997b6042393bdc5de50259f3d59e2a3082a529c977931d397a0aa39726",
+      "bytes": 10357
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Trial/Test-Preparation-Admission.py": {
+      "sha256": "a771c2ad3eb7b8f53fcbc0f65eaa8cbc9e93dab138ea8204dd8004ae8ab82915",
+      "bytes": 2135
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Verify-Arm-Routes.cs": {
+      "sha256": "b2d6af6d624d85600929d9abc9e3519696f6e551c62e651bf3063ff1e4fb559e",
+      "bytes": 8718
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Arm-Check/Verify-Arm-Setup-Holds.py": {
+      "sha256": "e912b26fb79e05335818d206bd04498e9d0d2c9b3a9c7ed9873fdd48eebf4478",
+      "bytes": 8303
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Build-Private-Scene-Archive.py": {
+      "sha256": "703d497e796b72c176cf134717b2e1202c9a80ed8154226574725c650ce6c0cd",
+      "bytes": 8150
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Build-Punch-Counter.py": {
+      "sha256": "dcf8bec6c325a67d836d7e82f450f23833226c8eaf2efb394f3d978d19650b24",
+      "bytes": 5686
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Build-Return-Controller.py": {
+      "sha256": "bc6cb1d41162fd643094b9ef773d8d16111ae4ecc0da4c72a8241dee907153d6",
+      "bytes": 8777
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Build-Scene-Trial.py": {
+      "sha256": "2f7634f5d0fecc397176d524532b7db2c2b74636497cf6eceafb891bb1dd4f9b",
+      "bytes": 7482
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Build-Standing-Return-Trial.py": {
+      "sha256": "ceb7416f0ec367b6f274cc12bb850a011fc02995356b89ad8b30f84bceb35f6d",
+      "bytes": 6031
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Approaches/Build-Registered-Approaches.py": {
+      "sha256": "5d982ab9ccc2c6b3d8d709b870ec360a90be61e72a8b99ef9d78c8d0ba0b06bc",
+      "bytes": 8783
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Approaches/Build-Route-Archive.py": {
+      "sha256": "6afee8698bf1615b9a22645a65448bc41ee37fbee734d80e79670712878f639f",
+      "bytes": 9361
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/action-phases/ActionPhaseChecks-R2.cs": {
+      "sha256": "b50cc4ece7e7441208f2663169425cd43dbb445f9543ca35a536a5fb2a88967c",
+      "bytes": 6168
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/action-phases/Author-Action-Phases.py": {
+      "sha256": "4fc598ac52399529fc1eec0e3baeca4d15a80921585a539d1fd7d630d3292cab",
+      "bytes": 4107
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/action-phases/Check-Phase-Quality.py": {
+      "sha256": "51a6c9c8eac607d6c0afbfd09b7e80edb91617fdb82f59dc59e522eaaf47412d",
+      "bytes": 4667
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/action-phases/Verify-Action-Phases.py": {
+      "sha256": "2c8bd8f8138cb3b82b8c9cffddcf569fb642e0dcf43e2ee38e626703583e701e",
+      "bytes": 3036
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Append-Kick-Phases.py": {
+      "sha256": "ba275c350d12c342861c8da5893c3d37e54b265f0fd2d414c13ff036fec103c2",
+      "bytes": 8476
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Assemble-Training-Route-Sections.py": {
+      "sha256": "eacdb265fd0e38e4b104bceb9c3689a165c69c1103b36c12ff274b7943251454",
+      "bytes": 4915
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Bind-Exact-Training-Approaches.py": {
+      "sha256": "af67e9ede3a7d43a211bbd75c4492fcd32249c6ac2bea4cce3ed6f384fa2e97d",
+      "bytes": 8345
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Build-Kick-Phase-Clips.py": {
+      "sha256": "4ba2d4b28399f1f12a043c32414831a2c0a6e211f0649b9d66595b27c8b49582",
+      "bytes": 4632
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Build-Kick-Station-Command.py": {
+      "sha256": "f5f682735fbbcf383640060442283c4f79caa88237ce7b4db3d7faba9365d05b",
+      "bytes": 14887
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Build-Motion-And-Approach-Archive.py": {
+      "sha256": "f044149a99f615a878efcadbb3538e497ff60b6b083052d73bc9867a22469296",
+      "bytes": 9834
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Capture-Kick-Session-Fixtures.py": {
+      "sha256": "bdae668979c4290f7eb274cca7bdbcff25e079269496d468d5524402bf09b8c9",
+      "bytes": 2041
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Close-Training-Controller-Checks.py": {
+      "sha256": "db8744e86fb9da106b53fc69015887950eca59d3b82fb4a200d1c57f4ca55714",
+      "bytes": 2494
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/descent-articulation/Check-Continuation-And-Support-R2.py": {
+      "sha256": "4b8190f7470a7b99a3609d6eef27103964722abcfbab7f5b9ce911def039d588",
+      "bytes": 3729
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/descent-articulation/Check-Descent-Triangles.py": {
+      "sha256": "8fa6f61ee75fb8f0ec5a172d92e9ff736425c5870902760e653f295a1fa118a3",
+      "bytes": 7094
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/descent-articulation/Compare-Descent-Geometry.py": {
+      "sha256": "b2d0ecf9035237b135250d3df015f6a6e5cc2fa1b7b1e01aa85f93caf61b3dce",
+      "bytes": 7632
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/descent-articulation/Screen-Neighboring-Articulation-R2.py": {
+      "sha256": "305f489e9e2d17ae8a055c7cabe76f7d007aadc6f915c2b2d6cb396de28dc49a",
+      "bytes": 4291
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/KickPhaseChecks.cs": {
+      "sha256": "7a109aa89aced43a0b79b2c186f988200f0c2c4d93548c2b3505d5660c94ca77",
+      "bytes": 4420
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Map-Kick-Transitions.py": {
+      "sha256": "782c2dfb022433ef6dcb44d3371f04c65c25bac370ee7133b2c0aa27805cc211",
+      "bytes": 6504
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Preview-Phased-Kick.py": {
+      "sha256": "f9c183681e599909e6ed02d15f046255cf1d6bfb3a983fea781cb6f1fbd630ab",
+      "bytes": 3523
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Read-Training-Approaches.py": {
+      "sha256": "6de9a5c62f199319720164017481e3e71072cc8fe12aec8de4929af0aa01f022",
+      "bytes": 2164
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Review-Kick-Session.py": {
+      "sha256": "61170ea1713efc0a151c8935a03aaa8d75b72ca3cf4044172a6aa16b8bfe8bcb",
+      "bytes": 10279
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Routes/Build-Approaches.py": {
+      "sha256": "6311b5e72e8191318be29b89b4c7ed79db77d1189e008f43f3f4526cbb425f6d",
+      "bytes": 9032
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Routes/Names-R2.cs": {
+      "sha256": "b09e4fc5ad24cd94ecf7e45cb1cae55a0292df86f315fdeca426f0269b2dd65a",
+      "bytes": 1410
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Routes/Replay-Route-Append.py": {
+      "sha256": "6b64f9a8d187fad899a6768acbb2069b5727e080f66ca3e3edae760c6f43a5f3",
+      "bytes": 2471
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Routes/Verify-And-Pack.py": {
+      "sha256": "137707910ab069ecaf437555cdeb4b37e4eb6f28b9b74e08f2a5281ebbe41f38",
+      "bytes": 4917
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Routes/Verify-Approaches.cs": {
+      "sha256": "457470b52ccc7a926b3865a0001a6d73297413d71bb5c405c9c7df2707018ab4",
+      "bytes": 2992
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Runtime/mod/modules/NpcLife.lua": {
+      "sha256": "ca8321f93ad6ec789868bea085296c716c79b83cb286956831f8222666e1b9dd",
+      "bytes": 28764
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Runtime/mod/nlab/CqcDrillSession.lua": {
+      "sha256": "9d34639e2ed407ae1c9251a571a597f4077564089b354b2ca37a9ba90c04c900",
+      "bytes": 10003
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Runtime/mod/nlab/NativeCqcTraining.lua": {
+      "sha256": "554cef844487c716c5249f622e83b39b87fbcbaa3a2bdc4703c16e792460e2ed",
+      "bytes": 111988
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Stage-Training-Rehearsals.py": {
+      "sha256": "68a179fabcd216fd93a9f919bac9581da1dc8665e9a27d17be316e177b0ed15a",
+      "bytes": 5078
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Test-Kick-Station-R2.lua": {
+      "sha256": "22b408ffecddb6171f2b8cb856d76784a7236b955629c8dbaed4d0ac7924876c",
+      "bytes": 8425
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Test-Kick-Station-R2.py": {
+      "sha256": "410fcfb0e3b1b2dc5ed726098636225b3577a14419e0af26515c13b6476b328f",
+      "bytes": 4226
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Test-Walked-Punch-Routes.py": {
+      "sha256": "0f59ce8d56cffb4eea024173f9052291131ced5afde61a707948b7c58b27ccac",
+      "bytes": 4997
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Test-Walked-Training-Routes.py": {
+      "sha256": "1448d9c14ffe58ae3922797e29fedbbebaaccf4d936952549d9694fcb137a33b",
+      "bytes": 8211
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Verify-Approach-Package.py": {
+      "sha256": "075702367e848e9e0121af92e1410dfe64e3f5b6b00760a3468e89a14f173b47",
+      "bytes": 2367
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Verify-Kick-Observer.py": {
+      "sha256": "46c98ae70bedfeb749d7649a31b87302a16d53f352541f3fe64abdf8536749a8",
+      "bytes": 4528
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/Verify-Training-Session-Modes.py": {
+      "sha256": "f03f0d090ff24d12dd09f468f996f9c6890cfc3368a5bd25759c025834fe1555",
+      "bytes": 2942
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/watch-ready/Author-Ready-Watch-R2.py": {
+      "sha256": "458471b9b7369e62eacd9b6933d205af9e9ea5599d5ce931f8e3bab88350cac2",
+      "bytes": 6324
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Command-Training/watch-ready/Check-Ready-Watch.py": {
+      "sha256": "4f3f8bbb3bedce5d2799e17ef0edeeeee784f423d05a6ad8816b824b7c901a14",
+      "bytes": 5031
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Continuous-Round/Append-Continuous-Round.py": {
+      "sha256": "3d719f19e4cc0ae6d1e940d9aa0c0b0d6113b8cf7ebf687c9d3df0b217c7844e",
+      "bytes": 8525
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Continuous-Round/Author-Continuous-Exchange.py": {
+      "sha256": "574a0b100b8f23ba18d80c6d5f025c5184db1cb4582f558eb0f14a35d4b65b8b",
+      "bytes": 2936
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Continuous-Round/Build-Continuous-Controller.py": {
+      "sha256": "c0008aafddea37bf8a4d4de7d582e84515076a8a1a497e55ceb8653b5e4adf84",
+      "bytes": 6074
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Continuous-Round/Build-Continuous-Round-Trial.py": {
+      "sha256": "7bfc1636b40cf0fe3408472c592b8287062c07daaa4931fd9a9cd18e620ff432",
+      "bytes": 6379
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Continuous-Round/Build-Private-Continuous-Archive.py": {
+      "sha256": "7376a3308328519ffeb8c8816d87ae8238f5db12857fed97d3378521f23cbd6f",
+      "bytes": 8314
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Continuous-Round/Compare-Continuous-Timing.py": {
+      "sha256": "f8474f907d57086e65878e85551053c9df2ac42324f5bee9a5171c7959ea816c",
+      "bytes": 2698
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Continuous-Round/ContinuousExchange.cs": {
+      "sha256": "eb7a702e8beee6b7289aaa93389e6407c7ce4cc435a7de9c3b82c155cf959a2d",
+      "bytes": 3967
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Continuous-Round/Cqc-Continuous-Rehearsal.patch": {
+      "sha256": "4883dc684e60b7ccff112b4038bce73e080d6bc7303b6323ac49367175946ec6",
+      "bytes": 19330
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Continuous-Round/Observe-Scene-Trial.py": {
+      "sha256": "5759175a45c163c057280859d186d132dd46862f58d8bbac510b824224cbd823",
+      "bytes": 24780
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Continuous-Round/Preview-Continuous-Exchange.py": {
+      "sha256": "ebd405d7842f6658b7b33fd6a85f9a97fb7c78064dbd3eaabd8dd8a2f230282f",
+      "bytes": 3556
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Continuous-Round/Test-Continuous-Controller.lua": {
+      "sha256": "6151c34ca796942f2a8e193dda478ae884dcee527e80dda0f640ebed51f3e800",
+      "bytes": 11632
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Continuous-Round/Test-Continuous-Controller.py": {
+      "sha256": "dc510c756ca2bc1d25fa092b7c296b3dbda74a5ae79bfc1534a6d190339ffb6a",
+      "bytes": 5703
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Continuous-Round/Test-Continuous-Observer.py": {
+      "sha256": "f82a5ecd9f2d6db6601127bea2b1cfbefd30c308aaf8d2ac6b1d1790a42e7602",
+      "bytes": 7085
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Continuous-Round/Verify-Continuous-Exchange.py": {
+      "sha256": "6db31453aa622466b70fce8364046adaa6770c04d8b5fc5fd41dc5b0a58fae4e",
+      "bytes": 2643
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Append-Counter-Actions.py": {
+      "sha256": "f91a3f5a44655465794422740b2db8a0331dd85d9035173d32c5859d2e54014b",
+      "bytes": 8053
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Audit-Stock-Prop-Binding.py": {
+      "sha256": "1a7dd85c9319b8704ed3910cfd17eafc5a625ef119e678b040f489ce627db3d5",
+      "bytes": 8302
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Author-Counter-Role-Steps.py": {
+      "sha256": "49e7edbd3f52855077bf0c76b1ae17370a46247604a8390c1fd021c6dc161047",
+      "bytes": 5333
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Build-Counter-Rise.py": {
+      "sha256": "002da69fcbf35570d70c1a082e16cd5a7cc37be0be6ebb5920a8a2a2dcb47ba6",
+      "bytes": 3002
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Build-Counter-Role-Steps.py": {
+      "sha256": "ed7f335729576ffc69dc85a0afe6fa5b95d0b1b6a67495599c90c2eeb17343fe",
+      "bytes": 2899
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Check-Counter-Transfer.py": {
+      "sha256": "c54a1fb05d40cb50e65498cdc1f5a1d5050fdf245cbdb7e729c5e22b8a501e10",
+      "bytes": 4833
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Check-Mounted-Recovery.py": {
+      "sha256": "17784055ed6b71421bad9b49cfd589323b134025f6955528e5574f8e403a1fbc",
+      "bytes": 1794
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Close-Counter-Recovery.py": {
+      "sha256": "7fe92449da0ee1fe27a83e0c1e1b1b1d248af16b04789d6d1035be98c796f720",
+      "bytes": 6136
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Compare-Forward-Recoveries.py": {
+      "sha256": "121f605bc18d3a00a7ccbe99fed178026bdecd08d927da59239dfeccf8e144ef",
+      "bytes": 6446
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Confirm-Saved-Selectors.py": {
+      "sha256": "d2b916ecde3dc76399c3fbab733a41d79f7aac2075a3ddf17f25a45d415a431a",
+      "bytes": 7846
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/CounterRecovery.cs": {
+      "sha256": "86cf9039b84636a80a595f0f1bdd02c796b525ad686df16aa0f6e59885678f7b",
+      "bytes": 4141
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/CounterRiseActions.cs": {
+      "sha256": "8898c26f38f4b99de9533886617640fcf7ec180de1540bab1700f0493587e996",
+      "bytes": 10334
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/CounterRoleSteps.cs": {
+      "sha256": "f9864ea92804e028f7952519f71fc0d14d2b63b10b8e871ef608d266e5f6b7e5",
+      "bytes": 7014
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/CounterTransfer.cs": {
+      "sha256": "aa7e3ea4babe6b020c971ba5b6f7b491bc3aea9746b6c03ee525fdac02461736",
+      "bytes": 12531
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/FindMountedRecovery.cs": {
+      "sha256": "145b5dcb4eaaf939b1663863dce24c16c39f6afae8f94a0182322cd8137df001",
+      "bytes": 7048
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Grip-Continuity/Export-Counter-Hands.cs": {
+      "sha256": "6532cf40ba6e0ea260d5a4dfd2fbd4547bf9bbd44ec0740359cdf5e8008a280b",
+      "bytes": 4865
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Grip-Continuity/Measure-Counter-Grips.py": {
+      "sha256": "7ef7db4edcf874797653b2e8c0183f293c0652fb90e1162b9ada88a8473cc82f",
+      "bytes": 11102
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Grip-Continuity/Plot-Counter-Grip-Gaps.py": {
+      "sha256": "1325bebd823dd92284ab442341d36cf4be06e4183f7f78b606c0c9a4cfbcd206",
+      "bytes": 2715
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Grip-Continuity/Run-Counter-Hand-FK.py": {
+      "sha256": "85d57a3b5ee19574c7cdf0d7128ae84d023c1a61845dd31ea42a275145aa37cd",
+      "bytes": 2766
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Ground-Contact/Append-Forward-Counter-Motions.py": {
+      "sha256": "f38d8839c1fa2af161eaa9aa0a5983ef71d33d28f7af36415ff3d70bcc0c1baa",
+      "bytes": 8219
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Ground-Contact/Build-Counter-Ground-Fit.py": {
+      "sha256": "37a1e4b0fee3d9bce06e3bace4b23e8231a19859efa33a68ccd35ee20041be2f",
+      "bytes": 3111
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Ground-Contact/Build-Forward-Counter-Contact.py": {
+      "sha256": "03bfea87b0630b108313478f8ce03176f2e78e4416d7a429415e375e0f2732f9",
+      "bytes": 3183
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Ground-Contact/Check-Counter-Ground-Mesh.py": {
+      "sha256": "23620293c09b4b74f750d8aeabeab39d576252b6f1a804791b8050ed0d414a5e",
+      "bytes": 2854
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Ground-Contact/Check-Forward-Counter-Mesh.py": {
+      "sha256": "19cd23a05138c413ab4b112d5575095fce0d977fc7cab8c84a2b9a0a6ede48bf",
+      "bytes": 2868
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Ground-Contact/Compare-Counter-Takeoff.py": {
+      "sha256": "cf2c2b9a87e05c26de3aeb8303c10f57196a6d573a79d41de0218e71c092d877",
+      "bytes": 2185
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Ground-Contact/CounterGrounding.cs": {
+      "sha256": "9a42070188ceb54922e85f042ffab5f1388c90b98322c07fd9cb9624ba9e30aa",
+      "bytes": 13177
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Ground-Contact/CounterTakeoff.cs": {
+      "sha256": "2da38be4877074279f55bd309127bde313e0310ff2be97e3b3ae9a8d6bcee5da",
+      "bytes": 9972
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Ground-Contact/Export-Counter-Soles.py": {
+      "sha256": "76c4f6a227cfb141d2712ca42b4e5127a587bc52aab2ba900d9aec89539bb14a",
+      "bytes": 1278
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Ground-Contact/Film-Fall-To-Next-Round.py": {
+      "sha256": "99a54ba636661125fc2a18413980fb0e69b6d338b7f55c0e5c5bd3f99aebcd68",
+      "bytes": 5546
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Ground-Contact/ForwardCounterContact.cs": {
+      "sha256": "0e1f8daac57f5d47ae9df7fe4f6a815c0234bd730ddfb09f39a422805c577965",
+      "bytes": 15854
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Ground-Contact/Qualify-Forward-Counter.py": {
+      "sha256": "524dbba01c74f06d984ac8bac8ca722d05ca230caff8f64fe862d60fc56f7eef",
+      "bytes": 4108
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Gun-Counter/Audit-Gun-Entry-State.py": {
+      "sha256": "50b8475d33eca00972d273651281f8ca4868494c5e7e23baa137989a01a655d0",
+      "bytes": 9323
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Gun-Counter/Check-Gun-Counter.py": {
+      "sha256": "21ba0cf8e64bd9f4b596ae06ab1067b85124ca926455eaabdc79db3e5e03bc33",
+      "bytes": 13225
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Gun-Counter/Compare-Gun-Counter-Keyframes.py": {
+      "sha256": "bd166b87e0485f27b303f59968d1d77a1c120ce0287c46ca601e64dc4f9523ee",
+      "bytes": 4687
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Gun-Counter/Forward-Recovery/Compare-Gun-Recoveries.py": {
+      "sha256": "15bf41a42dc2063cea2c62968524805913e4511049a2d8223a81a7a2b82e931d",
+      "bytes": 14456
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Gun-Counter/Forward-Recovery/Qualify-Recovery-Frames.py": {
+      "sha256": "f845186af0b6ea31afe6e2f553312b2e4b761920955be51f8fce60a3cb4f94ac",
+      "bytes": 12538
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Gun-Counter/Forward-Recovery/RecoveryEdges.cs": {
+      "sha256": "b2e3143755e026c162743bef891822ea37d47dcdb1666eaaddfdbdb11363e812",
+      "bytes": 6566
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Gun-Counter/Motion-Points/Read-Selected-Points.py": {
+      "sha256": "37fd126156313be17167ecf3e400b925c276241e7fcb20ba999dba8104145eb9",
+      "bytes": 7122
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Gun-Counter/Motion-Points/ReadPoints.cs": {
+      "sha256": "80fe3c5875ec3f6b16e236713f3cb72a561b5f0a369233b592c308abbb77ef22",
+      "bytes": 1677
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Gun-Counter/Motion-Points/Summarize-Point-Keys.py": {
+      "sha256": "1f00d14554a791426b19bad75e9a3ced9f49a3151e4d0bc5703c7b05b812645f",
+      "bytes": 5126
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Gun-Counter/Plan-Alternating-Gun-Counter-Marks.py": {
+      "sha256": "ce706d6ed6b2db2bbb62ae23047f2a79c0f3c07532911cf4daa4bf54b98384e6",
+      "bytes": 4986
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Gun-Counter/Read-Gun-Counter-Marks.py": {
+      "sha256": "66878abed06dcfad3bfd13cd88c70db09d6f93fc18280429b1d108a9e9469732",
+      "bytes": 4306
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Gun-Counter/Resolve-Gun-Counter-Names.py": {
+      "sha256": "80cc29a54efe7e228f0e5f09235cb03870b94be42ec6eca295d66fd3e488ce58",
+      "bytes": 3545
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Gun-Counter/StockGunCounter.cs": {
+      "sha256": "9d728fcf10160100507531de181108f39a374d3a3efc24c71db0543c4f5106b7",
+      "bytes": 12953
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Gun-Counter/Trace-Gun-Counter.py": {
+      "sha256": "d4f2d6c02b580a95231eb582da4a3698f98c2cbb61b6510808bb408a537c869e",
+      "bytes": 12371
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Inspect-Counter-Target-Links.py": {
+      "sha256": "779e746331a6ec9be9cd137f66479af4f65823c314d0fb66f16e641d76cd1735",
+      "bytes": 9496
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Partner-Loop/Build-Counter-Watch.py": {
+      "sha256": "256caa64628921f888cba1cc3464ad634f407d22d82c2743f9f3f2701c41ca4b",
+      "bytes": 3824
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Partner-Loop/Check-Counter-Cycle.py": {
+      "sha256": "d1a8fe05bd846431ddb43907a164f4e0168189d9e51248c5fe6324e9cce4ef66",
+      "bytes": 8229
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Partner-Loop/Check-Counter-Watch.py": {
+      "sha256": "8e50381c71f66a4c25033eb4fe43c4384d2c305bb0047a74401b7381d357c74b",
+      "bytes": 6827
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Partner-Loop/CounterWatch.cs": {
+      "sha256": "98b36a870e7bdd9af4f935bb6492c2dfc06dbac2349db39fee41dc235a74371a",
+      "bytes": 10162
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Partner-Loop/Measure-Paired-Hand-Contact.py": {
+      "sha256": "15ff139cbb8eb8685d3c32ee058b10e1a79a9844b0946c0f2b53c07071d4ecaf",
+      "bytes": 3736
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Partner-Loop/Render-Counter-Cycle.py": {
+      "sha256": "60dc4dc5399a8d12aded600a7857806a4c21dbfcfe09396848069de6c6ff0d8c",
+      "bytes": 8005
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Partner-Loop/Review-Command-Station-Footwork.py": {
+      "sha256": "81a3650c1dbab8a9edc49ae183d0a3dd8a722640c2c0b71f68c7c665a4c93b3b",
+      "bytes": 11039
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Preview-Counter-Recovery.py": {
+      "sha256": "42389bf3116494e9908ea7fba3841fe8d973d6354b213cd86e4464ab0ff73ccc",
+      "bytes": 4690
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Render-Counter-Roles.py": {
+      "sha256": "5797315df8588ba51e72688bfbb6bb03e20974bed1e8214295b9eb5ce3bbaf34",
+      "bytes": 9133
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Review-Counter-Role-Steps.py": {
+      "sha256": "fd672405fbacba9128e7ef330a86af45193b730206c69e972fa4081b212dd417",
+      "bytes": 8453
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Aligned/AlignCounterChannels.cs": {
+      "sha256": "2eb7b47964542621fc078fb99217df3e6904cb93ef3b88edf0fdc48f75e92ad2",
+      "bytes": 10176
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Aligned/Build-Aligned-Counter.py": {
+      "sha256": "0bec75bc06f0da970d7828f6f06355e855549d6361c948b868f659cfd9440d51",
+      "bytes": 3926
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Controller/basis-phase-entry/Build-Counter-Basis-Witness.py": {
+      "sha256": "627aa5ce9913db41e8230a861295da6f45642500dbf2c8aa93cac8fbcf8049fc",
+      "bytes": 2944
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Controller/basis-phase-entry/CounterBasisWitness.cs": {
+      "sha256": "cb53b8d2224e72c1cab2da84ee6959af3c9dfcc18092006199248eeb5490adc0",
+      "bytes": 13899
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Controller/Build-Controller9-r5.py": {
+      "sha256": "2f80d30a995327717c3c614c4824278670f252d0dfcfcdb4fe73958b813615de",
+      "bytes": 15592
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Controller/Build-Controller9-r6.py": {
+      "sha256": "be7fc459a3bc5c1d1f943baaf3263d0b2f07b28b38f91d121f0c1786bc009486",
+      "bytes": 5550
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Controller/Build-Controller9-r7.py": {
+      "sha256": "c0cb9f94676bc66553709a5acc276e5987afaf7147a271b532fad3b4a54ac854",
+      "bytes": 1925
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Controller/Build-Counter-Fixture-r4.py": {
+      "sha256": "d1c324c6a2ec61109367b75d083034bbac4661a9ea3617a2bcd945a2027b1424",
+      "bytes": 3217
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Controller/Counter-Coordinator-r5.fragment.lua": {
+      "sha256": "6c131510398a0c4619f189eb834734ef9bb4e838742b2e5422aeaf3522aeef1d",
+      "bytes": 7686
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Controller/profile/CounterPhaseProfile.lua": {
+      "sha256": "b941472cea9fb0ad3ca61aacd9ae8db4526df31df19fbb913c9933c29e8b41c7",
+      "bytes": 12070
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Controller/Test-Counter-Station-r3.lua": {
+      "sha256": "bfbcf28d724b0ef7b633324d323ab7f5badea0f56477a3e7711ca84cc1b9d19c",
+      "bytes": 13180
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Controller/Test-Counter-Station-r3.py": {
+      "sha256": "953f527280d155e7e6ef68ff56a12107fe754b5a4f644d14d138d082231e5eb5",
+      "bytes": 3629
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Controller/Test-Counter-Station-r4.lua": {
+      "sha256": "d8d5b01f23325cac86fe18d4e5e441e5647a904438c2772ff601ba695cd571e4",
+      "bytes": 15056
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Controller/Test-Counter-Station-r4.py": {
+      "sha256": "7f850fbbaf77394cc8cb84d768976a5708dfa87a0b0b1bb7cee587af0c964984",
+      "bytes": 3648
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Footwork/Build-Footwork-Archive.py": {
+      "sha256": "d295bdd5fb6a4a1e1dda85fabb1f01891defdcb330da206621082d4dd12b16cc",
+      "bytes": 6565
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Footwork/Export-Packed-Soles.cs": {
+      "sha256": "89b5c0613b1cb9c0aa1a1c2829729113d1e2d0aece19453e167915af03cddf90",
+      "bytes": 7615
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Footwork/Fit-Standing-Footwork.cs": {
+      "sha256": "028517f196bbad4c396d5d4aa84a08d3d54f9a4fa145d09942ac57c2e28227f0",
+      "bytes": 8838
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Footwork/Native/Trial-Training-Footwork.py": {
+      "sha256": "c066f61fd61fe213ad5a95359d0cf22f5b64f01160576838fbe9176056fc4587",
+      "bytes": 17431
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Footwork/Native/Verify-Footwork-Launcher.py": {
+      "sha256": "de5cf283a0cbbe6ffb21737df6e453e492c563eb16ce97a81d081cfcea3069ca",
+      "bytes": 4713
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Footwork/Pack-Reviewed-Footwork.py": {
+      "sha256": "1e5b9e9682b687760feef0535243bd18a72dee678e67d9cbb3c5bba6a7d2ffbd",
+      "bytes": 5713
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Footwork/Plan-Partner-Footwork.py": {
+      "sha256": "264983ee74c05e830d64bc90edbe31241f623c6db52609570c08fbf1e7a629ff",
+      "bytes": 2243
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Footwork/Plan-Standing-Footwork.py": {
+      "sha256": "30acfac3da838228b573e8ea49e7e9abfef65f70219ff51b36e6ec693747a06c",
+      "bytes": 4773
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Footwork/Qualify-Training-Footwork.py": {
+      "sha256": "f839e054ad7662259140000d352b1e47723fb0d5163bd981b1127c1332bf1b35",
+      "bytes": 6301
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Footwork/Render-Footwork-Comparison.py": {
+      "sha256": "c18ccc30668725892ea989c7f54aca7115da127567977db4b6a57bcd0a86b869",
+      "bytes": 4191
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Footwork/Render-Revised-Training-Cycle.py": {
+      "sha256": "e7a615515c1313a13a090504f23fe6ac3666b952ba9ba708493c94a40b642a0f",
+      "bytes": 3872
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Footwork/Review-Packed-Sole-Contacts.py": {
+      "sha256": "f42a771b4c4d068316834a134c7fea04ad4e71067b18b4179b92374fce0e418e",
+      "bytes": 10304
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Footwork/Run-Packed-Sole-Review.py": {
+      "sha256": "daeaa7b51ad014581508fbfc7f2f2941bfab1b67881ddbfc934947b81e717885",
+      "bytes": 3661
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Footwork/Stage-Training-Footwork.py": {
+      "sha256": "e1b946fe1ecc32bce77c9f7a6eccf18eb1fbe0375d3726cb9ec09b2493d68d47",
+      "bytes": 7430
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Motion/Build-Station-Relative-Phases.py": {
+      "sha256": "aae2121b65ea0f9dc1a66f16f44fe9a1eb47efe1820f509f13cb24cdf7c6c62b",
+      "bytes": 5517
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Motion/Make-Station-Relative-Phases.cs": {
+      "sha256": "39055a6b23fd30f844d570d4e1f0407d34f4273db65e4981253f9096fdbcf11f",
+      "bytes": 8180
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Motion/Pack-Counter-Station-Motions.py": {
+      "sha256": "66e0fbbb1941d5a350fcbb106346bb2c222d4ac642cb70cd49d7e9c84eebd545",
+      "bytes": 10019
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Motion/Pack-Local-Counter-Phases.py": {
+      "sha256": "ec998194c4adaf1f6896e67c621c249a6d295e5ef2f149838a1e306b4be0b424",
+      "bytes": 3683
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Motion/Verify-Counter-Profile.py": {
+      "sha256": "b78a4e163b6e629b6f68330a5b541983381ebeb57fe051c15ece9fcc5963dfce",
+      "bytes": 5287
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Motion/Verify-Station-Relative-Phases.cs": {
+      "sha256": "9d6df3b7af42ce522b01727b607afda973abc5370f3075ec0ea13153e29ac264",
+      "bytes": 8366
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Motion/Verify-Station-Relative-Phases.py": {
+      "sha256": "f3698c54cce57997198a464dc1f51591b20c0cd4a17f8a2e43f42781a1c02068",
+      "bytes": 3120
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Package/Build-Counter-Station-Archive.py": {
+      "sha256": "7f52ff00cdead33e421e46c65a11ba8218fe45012d71582b7b752f8fbc79dd6f",
+      "bytes": 11498
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Package/Check-Counter-Legacy-Routines.py": {
+      "sha256": "96799a1fda123155c890e5b82d8b7c512309e29e67741cc28363265101ba9242",
+      "bytes": 4489
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Package/Map-Counter-Handoffs.py": {
+      "sha256": "ec903fbe9c2d253c82a35c6a0268df04018614175ff59e54bfae5ba7b100140d",
+      "bytes": 3649
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Package/Observe-Grounded-Counter.py": {
+      "sha256": "6273a71f9b7d6a4d37eb6261e67fcd0a2d8b7c8aa7e9c1968072f9593e5b161c",
+      "bytes": 11013
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Package/Review-Counter-Session.py": {
+      "sha256": "391514641de829e116182574106f0ee48afdb233b4bce4888e28b5a643481e8e",
+      "bytes": 8151
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Package/Stage-Counter-Station-Trial.py": {
+      "sha256": "dd9027d1ff682afa24b572d3fa19fa4ca9ec0c85d180c64bc1f1d69957ea718a",
+      "bytes": 5647
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Package/Verify-Counter-Controller.py": {
+      "sha256": "b12763d62507ffa504fbe1fb869da4fd277d75d86b8a747033f7f45db9deeb02",
+      "bytes": 6513
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Ready/Build-Opening-Holds.py": {
+      "sha256": "67e368c8971cfe18e40a9b14927f906e888c41cf7f3ba3fb54ec97bc734a63f9",
+      "bytes": 3230
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Ready/OpeningHolds.cs": {
+      "sha256": "9c10af5dc35bf517e984f842826ca89bcc9ce7fa3d783317f75908626be241ac",
+      "bytes": 5069
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Routes/Build-Counter-Approaches.py": {
+      "sha256": "cd837cc2628a235aa791e0ba6f65e86944ff91d382dcd2d8ad1d43cce9306cd5",
+      "bytes": 7474
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Routes/Name-Counter-Approaches.cs": {
+      "sha256": "fb9493cd9357bcaf2b7275d79a8eb7ee403d982232ae185b0ec50b930f8a0e9a",
+      "bytes": 2278
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Routes/Verify-Counter-Approaches.cs": {
+      "sha256": "0d9be810a9278a3c51c296bab627c73a22682f9217d8da99e20d5dd57ad74ff0",
+      "bytes": 4322
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Counter-Recovery/Station/Routes/Verify-Counter-Route-Package.py": {
+      "sha256": "403845b5726f8986c5931d25b527bf410f3cdf4c9ee774b137ac69f6394a5083",
+      "bytes": 6562
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Cqc-Arm-Check.patch": {
+      "sha256": "b82619d62df13af349e6341d3bc88b19da2bd52c2051f29f1e40b4cf70d61abe",
+      "bytes": 16081
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Cqc-Punch-Counter.patch": {
+      "sha256": "7d718f0bc1e238d7d3d781c580c1838b6d8c093501974b75721497e7307b0630",
+      "bytes": 18295
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Cqc-Punch-Cycles.patch": {
+      "sha256": "7ab83839db641b8f4746b6796d2861c479ebfce024ebf3ba87abc976cc1f14b6",
+      "bytes": 21999
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Cqc-Standing-Return.patch": {
+      "sha256": "0bb5aa153a6f75e5f25e0b006069371ac5641ee6c040fc8e49112ff7198c2291",
+      "bytes": 16245
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Deck-Footing/Build-Private-Fitted-Archive.py": {
+      "sha256": "d7a9cd9e700e28ab411379518385f9daf7e2c7be3cdf97b1cd5810ed9174cac8",
+      "bytes": 8192
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Deck-Footing/Check-Fitted-Contact.py": {
+      "sha256": "ee9cb7fe811072f4865e0ff1664c6c739000f74b32cad54a98ab037e4951c47c",
+      "bytes": 5149
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Deck-Footing/DeckExchange.cs": {
+      "sha256": "3ada0ee1d1c6f10bb8ae7f6fc92cdff567219544e5d972b72fd957cc986a8c9a",
+      "bytes": 4682
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Deck-Footing/Decode-Fitted-Round.py": {
+      "sha256": "1899f53b3431a3f059bd4828d414b325dd6694c5d6ee5147f0ed2c41a903239b",
+      "bytes": 2817
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Deck-Footing/Fit-Supported-Footing.py": {
+      "sha256": "384a9de26d4da14115937bcbfa7fb309af31bbf3e95e564856879f26f8e609db",
+      "bytes": 2976
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Deck-Footing/Measure-Shoe-Contact.py": {
+      "sha256": "10795d383a779675676ad898fc8f1bdfce33f88842eb45239e33c843c4e276c5",
+      "bytes": 2235
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Deck-Footing/Preview-Training-Cycle.py": {
+      "sha256": "a2a940ed9a5d18fa629c30e4aa2db9b18dc9fc83720795236c01dd0b2100284d",
+      "bytes": 8147
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Deck-Footing/Replace-Fitted-Round.py": {
+      "sha256": "c26253265616f66b37a91ccd17b345c64b53a4576cdd634daa47b0842202e939",
+      "bytes": 6058
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Deck-Footing/Stage-Fitted-Round.py": {
+      "sha256": "0398a7d62f527beb04c02f7d6075bcc28fdbc1c677938de52bcaed614968fc28",
+      "bytes": 4436
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Author-Gun-Approach-r2.py": {
+      "sha256": "2419db098fa0efa1543c7dc5ba31e5dd6802fec1d0dccb96d54788fedd59f3bd",
+      "bytes": 18760
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Author-Marked-Approach-r3.py": {
+      "sha256": "c8d92f8cef8affc6d634070c674fb33b19b4d4b74a93e93f53c60041b8882c22",
+      "bytes": 18854
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Build-Approach-Inputs.py": {
+      "sha256": "d5c9d9a9d59cf16fbabb3ad355d7c36c62e78ab57c499397852f236069156e29",
+      "bytes": 5703
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Build-Marked-Inputs.py": {
+      "sha256": "327a451fd61d20aea7757b4fec59083687f6d93374a5eaacd70414fb8201b4b1",
+      "bytes": 7107
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Check-Marked-Approaches.cs": {
+      "sha256": "9c6e485ad54600deb27003e84a3883df8b4fae04df11c81dff1641527f36a3b9",
+      "bytes": 14061
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Check-Partner-Clearance.py": {
+      "sha256": "19ddadf21c0d8c9c9dd7044195905c1c6003575eea463c8bf866bb5c0881372a",
+      "bytes": 4470
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Cycle/Bind-Forward-Counter-Phases.py": {
+      "sha256": "c616986e4256c4eb1749a20328ee132e8597ee9c85c5b3ba933a4d1951209bf8",
+      "bytes": 8749
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Cycle/Check-Gun-Training-Cycle.py": {
+      "sha256": "9e8529d5cd0a6e8eb7a346d0d246ccd4675e0e69fdaa03b2cd5182bfa852a934",
+      "bytes": 6703
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Cycle/Check-Partner-Facing.py": {
+      "sha256": "a9d7a7f3c1eb5a1b1f4dc70579396e710deadba3b95d2a680a561bbe4e8f71d9",
+      "bytes": 4000
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Cycle/Measure-Final-Step-Turn.py": {
+      "sha256": "47ce95e6b1b9cf018f19e2c42e9973dbfba32dd08d469c184149dfa69460c003",
+      "bytes": 3940
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Cycle/Register-Gun-Stations.py": {
+      "sha256": "2d1053b69b67e92929100e41a2287eb73ec2a70c69041de7b11197687f2211a5",
+      "bytes": 12125
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Cycle/Render-Gun-Training-Cycle.py": {
+      "sha256": "a25740918651ce0a96d04093a87b7c190565565a198ff65992409c8e6f9412bf",
+      "bytes": 10042
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Final-Step/Check-Marked-Approaches.cs": {
+      "sha256": "d231bc2b57809cef2b53f438ce0739f6c246a32ec515145dc5ce3863b9270b13",
+      "bytes": 20480
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Final-Step/Correct-Marked-Approach.py": {
+      "sha256": "fbb181420575d7325c8f9c71b23ef9903c83ed576db6363698a9d8f831c93a35",
+      "bytes": 7219
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Final-Step/Review-Approach-r3.py": {
+      "sha256": "1a4c1bd0d7fe1ff954a4a251b89c059ddb89c0b50e645c3a4a8479b9565a5320",
+      "bytes": 13184
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Final-Step/Run-Marked-Approach-Check.py": {
+      "sha256": "60cd0388b4169de4f87c74ea3dfd5b27f9604902a3fb6668788cfa04d09ab99a",
+      "bytes": 13043
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/read_endpoint_controls.py": {
+      "sha256": "ca6a03226855b967603de57f155fae85c6744a6ad6fee99104372fe4cb254e67",
+      "bytes": 3733
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Approach/Run-Marked-Approach-Check.py": {
+      "sha256": "188c9074d151de03e2f71d446b1e150d1f5e258b1cfa28178ac0120facf528aa",
+      "bytes": 12066
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Bank/Build-Forward-Gun-Bank.py": {
+      "sha256": "3bb8482b5527f39386a577dc84a7315f2692f418f3f8e61a00135e05a6acf781",
+      "bytes": 19202
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Bank/Compare-Common-Layouts-r3.py": {
+      "sha256": "680ff9dfd2940689dcde4566ff6d672fe515185e07c86f50bf92c68aeaa836a5",
+      "bytes": 5451
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Bank/Encode-Gun-Bank-Bodies.cs": {
+      "sha256": "ceb02c22d97828a88b6195283963bc832596400b8fc8ed03c77906737759744d",
+      "bytes": 20099
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Bank/Run-Gun-Bank-Bodies-r2.py": {
+      "sha256": "5f3d0de15ec733dd25f5f284a441336a3ba95446a8d516c95a5a759784271c08",
+      "bytes": 12826
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Boundary-Review/Assemble-Recovery-Pair.py": {
+      "sha256": "bb9f2ffe06e86bc23a6516f4a65721c087ccea59f1ed342218cc5d77c6c0cb88",
+      "bytes": 4121
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Boundary-Review/Audit-Encoded-Footing.py": {
+      "sha256": "abc1b0858e5ce350157e355028a4c6154d6fe5a9107c389ae3395205d1817018",
+      "bytes": 4724
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Boundary-Review/Check-Alternating-Station.py": {
+      "sha256": "f6fc18e3923ca5b94b63b8f7c11cd07d38335a29410df502c1c6fef9de609ca3",
+      "bytes": 3822
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Boundary-Review/Fit-Next-Motion-Mark.py": {
+      "sha256": "a32262ee7edd9164c44d62ab089901eae5105dc976da013a873faed28cb87e4a",
+      "bytes": 3910
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Boundary-Review/GunRecoveryBoundaryTrial.cs": {
+      "sha256": "3ccbed18882623123d6d61134e3dbf2a1b0db06b3c8198ca0124aac894515d4c",
+      "bytes": 7930
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Boundary-Review/Measure-Recovery-Joins.py": {
+      "sha256": "65ca5b62ba525bea7e0dca10d8334cb88fd85deb4b901b19097a8ff91c1a63c4",
+      "bytes": 2916
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Boundary-Review/PlaceRecoveryAtMark.cs": {
+      "sha256": "22a79e175075552bec6435ec484e65907349753aafd76fc76e3b5da8a27a6fc9",
+      "bytes": 1927
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Boundary-Review/RecoveryBoundary.cs": {
+      "sha256": "f9819fe1fd8950bb191595138c48231927c9adaa29188c3f6b35d4d6f13e56bc",
+      "bytes": 2447
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Boundary-Review/Review-Landing.py": {
+      "sha256": "48b9da16a8ca138ce35db5ea3beb3f40cdc003b5cb2de8363ada47395d844c33",
+      "bytes": 3921
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Boundary-Review/Test-Encoded-Boundaries.py": {
+      "sha256": "f366f14af1c4d94418ec9e28c5e2b780d0dcd461e0c51a6992ff46d8bd973450",
+      "bytes": 5731
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Boundary-Review/Test-Intermediate-Mark.py": {
+      "sha256": "cfa04c6cbded6c6f5bb0a9823e25070bb1c7d66ed6250c5d7aa9f3481eb68be6",
+      "bytes": 7517
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Boundary-Review/TraceLowerSoles.cs": {
+      "sha256": "763609f5101ff2d7a7546801fcb910d1022e536186392e4b47d653ed5d713f7a",
+      "bytes": 2324
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Build-Gun-Forward-Recovery.py": {
+      "sha256": "bb65c3c581e61000d441c91e2161dbe4d577a3fd31b1f3c7b27167b48a914664",
+      "bytes": 5987
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Close-Forward-Recovery.py": {
+      "sha256": "3c10939850b9770a1d7bb7f8c38a85e90b1ba22254390b1b7e2ee99b9c9786ec",
+      "bytes": 11028
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/GunForwardRecovery.cs": {
+      "sha256": "5eb3287eee040d54f58bea3fbd4104332f195fc9475f25137f1a2d606097881c",
+      "bytes": 14245
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Measure-Forward-Recovery-r2.py": {
+      "sha256": "6f69209fc45ff131ffc62adbb8efdc352656671290d90afae83120cc48b7de33",
+      "bytes": 7314
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Plan-Forward-Gun-Approach-r2.py": {
+      "sha256": "c0303db7e76ba7d674e4f45e4d6820fbc38927514b17c962923327d8ee188a01",
+      "bytes": 8270
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Preview/Decode-Selected-Pair.py": {
+      "sha256": "57dd663f4158fff65c80be22f6ed3c27a76e6613b5dc657119f6ca9f3858ea00",
+      "bytes": 5285
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Preview/DecodePairedPreview.cs": {
+      "sha256": "9e314e497c0d5d3bae58c0295fb761c3f59d68162ffb6e3668a003360226aa02",
+      "bytes": 3374
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Preview/Render-Selected-Pair.py": {
+      "sha256": "f0e0b66553667a9a287a3c11346861a88a90f63be48038a91b80d8ef7bd0792b",
+      "bytes": 4595
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Recovery/Render-Forward-Recovery.py": {
+      "sha256": "d607308a99ecb6684d33ed8500935bd8900899f0f20b0bf2e16666b350700a57",
+      "bytes": 8765
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Build-Forward-Counter-Archive.py": {
+      "sha256": "6fc21aa32e09812b206621629c36bbe320fdb9db99a6b77664216dab270b4dae",
+      "bytes": 10416
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Build-Forward-Counter-Handoff.py": {
+      "sha256": "eb8c4136f6e18078a4b9a144ad199fc027647d4cbfdd72cd03e1833f80900614",
+      "bytes": 15873
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Check-Counter-Deck-Travel.py": {
+      "sha256": "0e1680286d5e44f4ada207dc8a34e05e3ef065c4c35f25aa810a2de134cbf3cd",
+      "bytes": 7597
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Check-Counter-Face-Bearing.py": {
+      "sha256": "02e0e767db8f74c0b4fb35865d2618241b217d6746d0e9dd59a33b4494365367",
+      "bytes": 9001
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Exercise-Forward-Counter-Class.lua": {
+      "sha256": "ec6cd113984b88ceffa6dd3991c61768c7bc73a48429763f060ca75b11017744",
+      "bytes": 6599
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/forward_counter_trial.py": {
+      "sha256": "77eedc5e5c20ef1cc0c8b15db747fdd2cb9e09c84551e3e95e2e9314e1235c8f",
+      "bytes": 5932
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/ForwardCounterPair.lua": {
+      "sha256": "157348792cc4c2ac71cb9f083c0c13e1459395242fb75287b80030b17b1d82c3",
+      "bytes": 11540
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Make-Forward-Counter-Profile.py": {
+      "sha256": "17009f99f6d6bdb36f6f67dfc754c602aa6bf115aeb67f73ec1701dd56149fa2",
+      "bytes": 7323
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Patrol-Movement/Build-Patrol-Motion-Recorder.py": {
+      "sha256": "ee97ec81e12a736cb60bc262a49ba0903b70b8a8a37d8a71ea07a54920c5a236",
+      "bytes": 3233
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Patrol-Movement/Check-Packaged-Station-Returns.py": {
+      "sha256": "b4b13e49a80ff1d48d58f9819b5519e51a5721a087ba8fcfcabd8e4053355dd2",
+      "bytes": 5066
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Patrol-Movement/Check-Patrol-Movement.py": {
+      "sha256": "630eaf14228e3f514d1971ce5b86d5750d975afcec9e25a0385815ef5d2020d7",
+      "bytes": 6478
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Patrol-Movement/Check-Walked-Counter-Origins.py": {
+      "sha256": "08b863fd58e6f71702fe3e0bdb5db67658acac6f34f8f0b7e2a7429bb4211bf6",
+      "bytes": 4858
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Patrol-Movement/counter_patrol_motion.py": {
+      "sha256": "22de08ad268278518c4a44a3d2480d1760919e7f30daee32f75b8cf6bdcc6f84",
+      "bytes": 8888
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Review-Forward-Counter.py": {
+      "sha256": "892cca2d1c6643b7a1c33bcba3c1ec9318a834d5676e225450c50dd59610d743",
+      "bytes": 8439
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Run-Forward-Counter-Class.py": {
+      "sha256": "db53970e03530207529908497c97f527dd010b3dc469c6136192d968c532a7a7",
+      "bytes": 3643
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Run-Forward-Counter-Pair.py": {
+      "sha256": "8f9c573e5643c755f337c942965b92ae771c9f41e2d6698a824e7d9b76d2679f",
+      "bytes": 2620
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Staff-Identity/Build-Exact-Staff-Handoff.py": {
+      "sha256": "5283873e861a02d243d03d3ba3060cfe135cc26b5592c7f309bed524cf7a046a",
+      "bytes": 7724
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Staff-Identity/Check-Counter-Patrol-Tracks.py": {
+      "sha256": "1f56d27cfa63c2c9ad65f8e9ef0bbd39f9031d9a9133595e66a8d3c3deee6d34",
+      "bytes": 3121
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Staff-Identity/Check-Exact-Staff-Ids.py": {
+      "sha256": "40014070dda7c79e84294cde205efd4a97d87a56a5086c8f4f9211e331f8c396",
+      "bytes": 7339
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Staff-Identity/counter_patrol_evidence.py": {
+      "sha256": "71f44c24b9b4b67208e3992efa235522990e5a704bb854103995ddb0f04daab6",
+      "bytes": 2286
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Staff-Identity/exact_staff_ids.py": {
+      "sha256": "4e67e7cb5454adb2a6d962ff1317b1f5b070a1f9f4d0d4795ca683281a29c51e",
+      "bytes": 2191
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Staff-Identity/exact_staff_trial.py": {
+      "sha256": "68d247b6139f1d8d2d0139652f66adde7ee23fde0c7930148d10a56d77285e2e",
+      "bytes": 3952
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Staff-Identity/Exercise-Staff-Identity.lua": {
+      "sha256": "8dccb13f25a9d70dd30bf56ef403486acc020c77e02c33c13717a6bb22937a31",
+      "bytes": 3161
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Staff-Identity/Review-Exact-Staff-Counter.py": {
+      "sha256": "6ba21a457a69fe98d77394289e55ef8641cf340e15b1637eceb81d4c190b10d8",
+      "bytes": 2037
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Staff-Identity/Stage-Exact-Staff-Trial.py": {
+      "sha256": "a08ba0adc4d613c3f1ba828ec1237c95854a5a303910e859f91e591f8740b665",
+      "bytes": 6322
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Stage-Forward-Counter-Controller.py": {
+      "sha256": "5c0a5c506b4822452a11543b605a3eef33b259243f259d97fc0f4dc8e778f6cf",
+      "bytes": 10314
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Stage-Forward-Counter-Trial.py": {
+      "sha256": "25978ac161db9c998add2c539def704dfa4648d6680c9600403a53bb01215dd3",
+      "bytes": 9409
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Rehearsal/Test-Forward-Counter-Pair.lua": {
+      "sha256": "eaf0a62a31ef679521b69792fa273ec9e3823f7804f6e363f6a6e4c96c2733b8",
+      "bytes": 9969
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Score/Build-Score-Session-r2.py": {
+      "sha256": "dc9f6777bab324d1596648a39ef397a563a051973648dc84102fc77cded7dcd2",
+      "bytes": 6324
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Score/candidate/CqcDrillSession.lua": {
+      "sha256": "7a72d9e11cc44f2fb922fe63d7af08cc6407de0bcb767eb809559a9efca87f94",
+      "bytes": 12308
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Score/Run-Score-Session-r2.py": {
+      "sha256": "e83105bfc68a5b922ee541d3cc612bb9df03534f35f6512a3c5cfd33057061d0",
+      "bytes": 5310
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Forward-Score/Test-Score-Session-r4.lua": {
+      "sha256": "6ddb0a034c010fa7c0d443005b1aa8eb59223ec928960638709872c2e0b02e47",
+      "bytes": 15798
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Walking-Approaches/Build-Gun-Approach-Routes.py": {
+      "sha256": "248807ee4a48a4afaf785c43d0b55986d35ebcb19a18b4c59d29f3e16102f743",
+      "bytes": 13229
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Walking-Approaches/Verify-Gun-Approach-Routes.cs": {
+      "sha256": "ac6ccb7751a6b964fbe5d67c29960ca8ca204dbb7835ef7cddb265b145ff903a",
+      "bytes": 8725
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Gun-Counter/Walking-Approaches/Verify-Gun-Route-Names.cs": {
+      "sha256": "c590100b9d038b2b5a9647fe704433d759ba7629715f2729c5cc5f91b23f4ba4",
+      "bytes": 3521
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Build-Kick-Archive.py": {
+      "sha256": "b3b97507eeed5a3cc20160a5d47cad681673c51a9866482458e1aa2cba641aca",
+      "bytes": 7704
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Build-Kick-Pivot-r2.py": {
+      "sha256": "f1c653b5481c7592fcbea8fdd241ee52a8a87dcaccdb4a5570f7a1cad0e5cebb",
+      "bytes": 7108
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Build-Kick-R2.py": {
+      "sha256": "8eb82da8be37966e9e0ffa48c688ade2bcfe60bd6e6a5bfba9afd6c0899a52a6",
+      "bytes": 5529
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Check-Kick-Pivot.py": {
+      "sha256": "2a58c94885b51a2cd7583a4bb1f43a7740ca9430ae0c00cf4e1a22b622d1f074",
+      "bytes": 4307
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Check-Right-Preparation.py": {
+      "sha256": "2f2944593fd1388143fcd8fb1f584bcd64c71f7959ec26aa57a5e3fcdd91e22f",
+      "bytes": 5173
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Check-Support-Envelope-r2.py": {
+      "sha256": "19560af6789e0cd02b33d93b25260228922307109a21e1435a1d9aaf6c0725fa",
+      "bytes": 4708
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Check-Support-Envelope.py": {
+      "sha256": "878a6e924908daf6649cfce7738272e9db74debd119276d8f0d9773402ad26c5",
+      "bytes": 4668
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Export-Kick-Soles.cs": {
+      "sha256": "68cbe61bc60ab63b9f0a8fb78c75e4698d71d1c30c044dfac91ba40c8b71c316",
+      "bytes": 5387
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Integrate-Kick-Footwork.py": {
+      "sha256": "b1afee5d59fa6b668b0fc6e1cb9ea6e82da806e623fdd7e2b458b844aea26ee1",
+      "bytes": 8499
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Isolate-Kick-Contact.py": {
+      "sha256": "8bd0be96d248e6aabf436bbcc560a0ac534e23952a46257cf5bb0e82f958f358",
+      "bytes": 3921
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Render-Kick-Final.py": {
+      "sha256": "b4aeaa51414f1f478da02707b4cfb37211563d8159777598cad77cd2b4ad6bf1",
+      "bytes": 7774
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Review-Kick-Candidate.py": {
+      "sha256": "4fd58609a91795c96d85ffd40dc9ed72af726ae801dbb6a9a1eb639482888932",
+      "bytes": 6244
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Review-Kick-R2.py": {
+      "sha256": "6c10fd6678d38b1e8efd3598a69db72048cff53ee2c12af49838869066c6396a",
+      "bytes": 5634
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Review-Kick-Sweep.py": {
+      "sha256": "31491e5aeeb3fea70373e0b2a202477e9beb8ac88e9e7defd55b3d14056ee5e7",
+      "bytes": 7948
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Run-Kick-Sweep.py": {
+      "sha256": "93c4c854b02e1b21462cdbf8b93a6b426d44b43d8cee53c72e2ee803d682003c",
+      "bytes": 7817
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Stage-Kick-Training.py": {
+      "sha256": "4cc7291ff0f1d83cf825ea593205b78e0f5e626c0069b420be05f43a1f5aa71d",
+      "bytes": 7579
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Trial-Training-Kick.py": {
+      "sha256": "ed3c81634ea0faff17dd0ef4547d39f20b375a69c9e5b30a72334d346e5f1fcb",
+      "bytes": 17587
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Footwork/Verify-Kick-Training.py": {
+      "sha256": "3f4738eb3aab70c1286525712a51262969445a86f7640a9d9116c309b2057914",
+      "bytes": 6781
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Preimpact/Accept-Receiver-Clearance.py": {
+      "sha256": "486932043df26b4c66271c9401131b0ebd4e114c0032541f99d0a39543051440",
+      "bytes": 7540
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Preimpact/Bank/Close-Toe-Bank-Handoff.py": {
+      "sha256": "48c94ae52397617d8a2f4bb69a77a5af8ae59be691bf23839653808e03e4b10f",
+      "bytes": 8672
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Preimpact/Bank/Integrate-Closed-Toe-Bank.py": {
+      "sha256": "5f1ab5c3828e18169611e42aa69d01aaaa3bce0c8efb5cba87df775e7420bf96",
+      "bytes": 17433
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Preimpact/Build-Preimpact-Archive.py": {
+      "sha256": "ffb726b3ff262ea92bf86357b59f9c6bbc222115f11b3fde04733a2a071f69b8",
+      "bytes": 7976
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Preimpact/Motion/Build-Receiver-Toe-Clearance-R2.py": {
+      "sha256": "618d129fb5b12d6d6345ea6e2a3d48e6d9fee3d59f52e1262fe4faac328e2788",
+      "bytes": 6161
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Preimpact/Motion/Render-Receiver-Toe-Comparison.py": {
+      "sha256": "36554dc556ab54ede248bb9a20f130a4e030d60deab9dcb64dc8f3818c6effa9",
+      "bytes": 6566
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Preimpact/Motion/Review-Receiver-Toe-Clearance.py": {
+      "sha256": "93477d9514230053983ebfb0277ebaa620682556d4bd886ddfae7d1284d692b7",
+      "bytes": 5610
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Preimpact/Stage-Preimpact-Training.py": {
+      "sha256": "4c08986c0135c529ead44a92357eaf40ddd27595365bd8912b9504b814d743b0",
+      "bytes": 6706
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Preimpact/Trial-Receiver-Clearance.py": {
+      "sha256": "c4b8befb23abaca2fad2d6dbf2ca684c12f2bca9f8ae88cd7ce4e519238dfc9a",
+      "bytes": 18237
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Preimpact/Verify-Receiver-Clearance-Launcher.py": {
+      "sha256": "eb2eeabcfc127107a9d0e8fefef34f34cb1b299cf7b46597f107070b112c1fa7",
+      "bytes": 4243
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Route/Forward/Author-Forward-Leg-Transitions-R4.py": {
+      "sha256": "a4fadf20be5b467d4cecb8b6a8a577c7b7b1bea451ee8fbe19263371543b1b09",
+      "bytes": 6662
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Route/Forward/Compose-Forward-Pair-Route.py": {
+      "sha256": "748238924b31442a1c448accfb67f7010586e261cc77d477cb58770b9ea217a0",
+      "bytes": 4622
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Route/Forward/ForwardLegChecks.cs": {
+      "sha256": "dcc8f35b0027fcbec2afecb150cf65de00b6ce7a5835a60202850a25984851bd",
+      "bytes": 6636
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Route/Forward/Project-Selected-Route-Controls.py": {
+      "sha256": "47c2c01f021868da05a886dfab20af41552b6ba0edac9139177dc41818be282d",
+      "bytes": 14094
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Route/Forward/Screen-Kick-Route-Source.py": {
+      "sha256": "37b2cc78d4b4812e74677fc0018e19ea064d47f6a5cc0a9959496cb75f9e1949",
+      "bytes": 18230
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Route/Forward/Verify-Forward-Leg-Transitions.py": {
+      "sha256": "c0a27098eebb86963763a1ac814cc8af8cf0a4fa4dedee7fa15fcbd31bd97e2b",
+      "bytes": 3043
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Route/Reciprocal/Author-Reciprocal-Kick-R3.py": {
+      "sha256": "941320055005c6329eaf0b63370184d62059dce1dce266c1456395082c4ae708",
+      "bytes": 5026
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Route/Reciprocal/Measure-Reciprocal-Boots-R2.py": {
+      "sha256": "5d6042ef0987d2e0e3edda042b5b11015dfe127573761892878f957f5503a6da",
+      "bytes": 4509
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Route/Reciprocal/ReciprocalKickChecks.cs": {
+      "sha256": "a8d761165841e9d9d6468256cf749c65ab153d86374293cb99e138f11f858637",
+      "bytes": 8264
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Route/Reciprocal/Verify-Reciprocal-Kick.py": {
+      "sha256": "1d75c336bb2de302a18e06d5dde96c565a6320c4de3ff700958e4d58637482e7",
+      "bytes": 2986
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Kick-Route/Source-Check/Measure-Kick-Swap-R2.py": {
+      "sha256": "097a6679546c472b7f4535477db9570d3cedc86f16c04e1be1a8c436f1eb9efd",
+      "bytes": 16896
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Append-Role-Holds.py": {
+      "sha256": "5f79cf9058e0951312e988b5da512d6cf81edfeff80a0597a4570b1894ef7c65",
+      "bytes": 8938
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Build-Matched-Hold-Controller.py": {
+      "sha256": "73dd8394a4bbe133fd16efc7b7dc0c54d6d8ec624a2a12683a7aeb6c50e94cc6",
+      "bytes": 6686
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Build-Matched-Hold-Trial.py": {
+      "sha256": "8774e48921c89e791607f3461aa95d89414e5453c40ec2edaefe75bbe4e40598",
+      "bytes": 6274
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Build-Private-Thirteen-Motion-Archive.py": {
+      "sha256": "6051dc82364412804de896dce90e27ba38ff846b763df1a907fa3a9c9836e87d",
+      "bytes": 8180
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Build-Role-Holds-Final.py": {
+      "sha256": "cea66217fd65a153d3b21afc5d023effc99c7d2c0a0e29c42e10fc805cfb851c",
+      "bytes": 9307
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Check-Whole-Loop.py": {
+      "sha256": "f6e2186829f090595147936a1cefb8b0cb8e30421e0dec7cf6bffdb25caa147b",
+      "bytes": 5189
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Cqc-Matched-Holds.patch": {
+      "sha256": "61d77350fc7c27b604d4413da33a112e55b31a1686bde30597bf82f0d177f8b6",
+      "bytes": 7750
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Encode-Loop-Video.py": {
+      "sha256": "6905844bc9883e87c49c9eacfd8aabd2d6e2a9f9677e72158c14c49c187e20b5",
+      "bytes": 2330
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Export-Whole-Loop.py": {
+      "sha256": "853a31a5800f086217d8d96b0d29c1124e743c921d5c5b0ee31253300396d59a",
+      "bytes": 3620
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/LoopPhases.cs": {
+      "sha256": "9365c300b1e806a4736062936a5b2358c0ba322eb14e6e86255553a5e9a83a77",
+      "bytes": 1878
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Make-Hold-Regression.py": {
+      "sha256": "240d0b30ecdd7940bfb1aada31edeee7bc4d80b7ac651876eddea07c35f2cec4",
+      "bytes": 3529
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Make-Loop-Preview.py": {
+      "sha256": "00d8d4c45055011d058b734d24ac86c1e8fbe86eb4175df302483741d415ebc5",
+      "bytes": 2435
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Measure-Cycle-Footing.py": {
+      "sha256": "f43755f464d1dc00a611292caa276fb26eeb0db4e97a74934d5e413e6415764c",
+      "bytes": 1605
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Observe-Scene-Trial.py": {
+      "sha256": "cd66bd50ec08858a634904805e1364a95675b2da87a5e1f211f9dcdc885afbf0",
+      "bytes": 19266
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Render-Whole-Loop.py": {
+      "sha256": "e2c690533ad458e309dddb97a0ff72d94689b1ed679260a05fa4cdf103f17885",
+      "bytes": 2929
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/RoleHoldChecks.cs": {
+      "sha256": "79d26afe361b2b2e7136088f3edbcb4ce867917d27b120af9895df8053d042a2",
+      "bytes": 8770
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Test-Matched-Holds.lua": {
+      "sha256": "ae33e40602d4da5b203992be0313d1511b7f5d658c8dd8bc6ec15331fc61c7ce",
+      "bytes": 16328
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Test-Matched-Holds.py": {
+      "sha256": "4b3ec8735804523ebc164db53c4934fb2c154f9b93512bdff11f23c9bde871b0",
+      "bytes": 5896
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Matched-Holds/Test-Role-Hold-Observer.py": {
+      "sha256": "15270d1d3dca60a7733132c3528fee82428f58af10afcb9d7fa5009bb6e70c29",
+      "bytes": 10223
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Observe-Scene-Trial.py": {
+      "sha256": "72a5a78073cefb694de3f6a57db36738759d0eab50db81d59ac20b16fdddb049",
+      "bytes": 14599
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Scene-Props/Compare-Scene-Prop-Events.py": {
+      "sha256": "b69e4b4685c9d17c02096bd261a7d7e04bd20335bafa1584eb75a0092f4104c0",
+      "bytes": 8585
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Scene-Props/Find-Scene-Event-Names.ps1": {
+      "sha256": "716a12460cbeafa777775dc7275bce72440724c6d5653c1b1681bfc9de2869df",
+      "bytes": 5118
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Scene-Props/Hand-Grip/Build-Cinematic-Holder.py": {
+      "sha256": "95ceaf73d9ddf6a45db92d02a907abe29ad9cca22645c07461a669f913f57d1b",
+      "bytes": 9696
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Scene-Props/Hand-Grip/Build-Dds3-Training-Prop-Pack.py": {
+      "sha256": "0646a040420b06cd0ba61e3557675db257c5f382e6cc4c60c0c398697a37ca44",
+      "bytes": 6144
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Scene-Props/Hand-Grip/Build-Hand-Prop-Variations.py": {
+      "sha256": "cd74a0d9b52a5ef3a0ad762002c58cbcf2b97b6ed89986075cb47353d3552750",
+      "bytes": 12995
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Scene-Props/Hand-Grip/Check-Hand-Prop-Variations.py": {
+      "sha256": "f25281c24c586c3eebe81ca3e57ad5179b0dbaac1a4ac77eeb14b217053a3991",
+      "bytes": 6365
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Scene-Props/Hand-Grip/Confirm-Stock-Hand-Variations.ps1": {
+      "sha256": "1616bb5d2187a7acf103976186d3a3f63dfa9429176873eb35748b2a3570b6d4",
+      "bytes": 7826
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Scene-Props/Hand-Grip/Fit-Prop-To-Stock-Hand.py": {
+      "sha256": "795ade85505a57d4c4b5d5d86739d06306012efd9d6401cd8b3867b022a427ee",
+      "bytes": 8076
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Scene-Props/Hand-Grip/Registration/imb_training_dds3_blade_r.lua": {
+      "sha256": "4116d22fdd28f76bacf2c7b0825d3aaf6bad1d7297663fb6e2fc6599f4d1c301",
+      "bytes": 454
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Scene-Props/Hand-Grip/Registration/Test-Private-Holder-Registration.lua": {
+      "sha256": "6b7b77ea805d1d642eb3f4b5349cbc7af0b169bda511472131fa35f92d0e09eb",
+      "bytes": 3505
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Scene-Props/Hand-Grip/Stock-Body/Extract-Dds3-Body-Packs-R3.py": {
+      "sha256": "a09dcf2ab96d83b191d8ab7b687342d640929c2e5d44a340397aa094ca67c126",
+      "bytes": 4942
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Scene-Props/Hand-Grip/Stock-Body/Read-Dds3-Body-Packs-R3.cs": {
+      "sha256": "ce64fc6e8fe290c7a4ed03cc7647eb7b299fbaed7dc14679f724bc594469a0aa",
+      "bytes": 5703
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Scene-Props/Read-Game-Prop-Names.ps1": {
+      "sha256": "f2beee2e5eeb97fabe74e2696cfa69f7895a9e3ca86685b5c24ff7e50b24073b",
+      "bytes": 6621
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Shift-Training/Accept-Shift-Training.py": {
+      "sha256": "ec8fb3b7225d12d4c1867a037c42654058b82bdc4a28da29d0df743a073b545f",
+      "bytes": 3554
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Shift-Training/Build-Shift-Candidate.py": {
+      "sha256": "26f319942544b8e7fe24c5c4442a2f74995a887c4fa25404654d856525140524",
+      "bytes": 6304
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Shift-Training/CqcShiftTraining.lua": {
+      "sha256": "9fb7979dace89ba5bf0dcbf062a0c1d0b616588a0c7edeca792963eeeed0dda9",
+      "bytes": 3450
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Shift-Training/Prepare-Shift-Observer.py": {
+      "sha256": "b11c16e7de05ed41ed9b16b2df853cfeadea9bc086eb7be2af186d797b1a5284",
+      "bytes": 4476
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Shift-Training/Prepare-Shift-Trial.py": {
+      "sha256": "86e03fa5fcde3acd999f309b82c558b42ffc2dcca17ef0483e6e74624d1d7397",
+      "bytes": 3113
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Shift-Training/Stage-Shift-Training.py": {
+      "sha256": "b9fa82301603d9385b1f2f690bcdfdecf967993002e4a98e3098bf27a422406e",
+      "bytes": 5822
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Shift-Training/Test-Shift-Release-Controls.py": {
+      "sha256": "97863a7256f87e8b71d3c453145ba77eb5a0e778e29a1865635fb0556f19f1aa",
+      "bytes": 3508
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Shift-Training/Tests/Exercise-Shift-Cqc.lua": {
+      "sha256": "0ffc923a83ca5ade287392e9a1ee7474411a9f5304a0b559cbe1ccd668b01c84",
+      "bytes": 14093
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Shift-Training/Tests/Measure-Shift-Command-Anchors.py": {
+      "sha256": "ea5b7fc6b9315daa7385646a1c635962ad0e53c6b60036fda7fb5080618554a6",
+      "bytes": 3860
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Shift-Training/Tests/Run-Shift-Cqc.py": {
+      "sha256": "98d6620228ca358b7e92f89184651198dc2b5136b2283a1d82e96012e0f8f894",
+      "bytes": 6509
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Shift-Training/Tests/Source-Approach-Routes.lua": {
+      "sha256": "36128e6f7329951803f11831e048a4d245660d8769b096fff2d5dff3734b57ec",
+      "bytes": 790
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Shift-Training/Tests/Source-Motion-Frames.lua": {
+      "sha256": "0b233977b536e05210e82ae3f9f391193b781d59f24785957310589648929c64",
+      "bytes": 4967
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Shift-Training/Tests/Test-Shift-Gathering.py": {
+      "sha256": "a2de4ccaa580eb34b6ef09c428a0f41c5557da0fd920511dc95a568680cadac4",
+      "bytes": 1868
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Bind-Actor-Local-Roles.py": {
+      "sha256": "64b73a3f0992c7090e7b5fcaa4780cd6a14c41ceae72f3e83fdc8ff634ff5616",
+      "bytes": 6990
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Build-Actor-Local-Archive.py": {
+      "sha256": "5617bc38b9c009c129f77dad1125059efbcb250973c5663cd6a29aacab30f3a9",
+      "bytes": 8390
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Build-Actor-Local-Controller.py": {
+      "sha256": "867439a53eee749f09bce2c48fd558eaeda3c882a229ddc53b7955ca9a731eb0",
+      "bytes": 6250
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Build-Actor-Local-Motion-Bank.py": {
+      "sha256": "de8f433788a9e91c27a828db0a7fd677cdc7bdfc59b61fa397e889a22c93bac0",
+      "bytes": 6719
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Check-Staged-Actor-Local-Release.py": {
+      "sha256": "aed5da3e8dbe2db84e572db2b562096940ab916b0012f043d96549587721fdff",
+      "bytes": 3813
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Gameplay/actor_local_trial.py": {
+      "sha256": "d80866cc6a5d69221ec0aa377f8355cf03ec27a9cf7c0421e38c2e829576eb36",
+      "bytes": 4380
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Gameplay/Build-Actor-Local-Gameplay-Handoff.py": {
+      "sha256": "737c00f710e282f882db71ab9c9a625ac0bbb54dfb298476863cc06cb0291893",
+      "bytes": 14620
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Gameplay/Check-Role-Swap-Facing.py": {
+      "sha256": "472d0a9c181fe677401b3028b5a799a0ed4f8a92bb2cb4746eefdf2d794d1c4c",
+      "bytes": 13538
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Gameplay/patrol_return.py": {
+      "sha256": "3aa4913cb302e59fc2f6852370ca74ddce76c3fbaee19fd15ee293dbc1c4c8da",
+      "bytes": 4160
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Gameplay/Render-Standing-Role-Swap.py": {
+      "sha256": "b8e2252e7bcede6b5a42db896a2863ecb59646da4367c6f9b79a684a572d5f23",
+      "bytes": 10766
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Gameplay/Test-Actor-Local-Punch-Geometry.py": {
+      "sha256": "e98585353de9d43bdcdc10d24c00e3aea13fa7b28591aa3d880b8715943ad9f8",
+      "bytes": 5129
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Gameplay/Test-Patrol-Observer-Flow.py": {
+      "sha256": "3b8ca5f6a39dcba2d900c0032daa56260f4304f133d391b68dd76de6e8b65e39",
+      "bytes": 7856
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Gameplay/Test-Patrol-Return-Video.py": {
+      "sha256": "a0cbf316a02eb62a152b4122baea6154992c399f62897d208240b875f09c1fb7",
+      "bytes": 4309
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Gameplay/Verify-Actor-Local-Patrol-Handoff.py": {
+      "sha256": "b7abc81bf64a4794cc667f123c848c685d5e82593d6d25876a8a8a34bef04ec6",
+      "bytes": 2875
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Motion/Check-Receiver-Origin.py": {
+      "sha256": "a53cb7bcfde93a6f45640021887e15d6394dc9a3476cdf30a6041f847add763d",
+      "bytes": 9326
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Motion/Close-Receiver-Origin.py": {
+      "sha256": "5357f7662929eead2d9768a3c2c2e6da82ef0d726372297c3d3248340a17ce49",
+      "bytes": 11644
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Motion/Diagnose-Receiver-Origin-r2.py": {
+      "sha256": "51350b11a834ae2771321cf06c61f97368f3a49910f4499196c28e3d81a4c98d",
+      "bytes": 3924
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Motion/diagnostic-r2/ReceiverOrigin-Diagnostic-r2.cs": {
+      "sha256": "876e5c45fc9808ec9b8ba332030fab4415f9e53c6008c5aa70233a33836e29ed",
+      "bytes": 16945
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Motion/ReceiverOrigin.cs": {
+      "sha256": "1606f0f296dcc80da873c966796b26f8aec09b5fe135ef5cdbafe5f6d0425b72",
+      "bytes": 16773
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Orientation/Angle-Numerics.cs": {
+      "sha256": "68c3d5f1ac13480c664f2050aca54f3dc341d0644254b8eb850e5586bd8eb105",
+      "bytes": 10414
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Orientation/Check-Angle-Numerics.py": {
+      "sha256": "d2b09a04e3ae73f200a521484124452e6e11e4a2d49da1e5403406306fbf6220",
+      "bytes": 15815
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/reader/RoleEndpoints.cs": {
+      "sha256": "89d34ae56dbd26cb702644524d81ed35cb34afaf792a6a83e385c3526d28be03",
+      "bytes": 3746
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Run-Paired-Role-Regression.py": {
+      "sha256": "a3128107220e5e3108c7bc92dfc7bcb54a65e2fc52b15d2aca759b7c43d92939",
+      "bytes": 13538
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Stage-Actor-Local-Training.py": {
+      "sha256": "4978868123a60660e5571824d8172d6871b95c0e23ae1d954a235df9ebcc96de",
+      "bytes": 18360
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Stock-State/Check-Hash-Corpus.cs": {
+      "sha256": "3a1ba88ce926819d0bd8d1a4c9603b73114f47228eec476a06dfa87dbcf3b668",
+      "bytes": 2969
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Actor-Origin/Stock-State/Resolve-Gun-State-Tags.py": {
+      "sha256": "58f74323e843d2187fe546dee9373e073a4c53947d3a1c0e2ea1833b121cffa9",
+      "bytes": 7511
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Cadence/Accept-Punch-Cadence.py": {
+      "sha256": "bb860e06dab7f21dcf026a9a9a05e118f6cbc18379c341b2aa8a91b4fce3f3dc",
+      "bytes": 6366
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Cadence/Compare-Punch-Spatial-Commands.py": {
+      "sha256": "2d4c71f33956d11753640446e51c7e41d987936b72545f6c04ae7a18f94d0731",
+      "bytes": 3604
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Cadence/Comparison/Build-Punch-Cadence-r3.py": {
+      "sha256": "8d6f21b9aaa1bd41b1a70935b08064f974d0522528c95879f1ed5ea856847a33",
+      "bytes": 2099
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Cadence/Comparison/Exercise-Shift-Cqc.lua": {
+      "sha256": "7b809a158bdf66c8af147e84622b27cb7295f1b6bcabb610bd6c9fc1eeff9306",
+      "bytes": 19638
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Cadence/Comparison/HANDOFF.md": {
+      "sha256": "1cbac80b0bb590a9cf3ada9cd0f87bb5d51a8599d567f63798b81fdb53efa480",
+      "bytes": 3752
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Cadence/Comparison/Measure-Punch-Cadence.py": {
+      "sha256": "ed85ec5499076838fb6fcf5a77e4215e0676da2b6a586d661f56842468ddc355",
+      "bytes": 8914
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Cadence/Comparison/Run-Shift-Cqc.py": {
+      "sha256": "48321a8daa62b6a412b1ef91280d7622de4f08af1b863cd1662dd56e840bddb8",
+      "bytes": 6542
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Cadence/Prepare-Punch-Cadence-Trial.py": {
+      "sha256": "77fbd02af1b2746969d08f57788493be3ef7c09ae0271e4670906b1e6081f0f7",
+      "bytes": 6490
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Cadence/Stage-Punch-Cadence.py": {
+      "sha256": "0ac8ebb2695ac04aff6c8039b4cf152fd04376dc7b00c7b99268e5adc11fdae3",
+      "bytes": 6065
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Command-Seams/Decode-Punch-Holds.py": {
+      "sha256": "7f60040689a063b91359253cab728349b122350eff0fa1583e10c3d0ca07fc3d",
+      "bytes": 4824
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Command-Seams/Validate-Punch-Command-Seams.py": {
+      "sha256": "628dc9a59399473de70fc890cd506f0ca9a00b7e9a1b34522b45c83472f8f76a",
+      "bytes": 12727
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Build-Punch-Archive.py": {
+      "sha256": "41b4c0d0ce4def7dfb19ac9a50b1fb73b3ffc595230bf868b912917cb9dc0764",
+      "bytes": 6849
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Build-Punch-Footwork-r2.py": {
+      "sha256": "139be584ed4ad33f715e2d78d7004e2cc6bc90c5cb5af13931b4a23df8b69b68",
+      "bytes": 2850
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Build-Punch-Footwork-r3-generated.py": {
+      "sha256": "d39dab235e9e6a2ec0a43e33b6701df1d584435f3974ec131dcaaa0f9d974590",
+      "bytes": 7665
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Build-Punch-Footwork-r3.py": {
+      "sha256": "ca7e34f95f03eee97be537e572818f6ec063376b363e58828654e0191e1f35f4",
+      "bytes": 1005
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Build-Punch-Footwork.py": {
+      "sha256": "88122843e40a63c8c3dfcd0b6f1c561580b43d9688b37268c9668a83acdf2019",
+      "bytes": 6131
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Check-Punch-Footwork-r7.py": {
+      "sha256": "f38a59d048b26eee4c71cc89e5b5951b437093d4eac0cca022d1829320c0ea59",
+      "bytes": 6208
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Correct-Movement-Inset.py": {
+      "sha256": "2d7b06d7e4d1fe2dc158ef592468c08560299e5ac6b035f56beb77643d02347c",
+      "bytes": 3785
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Diagnose-Punch-Fit.py": {
+      "sha256": "7f8551dd33e98ef1702e868b20b68aa5fdc9af9d172073f10930a806ad9f41fe",
+      "bytes": 2554
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Export-Punch-Soles.cs": {
+      "sha256": "a6bb033e6b65034e62ea6b0327b3aa368df4a1a7ec253074138df76bd76eea85",
+      "bytes": 5252
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/fit-r3/solver/Fit-Punch-Soles.cs": {
+      "sha256": "297e2a48eb697a6555a69c501486316f38adbc2fdd9f7f1406ce968fea806931",
+      "bytes": 6547
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/fit-r3/solver/Fit-Standing-Footwork.cs": {
+      "sha256": "88ec7db55d13a698ae60ebb01ac60d9bd70033fd2fca81ae5e5e571b999d1eea",
+      "bytes": 9738
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Freeze-Punch-Packet-r7.py": {
+      "sha256": "0b6352b2b12627f3da44ad6bd79272c268d66fc0bfebb34a027182085047d39e",
+      "bytes": 15724
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Polish-Punch-Closure.py": {
+      "sha256": "11e3de7c6e5dc8f81fefa64a6f704816c85aa513b05ffa0078b7587700cfc711",
+      "bytes": 2847
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Read-Leg-Helpers.cs": {
+      "sha256": "9999906785018b2dd7657734921516344cba9b9f46bade38625adcf13794cd4d",
+      "bytes": 732
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Read-Leg-Helpers.py": {
+      "sha256": "1dd397edb0bbad01e3a0837535e42fb6f0472ee23882be5201a6dc36021f3a87",
+      "bytes": 1544
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Refine-Punch-Support-r7-generated.py": {
+      "sha256": "cc37867ddffc843df44c0ef4ff6add5600b170cfc6d8cd2c089804f8fb349c50",
+      "bytes": 4856
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Refine-Punch-Support-r7.py": {
+      "sha256": "cf99882a80ef819f2273923e59836ab2e0b18267816c53e2b17e2de4afa5edb9",
+      "bytes": 891
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Refine-Punch-Takeoff-r4.py": {
+      "sha256": "6409e255a0aea4a3b274083d5fd5a3232bb8fc49a9d8658d8b148365595c1eeb",
+      "bytes": 4794
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Refine-Punch-Touchdown-r5.py": {
+      "sha256": "ee219d54811cb24f3601ed8f29783051de5998d5a16f6705d45c6859e027ad74",
+      "bytes": 937
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Refine-Punch-Touchdown-r6.py": {
+      "sha256": "02a4a647684d08ed1be77d4c3f3ad85bc385c2ea2e84956feb3e08e3459a57ba",
+      "bytes": 809
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Render-Punch-Comparison-r7.py": {
+      "sha256": "deac70931549d343512acaf265e2843186f936d9a169a9c971ba00d95770213e",
+      "bytes": 7390
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Render-Punch-Movement-generated.py": {
+      "sha256": "e963c8a4c22e4f370cdb50a993d7b425696372998b99e51f523430e80c858310",
+      "bytes": 9205
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Render-Punch-Movement.py": {
+      "sha256": "a2739a641a612915342cdca313ebd4ec1e293f1c4581093256f28f9afcf73788",
+      "bytes": 5594
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Review-Packed-Punch.py": {
+      "sha256": "f565e60c468553a39681c9d8bf8b8985f5180641a6262bd71a42ab83d726a596",
+      "bytes": 4486
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Run-Punch-Final.py": {
+      "sha256": "c48924bd287e72ba6fc13c69d938145b1d4f8edd1be4f990a1ef3ebfeb07c326",
+      "bytes": 1053
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Fitting/Run-Punch-Readback.py": {
+      "sha256": "b0e771eb7581fc28628bff29e3a280a6975cab3308314c2d3204e9cf9514d6f9",
+      "bytes": 3071
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Integrate-Punch-Footwork.py": {
+      "sha256": "850fdc0bad4cd6299bfac655c645dd40c8a32ca170111f4471be7620dcf9b92e",
+      "bytes": 8327
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Observe-Training.py": {
+      "sha256": "9e22bbbc010958468ea6da42994991a109613e43d563b44db620a5cb15c1aa71",
+      "bytes": 21025
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Review-Punch-Support.py": {
+      "sha256": "dd4e2c10737f58cb614bc3d7e379bd9c6a271784ae2b23ae1e94ff2d588d4326",
+      "bytes": 5592
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Review-Walked-Punch-Session.py": {
+      "sha256": "37539a6588fbe181a895bd9b4e05513615d4fe83d3c9dc1c9b4c106dffc2537a",
+      "bytes": 19030
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Stage-Punch-Training.py": {
+      "sha256": "3a068cf467ee4d0cc557144cd5c5dc6b288f9d8f71242d60914b5a0774fb25e4",
+      "bytes": 7974
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Trial-Training-Punch.py": {
+      "sha256": "742b3bd81625308ddc8d0ed746d971bb8a5f255b2d9d18db47fbc8d7efb8fe12",
+      "bytes": 17511
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Verify-Training-Launcher.py": {
+      "sha256": "b9f99af3b624023d6a87b756c200236f5e31763863516eb763c931e47a82a6d9",
+      "bytes": 7680
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Footwork/Verify-Walked-Punch-Observer.py": {
+      "sha256": "da9cb40cd667577c3aa8df164dc1b2160f63659599b9d438a1bcd84acbf033c7",
+      "bytes": 3473
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Controller-Test/Build-Punch-Organic-r3.py": {
+      "sha256": "a840b66a2fa41488207e87e548eca61be740f72e1241dc08eedff47ea7119dca",
+      "bytes": 9381
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Controller-Test/Close-Punch-Organic.py": {
+      "sha256": "32bd35ecfd90289f6b944a81a7099e7794533b256e89a16d1263cf02974f8c2f",
+      "bytes": 8063
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Controller-Test/Exercise-Punch-Organic.lua": {
+      "sha256": "47523800b34b37aff084f0edaf452e02a832f287739049c652a2088a8583ea73",
+      "bytes": 21494
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Controller-Test/Measure-Punch-Handoffs-r3.py": {
+      "sha256": "9d66db21f3e5b65b53147cfa6bcb21acdbff5a1e913cb89de0aed65cea08af20",
+      "bytes": 2441
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Controller-Test/Review-Organic-Handoff.py": {
+      "sha256": "60eec9343d55de0e885c89a76f3fdb30648e993577378de0a38a9b5a30ec4162",
+      "bytes": 13103
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Controller-Test/Run-Organic-Comparison.py": {
+      "sha256": "d4047780e72abf6d688c524e1b16926198cb8c38cd7112758231953e1241e07e",
+      "bytes": 2157
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Controller-Test/Run-Punch-Organic-r2.py": {
+      "sha256": "0c67393974a556e32d1745208e5384f6ca3b31f61e36dccfc2ebecc607f0828b",
+      "bytes": 7944
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Native-Trial/Capture-Standing-Window.py": {
+      "sha256": "bbe9bf87f90d178736d69b73823529137d253331535888678a6db32f5ff99ad8",
+      "bytes": 3495
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Native-Trial/tools/actor_local_trial.py": {
+      "sha256": "06994317cd934c13886df62895d24dff0fb0b120c6b19b8790fcfdc2280fe71a",
+      "bytes": 4928
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Native-Trial/tools/scene23_storage.py": {
+      "sha256": "5999391735b9218f6031c64ebb738d4280efd587178ac41b4638720142833995",
+      "bytes": 4146
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Native-Trial/tools/Test-Standing-Staging.py": {
+      "sha256": "210c6e6417d75acf68ef1b6f71e363da8b41da146cc0793c1cd171b345d836a4",
+      "bytes": 3723
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Native-Trial/tools/Trial-Standing-Training.py": {
+      "sha256": "f00dda2746915ec58350b8e0623f57446e1f3221572ade5c1294964f2ae0adae",
+      "bytes": 18168
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Native-Trial/Verify-Standing-Native.py": {
+      "sha256": "eee5359e13ee3310ad4f3837ce2ea6a198db6adf81d18f9a31f9bfa407ed15fb",
+      "bytes": 4693
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/NativeCqcTraining.lua": {
+      "sha256": "fca6a99cc96867f5640b47b3e5bfa9b08b7f99378270c5449518f3564e0ab353",
+      "bytes": 152856
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Verification/Build-Standing-Ready-Gameplay-Handoff.py": {
+      "sha256": "6572528b96225e0a38a9d500db93eeea363dc62c5a6e1d1bcba19b1a6d6f8c20",
+      "bytes": 6328
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Verification/Check-Standing-Ready-Evidence.py": {
+      "sha256": "0357af6e98f56a7e875865e11155bf1e4f4d581c038827df44923ef689de0fcc",
+      "bytes": 4798
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Verification/Compare-Standing-Rounds.py": {
+      "sha256": "ba07c9f8fc2ec15522014ce53cbb64c0bb64389eff520b2d4f53369eacd0b603",
+      "bytes": 4211
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Verification/Render-Forward-CQC-Handoff.py": {
+      "sha256": "ae72930990bcba5a66f220b42d0a901343992e014501a8eb53fb66305b69f2eb",
+      "bytes": 10315
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Verification/Review-Standing-Ready.py": {
+      "sha256": "97462942b202af468e41375961f33910b5787d0b4f5a9e26b7702be45ec72db5",
+      "bytes": 10587
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Verification/Stage-Standing-Ready-Handoff.py": {
+      "sha256": "2cb856a522932d61c4da66f4265181d838b724475521c7766224c631e6f60b52",
+      "bytes": 7125
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Verification/Test-Standing-Ready-Observer-Packets.py": {
+      "sha256": "fee1fc35563917b7d92439d02a61bf6596004596bc17aefafe657468ff9f69cc",
+      "bytes": 7530
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Standing-Punch/Ready-Handoff/Verification/Verify-Standing-Ready-Trial.py": {
+      "sha256": "e7bc6982a0d4f5e9d7de39236dd9e33e8a697c906f3bba3339d0ac6c0e7b690f",
+      "bytes": 2747
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Station-Clocks/Accept-Station-Clocks.py": {
+      "sha256": "dbd673fc872bb822997bb97b21a8c24c06568aebba31a00acbd6dd3f792b98e6",
+      "bytes": 6572
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Station-Clocks/Build-Station-Clocks.py": {
+      "sha256": "3cfd8b03049404fe42fd08299288fa01b08f0fa68824eba61c355f786b30a106",
+      "bytes": 12504
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Station-Clocks/Check-Station-Reviewers.py": {
+      "sha256": "a08395685b1fbd2fdf29478f05c47b6f4d58b2a6f0934fc6adbd3a7bf2194429",
+      "bytes": 3166
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Station-Clocks/Compare-Station-Placements.py": {
+      "sha256": "7999c40aa5660fc45200964057616c5ee70795b93a6d8bf445d415a95df162ce",
+      "bytes": 4103
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Station-Clocks/Prepare-Station-Leaf-Reviewers.py": {
+      "sha256": "9f4d83a90e054fe3b12f88f29c02effd41c0a155142421be46aa362d0463b24f",
+      "bytes": 3807
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Station-Clocks/Prepare-Station-Trial.py": {
+      "sha256": "49fd7056a7b3703b6da97ada110235ba063b1e7770cc91eb7c57885ec0a0003f",
+      "bytes": 9502
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Station-Clocks/Review-Independent-Stations.py": {
+      "sha256": "cb70ff26763f1d46eecdf631ef9f6950571413bcdeeaaed3d7c714a26f4cfe42",
+      "bytes": 6564
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Station-Clocks/Stage-Station-Clocks.py": {
+      "sha256": "da3a5324f581fe34dfe1b03e1c7cd0d3dcb8571bdf89b31403805d674331b473",
+      "bytes": 6269
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Station-Clocks/Tests/Exercise-Pair-Independence-r10.lua": {
+      "sha256": "7bdaafcd764c17322bf03df1b1c47c256c0e54bc45c3c0e138fd7c7e2d254364",
+      "bytes": 20903
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Station-Clocks/Tests/Exercise-Pair-Independence.lua": {
+      "sha256": "d75a74cc1ddfad47c94ace5c3994c5aeb10141cebb91869ddca8ef352bb78baa",
+      "bytes": 20821
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Station-Clocks/Tests/Export-Pair-Terminals.py": {
+      "sha256": "c269f3fd0645f6181cd9e1526af8c41f0bd67f3d0f69249ffe34d1f053a1c122",
+      "bytes": 2540
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Station-Clocks/Tests/Measure-Pair-Clocks.py": {
+      "sha256": "acd782aeac9ed81fbe599e16177de78e4e56f00c39b0e9ba408e1c9effc352a4",
+      "bytes": 6501
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Station-Clocks/Tests/Run-Pair-Independence.py": {
+      "sha256": "f33c23ed8b66b478d8544e91fc2d4b796ad9ae2dea78e3c55bbbe3686c67dbbe",
+      "bytes": 7240
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Station-Clocks/Tests/Source-Approach-Routes.lua": {
+      "sha256": "36128e6f7329951803f11831e048a4d245660d8769b096fff2d5dff3734b57ec",
+      "bytes": 790
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Station-Clocks/Tests/Source-Motion-Frames.lua": {
+      "sha256": "0b233977b536e05210e82ae3f9f391193b781d59f24785957310589648929c64",
+      "bytes": 4967
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Test-Counter-Observer.py": {
+      "sha256": "6c8a3c09032686f1f3a59dcd7fd2d68a1414da1f4da434aae642927317dd6246",
+      "bytes": 3200
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Test-Punch-Counter-Return.lua": {
+      "sha256": "cc9e200e3694e7f63ec37d52aacc23e143048ed044053da5d2d74ec91ed95ef0",
+      "bytes": 15040
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Test-Punch-Counter-Return.py": {
+      "sha256": "cdbde2313119402211315a5436ace35dff1f34182428ae8ee1a9f0ac99e19bd6",
+      "bytes": 5851
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Test-Punch-Counter.lua": {
+      "sha256": "b56017ae096358a0099d5a6256cc26b6df434ad915a5d36d55b626b4401dfc23",
+      "bytes": 8829
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Test-Punch-Counter.py": {
+      "sha256": "2ef36ec4cdd7c90ebd85fbad4cbccc226e3ffd7175529bedc179131773a0ea87",
+      "bytes": 4378
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Test-Punch-Cycles.lua": {
+      "sha256": "593d6e3e0b53f7e3173d1b3ca2b80383b503f17758fd5b2e4d60be7d6fcb0080",
+      "bytes": 8081
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Test-Punch-Cycles.py": {
+      "sha256": "72366591adeaaaa07f81fb09ca1e1c3edbfe18d1f6973f1ade7e41e3365736ee",
+      "bytes": 4284
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Test-Scene-Observer.py": {
+      "sha256": "1795753da3d70bb70c3aacf69bdf19d9ae5e387be461e465c5d5f2fbe15fc559",
+      "bytes": 4133
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Test-Scene-Trial.lua": {
+      "sha256": "bcac00012e03967c3c63c7e700ebca9095279e92179090bd4a2b8ae84aed1a41",
+      "bytes": 5265
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Test-Scene-Trial.py": {
+      "sha256": "f1d1857f8649a5dac32cf79270a6d6c86ca528e981d8a8c152bd442dbd3779e1",
+      "bytes": 3336
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Test-Standing-Return-Observer.py": {
+      "sha256": "120429a97c487b09ac280f3b1c75ae085f027568a6d8fa7da8f9b674f7995ca8",
+      "bytes": 3857
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Audience-Routines.lua": {
+      "sha256": "449cf8fedd32fc62020331c292bab8b5b32207ab959ed7bbcd3519a66f21ec3c",
+      "bytes": 6585
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Build-Audience-Archive.py": {
+      "sha256": "61b2d8016081048d98388e48afa4447a59c41e6c8945859d825442b17bdb4574",
+      "bytes": 9081
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Build-Training-Audience.py": {
+      "sha256": "52fbadb3e834fea3bde17c3246c5dae6b583c2681c748258b8df95992001f6ff",
+      "bytes": 7578
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Check-Independent-Audience.py": {
+      "sha256": "a6b927a7d6a905f25e2902bf3fd892c843c3f6a54c6bec53418bb2b9dfcb5f0a",
+      "bytes": 3589
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Routes/Build-Spectators-R5.py": {
+      "sha256": "05c1fc62a0c39804e2515b925e8f72aa25ec34abf01753277f37f28387d608d9",
+      "bytes": 26778
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Routes/Close-Spectator-Handoff.py": {
+      "sha256": "e71ceec59c64b8ed0b5c3dddacbd0028fbd4b0b46249ee2de4d0e80c90048420",
+      "bytes": 5306
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Routes/Inspect-Spectator-Source-R2.cs": {
+      "sha256": "dcce9c48252477d95e2afc5ae3882d539e417958824632c2e5ca3799e421a643",
+      "bytes": 9073
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Routes/Verify-Spectator-Routes.cs": {
+      "sha256": "3a1aec0aeec2dec88626d4081d860a7cdf15958d82d8c0ed6515a310561a9ad0",
+      "bytes": 5244
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Stage-Training-Audience.py": {
+      "sha256": "18686bd1acdc446e9bf53f2f2419b7f825fd1d887675d5023db492a574002160",
+      "bytes": 9174
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Station-Focus/Build-Audience-Focus.py": {
+      "sha256": "2fc9c7543d7e0fdb87642b26bba3fa69321e6a90ce8c82e1267e8ca1a21ac376",
+      "bytes": 3788
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Station-Focus/Check-Counter-Spectator-Class.py": {
+      "sha256": "c44570d0b62ba9b181d143d8881ab7d3a9f555fc12b2f5f52ad14f71ebf18ed8",
+      "bytes": 6630
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Station-Focus/Prepare-Audience-Trial.py": {
+      "sha256": "83179739233dafb1daea7188681196d171ba13b7beca1ac87eb41a1bdaf8702b",
+      "bytes": 7320
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Station-Focus/Stage-Audience-Focus.py": {
+      "sha256": "cbf0ef7d46c1fdaec9c4cf4d9a541834be6cc507a271342bfd79f7a00f5d9269",
+      "bytes": 5398
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Station-Focus/Test-Audience-Focus.py": {
+      "sha256": "19f269e51348f728aa76af15b2c1fb09a94c871aafb10f6eac0adbcade232a8f",
+      "bytes": 11030
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Test-Training-Audience.py": {
+      "sha256": "97ee01de8e262ae71dfa408ce7a08ad1cda404101f8c9513bf8d958e4b294888",
+      "bytes": 9710
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Trial-Training-Audience.py": {
+      "sha256": "982ec63560c9b13aa210a895b89d11194ad92c2dda87734472b214ba1b78216f",
+      "bytes": 18151
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Verify-Audience-Drills.py": {
+      "sha256": "22a09a0fee9e280715d30a2407475b1df1e80a3795f21b3be7c7a5a26bbf626d",
+      "bytes": 4430
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Verify-Audience-Kick-Events.py": {
+      "sha256": "5d28c278f274b19d676c8b7f8e19c79034027413f5ede69eab043d4345e308fd",
+      "bytes": 5943
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Audience/Verify-Training-Audience-Launcher.py": {
+      "sha256": "ba0e821a0b6e0ebd381c76454da9cb6b2b2343360ff745f060060d9785f2fb7c",
+      "bytes": 9575
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Build-Receiver-Archive.py": {
+      "sha256": "b101d5ed21f3dd1ba48cb6923074bc78db3830f77f7600c095a08eab5cc01e31",
+      "bytes": 7721
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Build-Training-Muster-Handoff.py": {
+      "sha256": "3bc8fa00da9ad168e134db9d5e21d5ea3cb557340b66486ce83b4aa41d667355",
+      "bytes": 7520
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Integrate-Receiver-Step.py": {
+      "sha256": "f2e6d1dad8c4fe953debbbaee0e5f4f69cf23f6128743c9782f7dd8195824c64",
+      "bytes": 8013
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Receiver/Build-Receiver-Step.py": {
+      "sha256": "9c4a6502100423ac9b86aeedada260c4f7f4c4c608783b91fd8ca63c0e9974e9",
+      "bytes": 6362
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Receiver/Render-Receiver-Candidate.py": {
+      "sha256": "0d0f7d1899d6f1f8384574c662d12148caab87422ae1e847f364e1003f43d453",
+      "bytes": 9795
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Receiver/Render-Receiver-Review.py": {
+      "sha256": "2d9cd342207b1eba4aff6f9c95239369534784dbe1c283ba1ba14912b4bbd4e9",
+      "bytes": 9998
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Receiver/Review-Receiver-Step.py": {
+      "sha256": "c19e4d37a74ee1ac9173d5bbc84c12387c5441805ee95f307e3161e24de27963",
+      "bytes": 6244
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Receiver/Review-Receiver-Support.py": {
+      "sha256": "597b868bedfe25ad664bcabe8f63896e1ccbf9a35807633b42eeb895b1d73cc3",
+      "bytes": 10647
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Receiver/Verify-Material-And-Turns.py": {
+      "sha256": "97d5773a219c95d1898749a948d5d10ca8818d13ba961ca5583dd01e14249089",
+      "bytes": 6026
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Stage-Training-Handoff.py": {
+      "sha256": "0dd79203e9f8edb46ec72063de7b11a315fdc1081c73e8017cb657834acd03ab",
+      "bytes": 9209
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Test-Training-Duty-Changes.lua": {
+      "sha256": "f6c34135f6d5a11ea86dec29fb56d586233082a2c9651f887209366304d7c86e",
+      "bytes": 6534
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Test-Training-Duty-Changes.py": {
+      "sha256": "d83dc2769e7f47452f55f1c0aa3c8378924ebb98d3dd4ea235bbcb2802e105b6",
+      "bytes": 5276
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Trial-Training-Handoff.py": {
+      "sha256": "432f748a8fe8a20c665032d2c6609b0d4c5966be37ac95ca8d18ced8dade59ab",
+      "bytes": 17838
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Verify-Kick-Event-Histories.py": {
+      "sha256": "6da42f49758e2fcc3fcda54ff5791b10fc3afcac0c9ccada37c1d220fffa5c25",
+      "bytes": 5502
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Verify-Release-Kick-Routes.py": {
+      "sha256": "da9de0333ce0140481e92c3d0059a4551a4eaff4bee86e16c568cdb6ec314113",
+      "bytes": 2357
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Verify-Release-Punch-Routes.py": {
+      "sha256": "1c3c991703a273fca781359f57d5f5f9ea489d3a7924b3de06ae91e4334de1fc",
+      "bytes": 1958
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Verify-Training-Handoffs.py": {
+      "sha256": "60f143ba7bb0e8726b38111d75a34b58aecb0672bf3f9c35be00e688eba761de",
+      "bytes": 5815
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Training-Handoff/Verify-Training-Launcher.py": {
+      "sha256": "18557c7c42115312b68e1fe0abda75f1025d6fb07a42112152ffa1dac3d890f0",
+      "bytes": 7708
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Walked-Exchange/Build-Walked-Role-Exchange.py": {
+      "sha256": "649ee1f9ebc513c3a4173cd2f4b060a57fe95a06a38a5bc20eb5de87ab1c4956",
+      "bytes": 6213
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Walked-Exchange/Prepare-Walked-Exchange-Trial.py": {
+      "sha256": "33f25a3d18f64b3a5fbba538783e0f0e185045e375095e11c43059fdaa6da596",
+      "bytes": 6100
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Walked-Exchange/Scene21/Compare-Position-Reporting.py": {
+      "sha256": "f649ce1d2ec852e6ca97b56d2fa148aa0e76404b18b4be1a732898f561e189e6",
+      "bytes": 12460
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Walked-Exchange/Scene21/Run-Scene21-Offmark.py": {
+      "sha256": "31b30750e66b9a5e2c1ab06ac66f793bc812171d93dbbcbd8df5a6147af5db07",
+      "bytes": 12473
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Walked-Exchange/Stage-Walked-Role-Exchange.py": {
+      "sha256": "61433698a5a758d948a6e67a5f1081f69be6e98fe663b7eed4a72d4d69ab33a8",
+      "bytes": 8791
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Walked-Exchange/Test-Return-Displacement.py": {
+      "sha256": "41a080c8ec6df6162f741daf01427760a2519ea7776dc743967bcc29bbda0d54",
+      "bytes": 3184
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Walked-Exchange/Test-Walked-Role-Exchange.py": {
+      "sha256": "81682c94ed96a5ab6b7d1c82fb8e2a97f4ed7a6781eb96a1074343e336bdf515",
+      "bytes": 7160
+    },
+    "experimental-sdk/command-platform-wip/development/Cqc-Scene-Trial/Walked-Exchange/Trial-Walked-Role-Exchange.py": {
+      "sha256": "41fa0a50cd8c2de7d9e2a225f2e9fd7d7e77ed35b4d473a2078cc77267b7173a",
+      "bytes": 18754
+    },
+    "experimental-sdk/command-platform-wip/development/Current-Command1/Activate-Prepared-Route.py": {
+      "sha256": "22807dc127e7597ede66f6464e8a086418f8b5ce788dbbf48222541617f04a39",
+      "bytes": 3438
+    },
+    "experimental-sdk/command-platform-wip/development/Current-Command1/Build-Route-Archive.py": {
+      "sha256": "6de556ff5fb8691e9059dc73bb36d11d157234b4dedff0e0865ea185f7ff6a4a",
+      "bytes": 10292
+    },
+    "experimental-sdk/command-platform-wip/development/Current-Command1/Drill-Approaches.json": {
+      "sha256": "bcfb98166ddc3679bdf799eeaf6b5e4c7e4b6cf06fb48fec07a714449418f0cd",
+      "bytes": 2696
+    },
+    "experimental-sdk/command-platform-wip/development/Current-Command1/Drill-Movement.json": {
+      "sha256": "ac8f00d9d29de3b24ae52aedcaa76ebb926613049719328e292b79ac51637766",
+      "bytes": 816
+    },
+    "experimental-sdk/command-platform-wip/development/Current-Command1/Drill-Movement.patch": {
+      "sha256": "affcf87a80ded6fbf0b503a20d61dd1b293eff18ced30fb631df0fe9b1c95615",
+      "bytes": 59782
+    },
+    "experimental-sdk/command-platform-wip/development/Current-Command1/Install-Immersive-Menu.py": {
+      "sha256": "073a23847e81feb5228a3547c8cfca4ba2a278b63d545173cddf9b241b01b5f6",
+      "bytes": 10381
+    },
+    "experimental-sdk/command-platform-wip/development/Current-Command1/Set-Kick-Approach.py": {
+      "sha256": "c5081a2e4d03359d42db5f02d24d47ad9256c752566456477bb16d26e21ee4e4",
+      "bytes": 5348
+    },
+    "experimental-sdk/command-platform-wip/development/Current-Command1/Test-Prepared-Route.py": {
+      "sha256": "09ca96ed1565ed23953229ea5aa9db8558f27928a9df6f6a72b4eb5e524fe815",
+      "bytes": 3895
+    },
+    "experimental-sdk/command-platform-wip/development/Current-Command1/Verify-Menu-Controller.py": {
+      "sha256": "6b2958e57f78e77b12d20c0a168bb0eca25ba7a20657af237b976296973800e4",
+      "bytes": 16816
+    },
+    "experimental-sdk/command-platform-wip/development/Floor-Planner-Guide.md": {
+      "sha256": "d69f86e301e11a100a4d29a0a3c5d36edc30793b34de4f301dac2e01619f210b",
+      "bytes": 8060
+    },
+    "experimental-sdk/command-platform-wip/development/Immersive-Menu/Drill-Movement.patch": {
+      "sha256": "f307a2c3ba88b0e1a40f41ca50ddbf22d439202e469aec135b0a46340e982e24",
+      "bytes": 55699
+    },
+    "experimental-sdk/command-platform-wip/development/Immersive-Menu/Exercise-Immersive-Menu.lua": {
+      "sha256": "d991ccf5583e1ba98ad33345e99e699dffeac5006f5e761b8c6bf6bccd610067",
+      "bytes": 11223
+    },
+    "experimental-sdk/command-platform-wip/development/Immersive-Menu/Exercise-Walked-Counter.lua": {
+      "sha256": "28ec28d723c5f0bb2955244cf32751f87b1f177750fa9169c3831600e5ba57c2",
+      "bytes": 9869
+    },
+    "experimental-sdk/command-platform-wip/development/Immersive-Menu/ImbActivities.lua": {
+      "sha256": "63c06927a6f3ef606cd50fb7e58ca9ab529a8be2ff14dfc58fc21ee6eab2f55a",
+      "bytes": 16115
+    },
+    "experimental-sdk/command-platform-wip/development/Immersive-Menu/Install-Immersive-Menu.py": {
+      "sha256": "073a23847e81feb5228a3547c8cfca4ba2a278b63d545173cddf9b241b01b5f6",
+      "bytes": 10381
+    },
+    "experimental-sdk/command-platform-wip/development/Immersive-Menu/Open-FloorPlanner.ps1": {
+      "sha256": "c93d6b8e32afd6f14c9e78a33f27c355432609daddead492b6627b23c0d8bc84",
+      "bytes": 2101
+    },
+    "experimental-sdk/command-platform-wip/development/Immersive-Menu/Verify-Drill-Installer.py": {
+      "sha256": "4c3e859164f47dce09a7210b5128d6c412642ccf1f0f4458d52e36f5dcf0e445",
+      "bytes": 3874
+    },
+    "experimental-sdk/command-platform-wip/development/Immersive-Menu/Verify-Immersive-Menu.py": {
+      "sha256": "7e71e2cd828eab292e2d0505b68144e5961f3f145b88d60f4ca79878af4456ab",
+      "bytes": 4934
+    },
+    "experimental-sdk/command-platform-wip/development/Immersive-Menu/Verify-Menu-Controller.py": {
+      "sha256": "9e84749b2f92cbbacd1617422a7ef2530c80d41c5825edb1f51b008a965a59e6",
+      "bytes": 15837
+    },
+    "experimental-sdk/command-platform-wip/development/NpcLifeCore.lua": {
+      "sha256": "ef7f01e5a3bf6b7b661aff80eff657080345a9c718a6ad6dfafccae0deaab973",
+      "bytes": 43219
+    },
+    "experimental-sdk/command-platform-wip/development/NpcLifeTests.lua": {
+      "sha256": "07026d7190159f74649ea4bca9934896b57036474273ffac12c6e18dbc8c6dac",
+      "bytes": 21705
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Donor/Build-One-Board-Donor.py": {
+      "sha256": "2e05afbc612ba703e7e46eb8bd1942c0c62d8f6ed570bf09083dba504c7dedc1",
+      "bytes": 19528
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Donor/Identity-Hashes.cs": {
+      "sha256": "d8f513640476f2783b35b5b51f6d369a8080a52fa062d5a53aa13f76b1d57b28",
+      "bytes": 1835
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Donor/Pack/Bind-Board-Textures.py": {
+      "sha256": "959f7647c00213b9dd756bacc4e03af7ae20bd34f75fb119c3a363b0f896f2bd",
+      "bytes": 6895
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Donor/Pack/Build-R2-Board.py": {
+      "sha256": "584ad6c2c35a4e2965389bbd3e7393aeb81a98be617f75e91a41cb1f1ed783da",
+      "bytes": 9573
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Donor/Pack/Pack-R2-Readback.cs": {
+      "sha256": "f0e15a98f14c59f20611da11a97730046b0637ba0b5fa24808a6df23a0e8b2ea",
+      "bytes": 3769
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Donor/Pack/Read-One-Texture-Companion.py": {
+      "sha256": "2dbe9a1d075cda4de3b64485699073cba3235b73029e17b173dc69bab249a24f",
+      "bytes": 3394
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Donor/Pack/Read-R2-Pftxs.cs": {
+      "sha256": "4b02759be506709913522b2622f02329567da65636c2cd4e0b5f77bda6272929",
+      "bytes": 2933
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Integration/Build-Range2.py": {
+      "sha256": "1ab02a6043ecc8f469ca6f681e33654b1a6a52c6174b866d3b6002281c2dabec",
+      "bytes": 7904
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Integration/Inert-Range-Overlay.lua": {
+      "sha256": "4bb1ab251133f8868f33e6ae9dac2c4589a0d5c6a62559142eda95822d14dc37",
+      "bytes": 2830
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Integration/Run-Range2-Checks.py": {
+      "sha256": "663200eaf2595f11b7e7bce1d71326a3105f75d7956ece1378584214b4931b7d",
+      "bytes": 4109
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Integration/Test-Inert-Range2.lua": {
+      "sha256": "42e941347d69023cb300444c96879f99b8913e6f0ee1a83c3983887c08f46615",
+      "bytes": 7036
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Owned-Board/NlabOwnedRangeBoard.lua": {
+      "sha256": "ddeb356cda757009579d81a12c6c65e3d22efb75e24d1fd58b278a4b23a73243",
+      "bytes": 10162
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Owned-Board/Run-Owned-Range-Board.py": {
+      "sha256": "6de4b171338658668d2351d7c147a4f665b7eda8c733e59768e894d41713ef8d",
+      "bytes": 3192
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Owned-Board/Test-Owned-Range-Board.lua": {
+      "sha256": "e7b82990824873ba029da8d5656322323724ecfaed16669766817c87f99994ea",
+      "bytes": 10049
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Placement/Build-Frame-Evidence.py": {
+      "sha256": "04abb28577443f812aa19666f0ba6b33689914582b01d817d24d011a4330c910",
+      "bytes": 10787
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Placement/Read-Command-Center-Once.lua": {
+      "sha256": "5ad50f3cb817d9456bc77a626963d0668d00e8713ac53b48c2295593b6476629",
+      "bytes": 3158
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Placement/Test-Read-Command-Center.py": {
+      "sha256": "7892509588de88d9ee23b55ccb7232580e34b23734442e7d8604a6a8d46044eb",
+      "bytes": 6296
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/ReadBoardMembers.cs": {
+      "sha256": "4d724a7e67d90680559de83bfcd2d03b1687cb2315c762c95b2b9bb947fcefdc",
+      "bytes": 2046
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Runtime/NpcRangePractice.lua": {
+      "sha256": "23ed18b92db88ec501dc37f9e15b292a040862e698e0055c957cc2db0c3a6fec",
+      "bytes": 5686
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Runtime/Stage-Command-Range.py": {
+      "sha256": "a3735c782503314de95b54d2f8e9c718e77b32e8a3e15784e3d85c24fc7df30c",
+      "bytes": 6192
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Tests/Exercise-Command-Range.lua": {
+      "sha256": "e01b978e2e702a4ddffea18cd0e465bf4e39ffc944631e1d6ae91457ab6ac209",
+      "bytes": 8252
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/Tests/Verify-Command-Range.py": {
+      "sha256": "3ba2cd746203a862d430d107d47effbefa01b2c897c5703758418c4a0a3d54c8",
+      "bytes": 5385
+    },
+    "experimental-sdk/command-platform-wip/development/Range-Practice/VerifyOnePracticeBoard.py": {
+      "sha256": "2d75d06945591dcbb6c97534f14e8934acf296c523f816826b4398414c58fa25",
+      "bytes": 12796
+    },
+    "experimental-sdk/command-platform-wip/development/ServiceAdapterTests.lua": {
+      "sha256": "abd5ab08cfee73e1c92896cbee17dc9ae072ea3673f4cf048d3e6d16f5bd99d8",
+      "bytes": 16193
+    },
+    "experimental-sdk/command-platform-wip/gameplay-status.json": {
+      "sha256": "8d9dc5398eda7bf10d9f39e8cb66ee383a49781eccc592005a24be78cfc0f2ce",
+      "bytes": 2144
+    },
+    "experimental-sdk/command-platform-wip/README.md": {
+      "sha256": "28b435173e681b1d7302b1ec9156341d7198d2db1afbcd068546ca5ecd1b9660",
+      "bytes": 4277
+    },
+    "experimental-sdk/command-platform-wip/ROADMAP.md": {
+      "sha256": "0b8c3d7ad755d44762a47be6ac1d9df160b2ee1b900811976a62cfbf56a1e86b",
+      "bytes": 12646
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/imb-planner/Open-FloorPlanner.ps1": {
+      "sha256": "c93d6b8e32afd6f14c9e78a33f27c355432609daddead492b6627b23c0d8bc84",
+      "bytes": 2101
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/modules/ImbActivities.lua": {
+      "sha256": "63c06927a6f3ef606cd50fb7e58ca9ab529a8be2ff14dfc58fc21ee6eab2f55a",
+      "bytes": 16115
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/modules/NpcCivilians.lua": {
+      "sha256": "f6cc50b91fa8927bfc245300d2b8530ddb5c11f70ded8c6492a3dbc6d2817229",
+      "bytes": 10730
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/modules/NpcIHStaff.lua": {
+      "sha256": "d7f0dc5815e98df439e5ebe25cc73b92c502dd9875e026a46c83dfc8a3081db7",
+      "bytes": 55810
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/modules/NpcLife.lua": {
+      "sha256": "94068340f17bc9b79e31bc411c8867af75f268aa368178ddacc2b2594d482e1c",
+      "bytes": 30511
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/modules/NpcSoldiers.lua": {
+      "sha256": "5a0fcd34f170bd461783d3932d928c86558bdff1e51750ebf4ee8b0dbf8bdf0c",
+      "bytes": 10112
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/modules/NpcTraining.lua": {
+      "sha256": "75cb1fc3eb06135a14d5d8c46c6b68cd3e5907343cc183295338eb77df1cb529",
+      "bytes": 5424
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/nlab/CqcDrillSession.lua": {
+      "sha256": "5276698621289cfc56b49c4a1963122d24efc1df43bd6d98909572bd5065e151",
+      "bytes": 12391
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/nlab/CqcPairPlan.lua": {
+      "sha256": "1ee3ddb5502a12f2b2547ae6e8d35d0cd96f0707f6a1d9ed3be0f90eb9aca11b",
+      "bytes": 2333
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/nlab/CqcRosterPolicy.lua": {
+      "sha256": "7aad880a71669ce1cfdc9fcfe9735992e8ce632dd778d50ca9cd663a6a8b9fd9",
+      "bytes": 2616
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/nlab/CqcTrainingPlan.lua": {
+      "sha256": "1967eb6374898c4abdaa188bb507ec7045adfc34890f97ca6392b9495eb64210",
+      "bytes": 4580
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/nlab/CqcTrainingProof.lua": {
+      "sha256": "9b4ef8e4133e3077c8ff417b40499c70b72ba99c760b1a722dab49a7496066cd",
+      "bytes": 1883
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/nlab/IHInspectionPlan.lua": {
+      "sha256": "9de0b591f81e89be44d22d9e56ce1aecfb09425fde0e9b84823ab20e84ed4eab",
+      "bytes": 2685
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/nlab/IHStaffNames.lua": {
+      "sha256": "5f58ef83f7cfaf6b65de5bbbe1566416d21c188cd3ebb1d59547e1f4b47f5a7b",
+      "bytes": 5675
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/nlab/LifeLayout.lua": {
+      "sha256": "8742011a08d72e6f9abd2d130a2db24235a75774d4c22ad8374fe3b696eeaba9",
+      "bytes": 25021
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/nlab/NativeCqcTraining.lua": {
+      "sha256": "e5cea800f0fd297d78c375a12d482527c1e8ca6e50458c5bc6e19e6d4de88230",
+      "bytes": 191793
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/nlab/NativeHierarchy.lua": {
+      "sha256": "4af9ff1e829f3b88ad09d48e7c2c8c25a007825167cfb178afb6225b813f002b",
+      "bytes": 6255
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/nlab/NativeMotionObserver.lua": {
+      "sha256": "6d6e7381b85755007d4cb6f7fccf79f4449cefbc1d679b17323b55bfb9429a92",
+      "bytes": 2154
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/nlab/NativeServiceBindings.lua": {
+      "sha256": "319a2702492da6bc886d8de54732842de790f8883fbdc49362c8f60fb9d01823",
+      "bytes": 6555
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/nlab/NativeServiceData.lua": {
+      "sha256": "731b168d9bdbb8761f018f12eaae762ffc0e141b796f57d6ade148d7dfb27098",
+      "bytes": 3471
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/nlab/NpcLifeCore.lua": {
+      "sha256": "c52f0d1c2b91b4f6098e23e226cef1bbff2f5f22d22c01dfaae35b61aa5a5f04",
+      "bytes": 51582
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/nlab/NpcRegistry.lua": {
+      "sha256": "784c839b82cb01012d53b0bab974d60947c38f8e127c9345aead453a169285bf",
+      "bytes": 1764
+    },
+    "experimental-sdk/command-platform-wip/runtime/GameDir/mod/nlab/StaffConfig.lua": {
+      "sha256": "7de8f066523c94a9e72818d3d02e06ab347b9aa5f6c1675d3b0c54c0661c3849",
+      "bytes": 84
+    },
+    "experimental-sdk/command-platform-wip/verification.json": {
+      "sha256": "84926d88b96d7e947c8a183f8aa89cff802f363631d18183e74d5e9899081182",
+      "bytes": 634
+    },
+    "companion/floor-planner-wip/Build-Counter-Station-References.py": {
+      "sha256": "81442e609437f23033bfcbb82e45aa9cc9f5927bf7c70492197e35699dff77ac",
+      "bytes": 4951
+    },
+    "companion/floor-planner-wip/Build-Cqc-Station-References.py": {
+      "sha256": "93d7c4b2ddb7ecc654e4cb4a5f3bd4dd74c827179f79da2f73d2a6a22b381e43",
+      "bytes": 4089
+    },
+    "companion/floor-planner-wip/Build-Punch-Station-References.py": {
+      "sha256": "4ee2cfd3b6de669e50e118b3be8dbc591cd03bcb9cfdaee80cdfd9e4a258e307",
+      "bytes": 2361
+    },
+    "companion/floor-planner-wip/Build-Workspace-References.py": {
+      "sha256": "597ef6dbe9c11a8195c114dd6af7530b53c88b825fb97d44c5410de3a9ea83c5",
+      "bytes": 13019
+    },
+    "companion/floor-planner-wip/package.json": {
+      "sha256": "8e2a6db371da40bd5c38055f5ae5f3fe8aa5419d09b04d23e4b1af4c8028a6f5",
+      "bytes": 152
+    },
+    "companion/floor-planner-wip/README.md": {
+      "sha256": "4c1bb23503db8cbb27ee6b36382e36023530fa3408db7f8f5ba20b1a17b05796",
+      "bytes": 1696
+    },
+    "companion/floor-planner-wip/Run-Planner-Owned.py": {
+      "sha256": "417f50d6efa423b20fb2aeba0d31e14c6306f925b9ba2c9468777292bda84640",
+      "bytes": 4098
+    },
+    "companion/floor-planner-wip/source/floor-planner.css": {
+      "sha256": "3deb9b88166c9442f0f6c53910dd08ffbc3292dc37496e6a834f5df3bf5add0a",
+      "bytes": 10046
+    },
+    "companion/floor-planner-wip/source/floor-planner.html": {
+      "sha256": "c7e2e592599fa3c2e4704011054f5522cd8703259b6b2476acb66396297a7b1f",
+      "bytes": 13534
+    },
+    "companion/floor-planner-wip/source/floor-planner.js": {
+      "sha256": "7991ecb514e3a7d6488d7eff97490122d431abe5bbe8bb59479cc7ecd260c9bf",
+      "bytes": 77100
+    },
+    "companion/floor-planner-wip/source/floor_planner.py": {
+      "sha256": "640af33fed2a101c0651986843f5f5093b4a5baf7304df7d4909f3dcf88930c4",
+      "bytes": 9765
+    },
+    "companion/floor-planner-wip/source/map-geometry.js": {
+      "sha256": "5bcc0a89473cc045c6d7bd1900c9c4105527e21d8949193b97ca19835ba402ee",
+      "bytes": 15989
+    },
+    "companion/floor-planner-wip/source/planner_server.py": {
+      "sha256": "aaa311f2cc955bcb457c7c12761cdbf21f666b8cea4410ed38ee6af054dc87ec",
+      "bytes": 8982
+    },
+    "companion/floor-planner-wip/Start-Workspace.ps1": {
+      "sha256": "6bf900ad54a3f3a1fbfd88290d8d73e61714f837f9cc6c1ed981dcacd0235c5d",
+      "bytes": 3124
+    },
+    "companion/floor-planner-wip/Station-Placement/Apply-Counter-Station-Editor.py": {
+      "sha256": "47d43977a2fb2d1211ca528dcc67628b0f6e30f81f12a8962b5ffa7f6c24bede",
+      "bytes": 8628
+    },
+    "companion/floor-planner-wip/Station-Placement/Build-Counter-Station-References.py": {
+      "sha256": "81442e609437f23033bfcbb82e45aa9cc9f5927bf7c70492197e35699dff77ac",
+      "bytes": 4951
+    },
+    "companion/floor-planner-wip/Station-Placement/Build-Paired-Station.py": {
+      "sha256": "700f97cf915852f0ff0ebc055115928b4ac9788aefa4dcc841775d535999b3e9",
+      "bytes": 25784
+    },
+    "companion/floor-planner-wip/Station-Placement/Build-Punch-Station-References.py": {
+      "sha256": "4ee2cfd3b6de669e50e118b3be8dbc591cd03bcb9cfdaee80cdfd9e4a258e307",
+      "bytes": 2361
+    },
+    "companion/floor-planner-wip/Station-Placement/Check-Station-Footprint.cjs": {
+      "sha256": "cdcda3da3f12c3420e7becc7884ea385ce89e297011f40a46a7fc9e4aa109d3e",
+      "bytes": 7411
+    },
+    "companion/floor-planner-wip/Station-Placement/Pack-Paired-Station.py": {
+      "sha256": "8deabd89e13ecd99e185cfd2d99c0d1a318e48bc929aee6dde75f16bc29b8c6f",
+      "bytes": 9677
+    },
+    "companion/floor-planner-wip/Station-Placement/punch_placement.py": {
+      "sha256": "78a5f31f774368c6b3f202ec8c2c9ff6d9da8f54127c50ddc7ff8bf41baec3cd",
+      "bytes": 14515
+    },
+    "companion/floor-planner-wip/Station-Placement/Stage-Counter-Station-Editor.py": {
+      "sha256": "d281735227bd72ff4ab11604e703035cec01098fa2c61263fe964a3294783ae5",
+      "bytes": 3689
+    },
+    "companion/floor-planner-wip/Station-Placement/Test-Counter-Station-Editor.py": {
+      "sha256": "11b53829b05d27dd4dbb22b588053d6b66783035a9c23fa3a6795eca9e416a1f",
+      "bytes": 7446
+    },
+    "companion/floor-planner-wip/Station-Placement/Test-Paired-Station.py": {
+      "sha256": "8dec15fff41eaf5774e9cf59af077ad0f7db0a4aa69b3f139c0c1c13ef66fe3a",
+      "bytes": 7881
+    },
+    "companion/floor-planner-wip/Station-Placement/Test-Placed-Controller.py": {
+      "sha256": "d2772db2c362a9a9b7ac930d1cdc941ff7d8d075634dc87a4fb794c23239b33c",
+      "bytes": 3779
+    },
+    "companion/floor-planner-wip/Station-Placement/Test-Standing-Placement.py": {
+      "sha256": "bd9c4d92fe00d3ecf7a0e27d9429e1908941c9c42c9bf764de7d7e8a1e5060c2",
+      "bytes": 5052
+    },
+    "companion/floor-planner-wip/Station-Placement/Test-Station-Editor.py": {
+      "sha256": "59e219c0ed0658c778434d593fd3d0dcee2f535f4545812009a512a2d8b0b74c",
+      "bytes": 10593
+    },
+    "media/showcase/20261130-wip/post.txt": {
+      "sha256": "046121b70c085eda65729015a5f69c3e83e209a4405c2cc660dd71bff3f5882f",
+      "bytes": 1077
+    },
+    "media/showcase/20261130-wip/wip-update.mp4": {
+      "sha256": "48fa3f6e20bcd635b291c5002c72471ce1923b7b36868791d7be72158da36ea7",
+      "bytes": 2418706
+    }
+  }
+}

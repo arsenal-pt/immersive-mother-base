@@ -1,0 +1,131 @@
+--- a/core/GameDir/mod/nlab/NativeCqcTraining.lua
++++ b/core/GameDir/mod/nlab/NativeCqcTraining.lua
+@@ -1,5 +1,5 @@
+ -- Ambient native CQC rehearsal. No player/camera/pad calls, attacks, spawns or forced realization.
+-local M={version="0.3.0-scene-return"}
++local M={version="0.3.0-scene-hold"}
+ function M.Create(core,world,layout,soldiers,proof)
+  local root=InfCore.paths.mod.."nlab/"
+  local policy=assert(loadfile(root.."CqcRosterPolicy.lua"))()
+@@ -35,6 +35,12 @@
+   receiver="/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_p51_010040_dd_return_counter.gani"}
+  local returnEnd={initiator={x=0,y=0.000449478626251221,z=0},
+   receiver={x=0.480653584003448,y=0,z=0.802490592002869}}
++ local holdPaths={
++  initiator="/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_p51_010040_dd_hold_punch.gani",
++  receiver="/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_p51_010040_dd_hold_recoil.gani"}
++ local function nearMark(p,mark,horizontal,vertical)
++  return (p.x-mark.x)^2+(p.z-mark.z)^2<=horizontal^2 and math.abs(p.y-mark.y)<=vertical
++ end
+  local function punchScene(scene)return scene=="punch" or scene=="punch_counter" end
+  local function finalScenePaths(scene)return scene=="punch_counter" and returnPaths or scenePaths[scene] end
+  local receiverGetupDelta={x=-0.17362797260284424,y=0.0,z=1.0863455440849066}
+@@ -399,6 +405,7 @@
+     aligned=aligned and supported and matchingPrepareEnd(r,a) and target~=nil
+      and (p.x-target.x)^2+(p.z-target.z)^2<.25 and math.abs(p.y-target.y)<.25
+    end
++   if r.scene=="punch_counter" and phase=="align" and aligned then aligned=nearMark(p,target,.02,.025) end
+    if paired and a.roleExchangeRound==r.session.roundSerial then
+     -- An earlier prepare/end cannot substitute for the current owned role arrival.
+     local matchingEnd=matchingPrepareEnd(r,a)
+@@ -508,6 +515,9 @@
+       local live=position(a.id)
+       assert((live.x-a.sceneExit.x)^2+(live.z-a.sceneExit.z)^2<=.04 and math.abs(live.y-a.sceneExit.y)<.2,
+        "participant left the punch station before the role swap")
++      if r.scene=="punch_counter" then
++       a.previousReturnMark=copyPoint(assert(ended.sourceTerminal))
++      end
+       a.exchangeOrigin=copyPoint(live)
+       a.exchangePreparePath=r.session.roundSerial%2==0 and proof.neutralPathB or proof.neutralPathA
+      else
+@@ -534,6 +544,7 @@
+     local planned=calibrationSites[slot]
+     if r.scene then
+      local firstMark,secondMark=planned.common,planned.neutral
++     if station.walkedMarks then firstMark,secondMark=station.walkedMarks[1],station.walkedMarks[2] end
+      if pair.reverse then firstMark,secondMark=secondMark,firstMark end
+      planned=punchScene(r.scene) and formation.SceneMarks(firstMark,secondMark,punchStart)
+       or formation.ArmCheckMarks(firstMark,secondMark)
+@@ -918,6 +929,43 @@
+       end
+      end
+      if paired and r.session.state=="ALIGNING"and not(r.arrivalReview and not r.arrivalReview.released)then
++     -- Both participants have already walked into the surveyed station area.
++     -- Fit the scene to where they came to rest, then retain those two marks for every swap.
++     local function fitWalkedMarks(pair,first,second)
++      if r.scene~="punch_counter" then return true end
++      local firstPos,secondPos=position(first.id),position(second.id)
++      local measured=formation.SceneMarks(firstPos,secondPos,punchStart)
++      if not nearMark(firstPos,measured.common,.02,.025) or not nearMark(secondPos,measured.neutral,.02,.025) then
++       pair.lastWalkedSample=nil
++       return false
++      end
++      local last=pair.lastWalkedSample
++      pair.lastWalkedSample={firstPos,secondPos}
++      if not last or not nearMark(firstPos,last[1],.01,.01) or not nearMark(secondPos,last[2],.01,.01) then return false end
++      local deck=measured.common.y
++      r.stations[pair.slot].walkedMarks={copyPoint(measured.common),{x=measured.neutral.x,y=deck,z=measured.neutral.z}}
++      pair.anchor,pair.heading=measured.common,measured.heading
++      for i,a in ipairs({first,second})do
++       local mark=i==1 and measured.common or measured.neutral
++       a.expectedNeutralAnchor=copyPoint(mark)
++       a.target.x,a.target.y,a.target.z=mark.x,mark.y,mark.z
++       a.stanceHeading=i==1 and measured.initiatorHeading or measured.receiverHeading
++      end
++      return true
++     end
++     local function holdNextRole(a,pair,target,entering)
++      local role=a.id==pair.initiator and "initiator" or "receiver"
++      local cmd={id="SpecialAction",action="PlayMotion",path=holdPaths[role],autoFinish=false,override=true,
++       enableMessage=true,enableFinishInterrupted=false,enableGravity=false,enableCollision=false,
++       interpFrame=entering and 6 or 0,startFrame=0,startPos=Vector3(target.x,pair.anchor.y,target.z),
++       startRot=pair.heading,commandId=a.alignCommand}
++      if a.sceneReturn then
++       a.sceneReturn.holdPath=cmd.path;a.sceneReturn.holdHeading=pair.heading
++       a.sceneReturn.holdAnchor={x=target.x,y=pair.anchor.y,z=target.z}
++       a.sceneReturn.previousAnimatedEnd=copyPoint(assert(a.previousReturnMark))
++      end
++      request(a,cmd)
++     end
+       for _,pair in ipairs(r.pairs)do
+        local first,second=r.byId[pair.initiator],r.byId[pair.receiver]
+        local function arrived(a,target)
+@@ -935,6 +983,9 @@
+           local origin=assert(a.exchangeOrigin)
+           local target=assert(a.expectedNeutralAnchor)
+           assert(a.motionOwned and arrived(a,origin),"role exchange lost the previous station mark")
++          if r.scene=="punch_counter" then
++           assert(nearMark(assert(a.previousReturnMark),target,.002,.002),"authored return ends away from next role mark")
++          end
+           assert((origin.x-target.x)^2+(origin.z-target.z)^2<1.5625 and math.abs(origin.y-target.y)<.25,"role exchange outside calibrated station")
+          end
+          for _,a in ipairs({first,second})do
+@@ -945,21 +996,27 @@
+             requested=copyPoint(target),reportedStart=copyPoint(a.exchangeOrigin),commandId=a.alignCommand}
+            r.sceneReturns[#r.sceneReturns+1]=a.sceneReturn
+           end
++          if r.scene=="punch_counter" then holdNextRole(a,pair,target,false)
++          else
+           request(a,{id="SpecialAction",action="PlayMotion",path=assert(a.exchangePreparePath),autoFinish=false,override=true,
+            enableMessage=true,enableFinishInterrupted=false,enableGravity=false,enableCollision=false,interpFrame=8,startFrame=0,
+            startPos=Vector3(target.x,target.y,target.z),startRot=a.stanceHeading,commandId=a.alignCommand})
++          end
+           r.roleExchangePreparations=(r.roleExchangePreparations or 0)+1
+          end
+          pair.preparing=true
+         end
+-       elseif not pair.preparing and arrived(first)and arrived(second)then
++       elseif not pair.preparing and arrived(first)and arrived(second)and fitWalkedMarks(pair,first,second)then
+         pair.preparing=true
+         for _,a in ipairs({first,second})do
+          a.motionOwned=true;a.motionStage="prepare";a.info.target=nil
+          local prepareAnchor=roleCalibration and assert(a.expectedNeutralAnchor)or pair.anchor
++         if r.scene=="punch_counter" then holdNextRole(a,pair,prepareAnchor,true)
++         else
+          request(a,{id="SpecialAction",action="PlayMotion",path=aliasTrial and proof.neutralPathA or proof.recoveryPath,autoFinish=false,override=true,
+           enableMessage=true,enableFinishInterrupted=false,enableGravity=false,enableCollision=false,interpFrame=0,startFrame=aliasTrial and 0 or 179,
+           startPos=Vector3(prepareAnchor.x,prepareAnchor.y,prepareAnchor.z),startRot=a.stanceHeading or pair.heading,commandId=a.alignCommand})
++         end
+         end
+        end
+       end

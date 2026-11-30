@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Dependency used by the in-development floor planner",
+  "dependencies": {
+    "polygon-clipping": "0.15.7"
+  }
+}

@@ -1,0 +1,97 @@
+--- a/core/GameDir/mod/nlab/CqcTrainingPlan.lua
++++ b/core/GameDir/mod/nlab/CqcTrainingPlan.lua
+@@ -4,6 +4,17 @@
+  return {slot=slot,sourceSlot=p.slot,initiator=p.initiator,receiver=p.receiver,
+   initiatorIdentity=p.initiatorIdentity,receiverIdentity=p.receiverIdentity,reverse=p.reverse}
+ end
++-- The ordinary IH direction helper measures yaw from +Z toward +X.
++-- SpecialAction.startRot takes radians. Ignore the Y component of a stance mark.
++function M.StanceHeading(mark, partnerMark)
++ local dx = partnerMark.x - mark.x
++ local dz = partnerMark.z - mark.z
++ assert(dx == dx and dz == dz and math.abs(dx) < math.huge and math.abs(dz) < math.huge,
++  "CQC stance marks must have finite planar coordinates")
++ assert(dx ~= 0 or dz ~= 0, "CQC stance marks coincide")
++ return math.atan2(dx, dz)
++end
++
+ function M.Build(pairPlanner,actors,mode,options)
+  mode=mode or"parallel";options=options or{}
+  assert(mode=="parallel"or mode=="circle","unknown training formation")
+--- a/core/GameDir/mod/nlab/NativeCqcTraining.lua
++++ b/core/GameDir/mod/nlab/NativeCqcTraining.lua
+@@ -1,5 +1,5 @@
+ -- Ambient native CQC rehearsal. No player/camera/pad calls, attacks, spawns or forced realization.
+-local M={version="0.2.7-role-placement-calibration"}
++local M={version="0.2.8-partner-facing"}
+ function M.Create(core,world,layout,soldiers,proof)
+  local root=InfCore.paths.mod.."nlab/"
+  local policy=assert(loadfile(root.."CqcRosterPolicy.lua"))()
+@@ -293,6 +293,8 @@
+     local origin=assert(assert(layout.gather.sites[slot]).formations["2"][1])
+     local planned={common=copyPoint(origin),getup=offsetPoint(origin,receiverGetupDelta),neutral=offsetPoint(origin,receiverNeutralDelta)}
+     assert(supportedPoint(planned.common)and supportedPoint(planned.getup)and supportedPoint(planned.neutral),"calibration target outside original coarse support predicate; native floor remains unverified")
++    planned.initiatorHeading = formation.StanceHeading(planned.common, planned.neutral)
++    planned.receiverHeading = formation.StanceHeading(planned.neutral, planned.common)
+     calibrationSites[slot]=planned
+    end
+   end
+@@ -478,6 +480,8 @@
+      a.ended=false;a.played=false;a.prepared=not firstAssembly and not exchange;a.prepareEndProof=nil;a.roleExchangeRound=exchange and r.session.roundSerial or nil;a.motionStage=nil;a.pair=active;a.roleEndProof=nil;a.neutralSeq=0;a.neutralCommand=nil;a.neutralPath=nil;a.neutralEndProof=nil;a.neutralOrigin=nil;a.neutralStationAnchor=nil;a.neutralDisplacement=nil;a.neutralVertical=nil;a.neutralPositionDelta=nil;a.calibrationGetupStart=nil;a.expectedNeutralAnchor=nil;a.requestedExpectedAnchor=nil;a.neutralEntry=nil;a.neutralEntryMotion=nil
+      if roleCalibration then
+       local planned=assert(calibrationSites[slot]);local receiver=a.id==pair.receiver
++      -- Facing belongs to this role's mark. Paired contact and get-up keep their authored frame.
++      a.stanceHeading = receiver and planned.receiverHeading or planned.initiatorHeading
+       a.calibrationGetupStart=copyPoint(receiver and planned.getup or planned.common)
+       a.expectedNeutralAnchor=copyPoint(receiver and planned.neutral or planned.common)
+      end
+@@ -738,7 +742,7 @@
+        -- Hold owned animation throughout recovery/rest; only an exact real end switches A/B.
+        request(a,{id="SpecialAction",action="PlayMotion",path=path,
+         startPos=roleCalibration and Vector3(a.expectedNeutralAnchor.x,a.expectedNeutralAnchor.y,a.expectedNeutralAnchor.z)or nil,
+-        startRot=roleCalibration and a.pair.heading or nil,
++        startRot=roleCalibration and a.stanceHeading or nil,
+         autoFinish=false,override=true,enableMessage=true,enableFinishInterrupted=false,enableGravity=false,enableCollision=false,interpFrame=(roleCalibration and seq==1)and 0 or 8,startFrame=0,commandId=a.neutralCommand})
+        a.neutralEntryMotion=a.lastMotion
+       elseif a.motionStage=="recovery_pending"and now>=a.recoveryAfter then
+@@ -782,7 +786,7 @@
+           local target=a.expectedNeutralAnchor
+           request(a,{id="SpecialAction",action="PlayMotion",path=assert(a.exchangePreparePath),autoFinish=false,override=true,
+            enableMessage=true,enableFinishInterrupted=false,enableGravity=false,enableCollision=false,interpFrame=8,startFrame=0,
+-           startPos=Vector3(target.x,target.y,target.z),startRot=pair.heading,commandId=a.alignCommand})
++           startPos=Vector3(target.x,target.y,target.z),startRot=a.stanceHeading,commandId=a.alignCommand})
+           r.roleExchangePreparations=(r.roleExchangePreparations or 0)+1
+          end
+          pair.preparing=true
+@@ -794,7 +798,7 @@
+          local prepareAnchor=roleCalibration and assert(a.expectedNeutralAnchor)or pair.anchor
+          request(a,{id="SpecialAction",action="PlayMotion",path=aliasTrial and proof.neutralPathA or proof.recoveryPath,autoFinish=false,override=true,
+           enableMessage=true,enableFinishInterrupted=false,enableGravity=false,enableCollision=false,interpFrame=0,startFrame=aliasTrial and 0 or 179,
+-          startPos=Vector3(prepareAnchor.x,prepareAnchor.y,prepareAnchor.z),startRot=pair.heading,commandId=a.alignCommand})
++          startPos=Vector3(prepareAnchor.x,prepareAnchor.y,prepareAnchor.z),startRot=a.stanceHeading or pair.heading,commandId=a.alignCommand})
+         end
+        end
+       end
+@@ -813,11 +817,11 @@
+  end
+  function api.ToggleAutomatic()assert(api.scheduleReady,"scheduled training requires session and rumble verification");api.automatic=not api.automatic;api.nextAutomatic=raw()+1200;return api.automatic end
+  function api.Snapshot()
+-  local s={version=M.version,motionProfile=roleCalibration and"heading-zero-role-placement-calibration"or aliasTrial and"unarmed-neutral-alias-trial"or"legacy-fixed-pair",
++  local s={version=M.version,motionProfile=roleCalibration and"partner-facing-stance-calibrated-contact"or aliasTrial and"unarmed-neutral-alias-trial"or"legacy-fixed-pair",
+    rolePlacementCalibration=roleCalibration,calibrationContactHeading=roleCalibration and proof.calibrationContactHeading or nil,
+    nativeTransformConventionVerified=false,receiverTargetNativeSupportVerified=false,calibrationRequiresExternalNativeSupport=roleCalibration,
+    calibrationTranslationHypothesis=roleCalibration and{getup=receiverGetupDelta,neutral=receiverNeutralDelta,sourceEndpointReportSha256="692b83da71f7eac2db72011e16dabb5b721ffbf950dac0b85af1f1b729cde35d"}or nil,neutralProfileNativeAccepted=false,neutralMountVerified=proof.neutralAliasMountVerified==true,ready=api.ready,scheduleReady=api.scheduleReady,rumbleVerifiedAbsent=proof.rumbleVerifiedAbsent==true,automatic=api.automatic,contactThrowsReady=paired,mode=mode,
+-   label=roleCalibration and "CQC heading-zero placement experiment (floor/transform unverified)"or aliasTrial and "CQC unarmed idle alias trial (native acceptance pending)"or paired and "Paired CQC practice (animation only)"or "CQC technique practice (no contact throws)",minimumSeconds=300,debugProfile="cqc-fast-feedback-r2-20261103",debugAlignSeconds=12,debugRestSeconds=0,debugRequiresExternalFiniteStop=true,clock="real seconds",fixedPartners=true,fixedStations=true,manualPreparesRoutine=true,lastOwnershipTest=api.lastOwnershipTest,nextAutomatic=api.nextAutomatic,
++   label=roleCalibration and "Paired CQC with partner-facing stance"or aliasTrial and "CQC unarmed idle alias trial (native acceptance pending)"or paired and "Paired CQC practice (animation only)"or "CQC technique practice (no contact throws)",minimumSeconds=300,debugProfile="cqc-fast-feedback-r2-20261103",debugAlignSeconds=12,debugRestSeconds=0,debugRequiresExternalFiniteStop=true,clock="real seconds",fixedPartners=true,fixedStations=true,manualPreparesRoutine=true,lastOwnershipTest=api.lastOwnershipTest,nextAutomatic=api.nextAutomatic,
+    scope="Current streamed Command platform soldiers; new eligible staff join the next cohort",last=last,history=api.history,manualFourReadiness=readiness}
+   if run then local r=run;local d=r.session
+    s.active={state=d.state,participants={},round=d.round,completedRounds=d.completedRounds,completedCycles=d.completedCycles,
+@@ -829,7 +833,7 @@
+     for _,a in ipairs(r.actors)do s.active.arrivalReview.selectedIdentities[#s.active.arrivalReview.selectedIdentities+1]={id=a.id,identity=a.identity}end
+     for _,row in ipairs(h.rows or{})do s.active.arrivalReview.arrivals[#s.active.arrivalReview.arrivals+1]={id=row.id,identity=row.identity,arrived=row.arrived,observedPosition=copyPoint(row.observedPosition),target={x=row.target.x,y=row.target.y,z=row.target.z,route=row.target.route,point=row.target.point},assemblyDispatch=copyDispatch(r.byId[row.id].assemblyDispatch)}end
+    end
+-   for _,a in ipairs(r.actors)do s.active.participants[#s.active.participants+1]={id=a.id,identity=a.identity,label=a.label,motionStage=a.motionStage,motionRequests=a.motionRequests,lastMotion=a.lastMotion,lastEnd=a.lastEnd,roleEndProof=a.roleEndProof,neutralEndProof=a.neutralEndProof,neutralEntry=a.neutralEntry,neutralSeq=a.neutralSeq,neutralAlias=a.neutralAlias,neutralDeadline=a.neutralDeadline,neutralEndCount=a.neutralEndCount,neutralHistory=a.neutralHistory,observedPosition=a.observedPosition,neutralOrigin=a.neutralOrigin,neutralStationAnchor=a.neutralStationAnchor,neutralDisplacement=a.neutralDisplacement,neutralVertical=a.neutralVertical,neutralPositionDelta=a.neutralPositionDelta,expectedNeutralAnchor=a.expectedNeutralAnchor,requestedExpectedAnchor=a.requestedExpectedAnchor,calibrationGetupStart=a.calibrationGetupStart,movementTrace=r.movementTrace and r.movementTrace.Snapshot(a)or nil,role=a.pair and(a.pair.initiator==a.id and "initiator"or "receiver")or nil}end
++   for _,a in ipairs(r.actors)do s.active.participants[#s.active.participants+1]={id=a.id,identity=a.identity,label=a.label,requestedStanceHeading=a.stanceHeading,requestedContactHeading=a.pair and a.pair.heading,motionStage=a.motionStage,motionRequests=a.motionRequests,lastMotion=a.lastMotion,lastEnd=a.lastEnd,roleEndProof=a.roleEndProof,neutralEndProof=a.neutralEndProof,neutralEntry=a.neutralEntry,neutralSeq=a.neutralSeq,neutralAlias=a.neutralAlias,neutralDeadline=a.neutralDeadline,neutralEndCount=a.neutralEndCount,neutralHistory=a.neutralHistory,observedPosition=a.observedPosition,neutralOrigin=a.neutralOrigin,neutralStationAnchor=a.neutralStationAnchor,neutralDisplacement=a.neutralDisplacement,neutralVertical=a.neutralVertical,neutralPositionDelta=a.neutralPositionDelta,expectedNeutralAnchor=a.expectedNeutralAnchor,requestedExpectedAnchor=a.requestedExpectedAnchor,calibrationGetupStart=a.calibrationGetupStart,movementTrace=r.movementTrace and r.movementTrace.Snapshot(a)or nil,role=a.pair and(a.pair.initiator==a.id and "initiator"or "receiver")or nil}end
+   end
+   return s
+  end

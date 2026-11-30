@@ -1,0 +1,116 @@
+--- a/core/GameDir/mod/modules/NpcLife.lua
++++ b/core/GameDir/mod/modules/NpcLife.lua
+@@ -148,6 +148,7 @@
+ end
+ -- Private Command 1 fixture test. Start only after an observed doorway arrival.
+ local showerFixtureTrial
++local showerVisitNumber=0
+ local function showerContextReady()
+  return vars.missionCode==30050 and gvars.usingNormalMissionSlot==true
+   and MotherBaseStage.GetCurrentCluster()==0 and MotherBaseStage.GetCurrentLayout()==3
+@@ -156,6 +157,15 @@
+ local function sameShowerVisitor(trial)
+  local actor=world and world.actors[trial.actor]
+  if actor and actor.name==trial.name and actor.nativeStaffId==trial.staff then return actor end
++end
++local function freeShowerVisitor(actor)
++ if not actor or actor.activityOwner then return false end
++ local provider=NpcSoldiers and NpcSoldiers.GetNativeInfo()[actor.id]
++ return provider~=nil and not provider.activityOwner
++end
++local function sameNativeShowerStaff(actor)
++ local ok,staff=pcall(GameObject.SendCommand,actor.id,{id="GetStaffId"})
++ return ok and staff==actor.nativeStaffId
+ end
+ local function finishShowerFixtureTrial(reason,now,canControl)
+  local trial=showerFixtureTrial
+@@ -168,19 +178,24 @@
+   trial.listener=nil
+  end
+  local actor=sameShowerVisitor(trial)
+- if canControl and actor then
+-  if trial.playAttempted and not trial.correlatedEnd then
++ local facility=world and world.facilities.shower
++ if canControl and actor and not actor.activityOwner and actor.state=="FACILITY_USE" and actor.phase=="fixture_motion"
++  and actor.facility=="shower" and facility and facility.users[1]==trial.actor then
++  local stillOwns=freeShowerVisitor(actor) and sameNativeShowerStaff(actor)
++  if stillOwns and trial.playAttempted and not trial.correlatedEnd then
+    trial.cancelReturned=pcall(GameObject.SendCommand,actor.id,{id="SpecialAction",action="PlayMotion",isDisable=true})
+   end
+   local actions=core.EndShowerFixtureVisit(world,actor.id,actor.name,now)
+-  apply(actions,now)
+-  trial.returnRequested=#actions>0
++  if stillOwns then apply(actions,now) end
++  trial.returnRequested=stillOwns and #actions>0 or false
++  trial.bookingReleased=#actions>0
+  end
+  nextPublish=0
+ end
+ function this.BeginShowerFixtureTrial(now)
+  now=now or lastNow
+- assert(world and showerContextReady() and not showerFixtureTrial,"fresh ordinary Command 1 fixture trial required")
++ assert(world and showerContextReady() and not (showerFixtureTrial and showerFixtureTrial.active),
++  "another shower visit is active or the Command 1 fixture is unavailable")
+  assert(not world.group and not world.assemblyReservation and (world.externalActivities or 0)==0 and not servicePilot,
+   "finish the current shared activity")
+  local training=cqcTraining and cqcTraining.Snapshot()
+@@ -188,17 +203,26 @@
+  local facility=assert(world.facilities.shower)
+  assert(facility.config.fixtureBinding=="doorway_only" and not facility.blocked,"unblocked shower doorway required")
+  local actor=assert(world.actors[assert(facility.users[1],"no actor at the doorway")])
+- local observation=assert(actor.observation)
++ local arrived=assert(actor.observation)
+  local entry=assert(facility.config.entry)
+- assert(actor.state=="FACILITY_USE" and actor.phase=="using" and actor.facility=="shower"
+-  and actor.role=="soldier" and actor.pilotEligible and actor.nativeStaffId and observation.real==true
+-  and observation.available==true and observation.alive~=false,"ordinary soldier at the shower doorway required")
++ assert(actor.state=="FACILITY_USE" and actor.phase=="using" and actor.held and actor.facility=="shower"
++  and actor.role=="soldier" and actor.pilotEligible and actor.nativeStaffId and freeShowerVisitor(actor)
++  and arrived.real==true and arrived.available==true and arrived.alive~=false,
++  "ordinary soldier at the shower doorway required")
++ assert(sameNativeShowerStaff(actor),"shower visitor identity changed")
++ local position=assert(GameObject.SendCommand(actor.id,{id="GetPosition"}),"shower visitor position unavailable")
++ local observation={x=position:GetX(),y=position:GetY(),z=position:GetZ()}
+  local dx,dz=observation.x-entry.x,observation.z-entry.z
+  assert(dx*dx+dz*dz<.42^2 and math.abs(observation.y-entry.y)<.4,"observed doorway arrival required")
++ local mx,my,mz=observation.x-arrived.x,observation.y-arrived.y,observation.z-arrived.z
++ assert(mx*mx+my*my+mz*mz<=.05^2,"shower visitor is still moving at the doorway")
+  local observer=assert(loadfile(InfCore.paths.mod.."nlab/NativeMotionObserver.lua"))()
+  local path="/Assets/tpp/motion/SI_game/fani/bodies/snap/snapswer/snapswer_s.gani"
++ showerVisitNumber=showerVisitNumber+1
+  local trial={actor=actor.id,name=actor.name,staff=actor.nativeStaffId,active=true,start=now,deadline=now+12,
+-  path=path,command=InfCore.StrCode32("nlab_c1_shower_fixture_trial"),anchor={x=entry.x,y=entry.y,z=entry.z},
++  path=path,visit=showerVisitNumber,command=InfCore.StrCode32("nlab_c1_shower_fixture_trial_"..showerVisitNumber),
++  doorway={x=entry.x,y=entry.y,z=entry.z},
++  anchor={x=observation.x,y=observation.y,z=observation.z},placement="actor_local",
+   observed={x=observation.x,y=observation.y,z=observation.z},samples={}}
+  showerFixtureTrial=trial
+  actor.phase="fixture_motion"
+@@ -223,7 +247,7 @@
+   trial.playAttempted=true
+   local reply=GameObject.SendCommand(trial.actor,{id="SpecialAction",action="PlayMotion",path=path,
+    autoFinish=true,override=true,enableFinishInterrupted=true,enableMessage=true,enableGravity=true,
+-   enableCollision=true,startPos=Vector3(entry.x,entry.y,entry.z),startRot=entry.yaw,
++   enableCollision=true,
+    commandId=trial.command,startFrame=0,interpFrame=0})
+   trial.replyType=type(reply)
+  end)
+@@ -247,7 +271,7 @@
+  end
+  local facility=world.facilities.shower
+  local valid=showerContextReady()
+- if not valid or not actor or not o or o.real~=true or o.alive==false or trial.interrupted
++ if not valid or not freeShowerVisitor(actor) or not o or o.real~=true or o.alive==false or trial.interrupted
+   or not facility or facility.users[1]~=trial.actor or actor.phase~="fixture_motion" then
+   finishShowerFixtureTrial("visitor or fixture interrupted",now,valid)
+  elseif trial.correlatedEnd then
+@@ -442,6 +466,9 @@
+    available=not(ok and busy)
+   end
+  end
++ if not available and showerFixtureTrial and showerFixtureTrial.active then
++  finishShowerFixtureTrial("player at the shower",now,true)
++ end
+  local clock=TppClock.GetTime("number")
+  local bells=core.ScheduledMusters(world,clock)
+  local deferMuster=false

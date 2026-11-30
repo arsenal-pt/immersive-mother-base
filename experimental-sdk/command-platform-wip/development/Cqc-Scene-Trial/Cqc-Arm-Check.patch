@@ -1,0 +1,219 @@
+--- a/core/GameDir/mod/nlab/CqcTrainingPlan.lua
++++ b/core/GameDir/mod/nlab/CqcTrainingPlan.lua
+@@ -13,6 +13,20 @@
+   "CQC stance marks must have finite planar coordinates")
+  assert(dx ~= 0 or dz ~= 0, "CQC stance marks coincide")
+  return math.atan2(dx, dz)
++end
++
++-- Source-frame 402 root difference of the feed relative to the checker.
++-- Rotate the whole pair into the station frame and retain its recorded spacing.
++function M.ArmCheckMarks(first, second)
++ local dx, dy, dz = 0.6498551964759827, -0.0006781816482543945, 0.9601704478263855
++ local yaw = M.StanceHeading(first,second) - math.atan2(dx,dz)
++ yaw = math.atan2(math.sin(yaw), math.cos(yaw))
++ local x = math.cos(yaw)*dx + math.sin(yaw)*dz
++ local z = math.cos(yaw)*dz - math.sin(yaw)*dx
++ local checker = {x=(first.x+second.x-x)/2, y=(first.y+second.y)/2, z=(first.z+second.z-z)/2}
++ local feeder = {x=checker.x+x, y=checker.y+dy, z=checker.z+z}
++ return {common=checker,neutral=feeder,heading=yaw,
++  initiatorHeading=M.StanceHeading(checker,feeder),receiverHeading=M.StanceHeading(feeder,checker)}
+ end
+ 
+ function M.Build(pairPlanner,actors,mode,options)
+--- a/core/GameDir/mod/modules/NpcLife.lua
++++ b/core/GameDir/mod/modules/NpcLife.lua
+@@ -287,9 +287,11 @@
+  if command=="ih_staff_release"then assert(NpcIHStaff,"IH staff adapter missing");NpcIHStaff.ReleasePilot();nextPublish=0;return end
+  local ihRole=command:match("^ih_staff_pilot_([a-z_]+)$")
+  if ihRole then assert(NpcIHStaff,"IH staff adapter missing");NpcIHStaff.StartPilot(ihRole,now);nextPublish=0;return end
+- if command=="cqc"or command=="cqc_verify"or command=="cqc_four"then
++ if command=="cqc"or command=="cqc_verify"or command=="cqc_four"or command=="cqc_arm_check"then
+   local roster,observations=registryApi.Collect(registry)
+-  cqcTraining.Start(roster,observations,command=="cqc_four"and 4 or 6,command=="cqc_verify",command~="cqc_verify")
++  local scene=command=="cqc_arm_check" and "arm_check" or nil
++  local count=(command=="cqc_four" or scene) and 4 or 6
++  cqcTraining.Start(roster,observations,count,command=="cqc_verify",command~="cqc_verify",scene)
+   nextPublish=0;return
+  elseif command=="cqc_stop"then cqcTraining.Stop("manual cancellation");nextPublish=0;return
+  elseif command=="cqc_auto"then cqcTraining.ToggleAutomatic();nextPublish=0;return end
+--- a/core/GameDir/mod/nlab/CqcDrillSession.lua
++++ b/core/GameDir/mod/nlab/CqcDrillSession.lua
+@@ -53,7 +53,9 @@
+   if session.state=="FINISHED"or session.state=="INTERRUPTED"then return #session.cleanupErrors==0 end
+   if reason=="complete"and not(session.trainingEnded and session.trainingDeadline
+    and session.trainingEnded>=session.trainingDeadline and session.completedCycles>=1)then reason="premature completion"end
+-  session.state=reason=="complete"and"FINISHED"or"INTERRUPTED";session.reason=reason
++  local rehearsed=reason=="rehearsal complete" and config.singleRehearsal==true
++   and session.completedRounds==1 and session.trainingEnded~=nil
++  session.state=(reason=="complete" or rehearsed) and "FINISHED" or "INTERRUPTED";session.reason=reason
+   for _,a in ipairs(actors)do
+    local l=session.leases[a.id]
+    if l and l.touched then
+@@ -139,7 +141,9 @@
+    else
+     session.completedRounds=session.completedRounds+1
+     session.completedCycles=math.floor(session.completedRounds/#plan.rounds)
+-    if now>=session.trainingDeadline and session.completedCycles>=1 then
++    if config.singleRehearsal then
++     session.trainingEnded=now;session.Stop("rehearsal complete")
++    elseif now>=session.trainingDeadline and session.completedCycles>=1 then
+      session.trainingEnded=now;session.Stop("complete")
+     else session.state="RESTING";session.restUntil=now+restSeconds end
+    end
+--- a/core/GameDir/mod/nlab/NativeCqcTraining.lua
++++ b/core/GameDir/mod/nlab/NativeCqcTraining.lua
+@@ -1,5 +1,5 @@
+ -- Ambient native CQC rehearsal. No player/camera/pad calls, attacks, spawns or forced realization.
+-local M={version="0.2.8-partner-facing"}
++local M={version="0.2.9-scene-rehearsal"}
+ function M.Create(core,world,layout,soldiers,proof)
+  local root=InfCore.paths.mod.."nlab/"
+  local policy=assert(loadfile(root.."CqcRosterPolicy.lua"))()
+@@ -14,6 +14,9 @@
+  -- ROOT-SELECTED EXPERIMENT: Fox-local translation is hypothesized native at heading zero.
+  -- These stored components are not source-verified native world transforms or floor proof.
+  assert(not roleCalibration or(aliasTrial and paired and proof.calibrationContactHeading==0),"role calibration requires paired aliases and exactly zero contact heading")
++ local armPaths={
++  initiator="/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_p51_010060_dd_check.gani",
++  receiver="/Assets/tpp/motion/SI_game/fani/bodies/nlab/nlab_p51_010060_dd_feed.gani"}
+  local receiverGetupDelta={x=-0.17362797260284424,y=0.0,z=1.0863455440849066}
+  local receiverNeutralDelta={x=-0.17362592122731257,y=0.0,z=1.0863476799495402}
+  local function copyPoint(p)return{x=p.x,y=p.y,z=p.z}end
+@@ -239,6 +242,9 @@
+    completedCycles=r.session.completedCycles,trainingStarted=r.session.trainingStarted,trainingEnded=r.session.trainingEnded,
+    ended=raw(),cleanupComplete=#r.session.cleanupErrors==0,cleanupErrors=r.session.cleanupErrors,mode=mode,assemblyMoves=r.assemblyMoves,roleExchangeRequests=r.roleExchangeRequests,fixedPartners=true,
+    validationOnly=r.validation,contactThrows=paired,nativeAttacks=false,motionFailure=r.motionFailure,terminalReadiness=r.terminalReadiness}
++  if r.scene then
++   last.rehearsal={technique=r.scene,ends=r.sceneEnds,finished=last.state=="FINISHED" and last.cleanupComplete}
++  end
+   for _,a in ipairs(r.actors)do
+    last.participants[#last.participants+1]={id=a.id,identity=a.identity,label=a.label,assemblyDispatch=copyDispatch(a.assemblyDispatch)}
+    if r.movementTrace then last.participants[#last.participants].movementTrace=r.movementTrace.Snapshot(a)end
+@@ -264,7 +270,9 @@
+  end
+  local readiness
+  local nextReadiness=0
+- function api.Start(roster,observations,limit,validation,manual)
++ function api.Start(roster,observations,limit,validation,manual,scene)
++  assert(scene==nil or (scene=="arm_check" and limit==4 and manual==true and validation~=true
++   and roleCalibration and aliasTrial and paired),"scene rehearsal requires the manual calibrated four")
+   assert(not world.assemblyReservation,"IH inspection reserves the assembly pad")
+   local prepare=manual==true and validation~=true
+   local reviewControl=manual==true and type(NpcLife)=="table"and NpcLife._CqcArrivalReview or nil
+@@ -300,7 +308,7 @@
+   end
+   api.serial=api.serial+1
+   local epoch="cqc_"..tostring(math.floor(raw()*1000)).."_"..api.serial
+-  local r={actors=selected,byId={},epoch=epoch,events=0,validation=validation==true,pairs={}}
++  local r={actors=selected,byId={},epoch=epoch,events=0,validation=validation==true,pairs={},scene=scene,sceneEnds=scene and {} or nil}
+   for _,a in ipairs(selected)do
+    a.logicalActor=world.actors[a.id];a.staff=a.logicalActor.nativeStaffId;a.info=soldiers.GetNativeInfo()[a.id]
+    assert(a.info and not a.info.activityOwner,"native actor already reserved");r.byId[a.id]=a
+@@ -345,9 +353,15 @@
+    local supported=math.abs(p.y-site.y)<.4 and(p.x-site.x)^2+(p.z-site.z)^2<1600
+    -- Capture may begin upstairs; alignment still requires the surveyed ground deck.
+    if phase=="capture"and not a.info.activityOwner then supported=true end
++   if r.scene and phase~="capture" and (actor~=a.logicalActor or a.info.activityOwner~=epoch
++    or actor.activityOwner~=epoch or not a.info.lifeControlled) then return nil end
+    if a.info.activityOwner and actor.activityOwner~=epoch then return nil end
+    local target=a.target
+    local aligned=paired and a.prepared==true or not paired and target and(p.x-target.x)^2+(p.z-target.z)^2<.25 and math.abs(p.y-target.y)<.25
++   if r.scene and phase=="align" then
++    aligned=aligned and supported and matchingPrepareEnd(r,a) and target~=nil
++     and (p.x-target.x)^2+(p.z-target.z)^2<.25 and math.abs(p.y-target.y)<.25
++   end
+    if paired and a.roleExchangeRound==r.session.roundSerial then
+     -- An earlier prepare/end cannot substitute for the current owned role arrival.
+     local matchingEnd=matchingPrepareEnd(r,a)
+@@ -362,7 +376,7 @@
+     entry.observedPosition=copyPoint(p)
+    end
+    local result={identity=identity,available=allowed,supported=supported or(phase=="align"and not a.played),
+-    aligned=aligned==true,recovered=a.ended==true and supported and(not aliasTrial or(entry and entry.confirmed==true))}
++    aligned=aligned==true,recovered=a.ended==true and supported and(r.scene~=nil or not aliasTrial or(entry and entry.confirmed==true))}
+    diagnosticTry(r,completeReadinessObservation,r,a,phase,p,target,result,supported)
+    return result
+   end
+@@ -466,7 +480,15 @@
+     assert(station.first==first and station.second==second,"training partners or station changed")
+     local active={initiator=pair.initiator,receiver=pair.receiver,anchor=station.anchor,
+      heading=roleCalibration and proof.calibrationContactHeading or origin.yaw*math.pi/180+(pair.reverse and math.pi or 0),slot=slot,reverse=pair.reverse}
+-    assert(not roleCalibration or active.heading==0,"nonzero heading is outside this calibration")
++    local planned=calibrationSites[slot]
++    if r.scene then
++     local firstMark,secondMark=planned.common,planned.neutral
++     if pair.reverse then firstMark,secondMark=secondMark,firstMark end
++     planned=formation.ArmCheckMarks(firstMark,secondMark)
++     active.anchor,active.heading=planned.common,planned.heading
++    else
++     assert(not roleCalibration or active.heading==0,"nonzero heading is outside this calibration")
++    end
+     r.pairs[slot]=active
+     for index,id in ipairs({station.first,station.second})do
+      local a=r.byId[id]
+@@ -474,15 +496,17 @@
+      a.target=assert(siteConfig.formations["2"][targetIndex])
+      if roleCalibration then
+       local target={};for key,value in next,a.target do target[key]=value end
+-      local planned=assert(calibrationSites[slot]);local point=targetIndex==1 and planned.common or planned.getup
++      local point
++      if r.scene then point=id==pair.initiator and planned.common or planned.neutral
++      else point=targetIndex==1 and planned.common or planned.getup end
+       target.x,target.y,target.z=point.x,point.y,point.z;a.target=target
+      end
+      a.ended=false;a.played=false;a.prepared=not firstAssembly and not exchange;a.prepareEndProof=nil;a.roleExchangeRound=exchange and r.session.roundSerial or nil;a.motionStage=nil;a.pair=active;a.roleEndProof=nil;a.neutralSeq=0;a.neutralCommand=nil;a.neutralPath=nil;a.neutralEndProof=nil;a.neutralOrigin=nil;a.neutralStationAnchor=nil;a.neutralDisplacement=nil;a.neutralVertical=nil;a.neutralPositionDelta=nil;a.calibrationGetupStart=nil;a.expectedNeutralAnchor=nil;a.requestedExpectedAnchor=nil;a.neutralEntry=nil;a.neutralEntryMotion=nil
+      if roleCalibration then
+-      local planned=assert(calibrationSites[slot]);local receiver=a.id==pair.receiver
++      local receiver=a.id==pair.receiver
+       -- Facing belongs to this role's mark. Paired contact and get-up keep their authored frame.
+       a.stanceHeading = receiver and planned.receiverHeading or planned.initiatorHeading
+-      a.calibrationGetupStart=copyPoint(receiver and planned.getup or planned.common)
++      if not r.scene then a.calibrationGetupStart=copyPoint(receiver and planned.getup or planned.common) end
+       a.expectedNeutralAnchor=copyPoint(receiver and planned.neutral or planned.common)
+      end
+      a.alignCommand=InfCore.StrCode32(epoch..":align:"..r.session.roundSerial..":"..a.id)
+@@ -530,7 +554,7 @@
+      a.settleCommand=InfCore.StrCode32(epoch..":settle:"..r.session.roundSerial..":"..a.id)
+    setPhase(r,"practising")
+    -- Paired body playback has no damage, native attacks, player camera or pad commands.
+-   request(a,{id="SpecialAction",action="PlayMotion",path=paired and role=="receiver"and proof.receiverPath or proof.techniquePath,
++   request(a,{id="SpecialAction",action="PlayMotion",path=r.scene and armPaths[role] or paired and role=="receiver"and proof.receiverPath or proof.techniquePath,
+      startPos=paired and Vector3(a.pair.anchor.x,a.pair.anchor.y,a.pair.anchor.z)or nil,
+      startRot=paired and a.pair.heading or nil,autoFinish=not paired,override=true,enableMessage=true,enableFinishInterrupted=false,
+     enableGravity=false,enableCollision=false,interpFrame=0,startFrame=0,commandId=command})
+@@ -606,7 +630,7 @@
+   local planner={Build=function(actors,mode)return formation.Build(pairs,actors,mode)end}
+   r.session=drill.New(planner,selected,port,{drillId=epoch,motionMode=mode,pairedPlaybackVerified=paired,
+    techniquePlaybackVerified=proof.techniquePlaybackVerified==true,reversibleOwnershipVerified=proof.reversibleOwnershipVerified==true,
+-   clockKind="monotonic-real-seconds",layoutMode="parallel",initialAlignSeconds=r.arrivalReview and 12 or 180,alignSeconds=12,playSeconds=12,restSeconds=0,
++   singleRehearsal=r.scene~=nil,clockKind="monotonic-real-seconds",layoutMode="parallel",initialAlignSeconds=r.arrivalReview and 12 or 180,alignSeconds=12,playSeconds=12,restSeconds=0,
+    trainingSeconds=300,totalSeconds=1200})
+   local originalStop=r.session.Stop
+   r.session.Stop=function(reason)
+@@ -627,6 +651,16 @@
+      if command==a.alignCommand and a.motionStage=="prepare"then
+       a.prepareEndProof={epoch=r.epoch,round=r.session.roundSerial,commandId=command,stage="prepare",receivedAt=a.lastEnd.receivedAt}
+       a.prepared=true;r.events=r.events+1
++     elseif r.scene and a.played and command==a.command then
++      local role=a.pair.initiator==id and "initiator" or "receiver"
++      local motion=a.lastMotion
++      if not a.ended and motion and not motion.disabled and motion.commandId==command
++       and motion.path==armPaths[role] and a.lastEnd.receivedAt>=motion.sentAt
++       and a.lastEnd.receivedAt<r.session.phaseDeadline and r.session.OnEnd(id,command) then
++       a.ended=true;a.motionStage="scene_ended";r.events=r.events+1
++       r.sceneEnds[#r.sceneEnds+1]={id=id,staff=a.staff,identity=a.identity,slot=a.pair.slot,role=role,
++        path=motion.path,commandId=command,sentAt=motion.sentAt,receivedAt=a.lastEnd.receivedAt}
++      end
+      elseif command==a.command and a.motionStage=="receive"then
+       a.motionStage="recovery_pending";a.recoveryAfter=raw()+.15;r.events=r.events+1
+      elseif aliasTrial and command==a.neutralCommand and a.motionStage=="neutral"then
+@@ -824,7 +858,7 @@
+    label=roleCalibration and "Paired CQC with partner-facing stance"or aliasTrial and "CQC unarmed idle alias trial (native acceptance pending)"or paired and "Paired CQC practice (animation only)"or "CQC technique practice (no contact throws)",minimumSeconds=300,debugProfile="cqc-fast-feedback-r2-20261103",debugAlignSeconds=12,debugRestSeconds=0,debugRequiresExternalFiniteStop=true,clock="real seconds",fixedPartners=true,fixedStations=true,manualPreparesRoutine=true,lastOwnershipTest=api.lastOwnershipTest,nextAutomatic=api.nextAutomatic,
+    scope="Current streamed Command platform soldiers; new eligible staff join the next cohort",last=last,history=api.history,manualFourReadiness=readiness}
+   if run then local r=run;local d=r.session
+-   s.active={state=d.state,participants={},round=d.round,completedRounds=d.completedRounds,completedCycles=d.completedCycles,
++   s.active={state=d.state,rehearsal=r.scene,sceneEnds=r.sceneEnds,participants={},round=d.round,completedRounds=d.completedRounds,completedCycles=d.completedCycles,
+     trainingStarted=d.trainingStarted,deadline=d.trainingDeadline,remaining=d.trainingDeadline and math.max(0,d.trainingDeadline-raw())or nil,
+     phaseDeadline=d.phaseDeadline,assemblyMoves=r.assemblyMoves,roleExchangePreparations=r.roleExchangePreparations,stations={},events=r.events,validationOnly=r.validation,epoch=r.epoch}
+    for slot,station in ipairs(r.stations or{})do s.active.stations[#s.active.stations+1]={slot=slot,first=station.first,second=station.second,anchor=station.anchor}end

@@ -1,0 +1,7 @@
+Immersive Mother Base WIP update
+
+The latest work has been focused on CQC training and making the soldiers’ routines more convincing. On Command Platform 1, two independent pairs now perform standing strikes, arm checks, grounded counters and weapon-counter animations. All four drill types have completed four rounds and two full role cycles per pair in game, including walking back into position and returning to normal duties.
+
+There’s also a consolidated Immersive Mother Base menu, direct drill selection and an optional training camera. The browser workspace brings live soldier cards, assignments and destinations together with the floor planner and Snake’s position. Daily schedules and automatic enrollment of newly recruited soldiers have also been tested in game.
+
+This is still a WIP. Facing, contact and footwork are getting further polish, kick-sparring recovery still needs fixing, and the shower/sick-call queues, shooting ranges and wider platform rollout remain on the v1.0 roadmap. The clip uses existing gameplay from the current testing work.
