@@ -2,7 +2,7 @@
   "date": "2026-11-30",
   "sourceSyntax": {
     "lua51": 81,
-    "python": 531,
+    "python": 533,
     "javascript": 3
   },
   "offlineChecks": {

@@ -2756,7 +2756,7 @@
       "bytes": 84
     },
     "experimental-sdk/command-platform-wip/verification.json": {
-      "sha256": "84926d88b96d7e947c8a183f8aa89cff802f363631d18183e74d5e9899081182",
+      "sha256": "90db3e0cd11cdbd97e25ccd9c51a17337a6648dfffbf842781946b93533844d5",
       "bytes": 634
     },
     "companion/floor-planner-wip/Build-Counter-Station-References.py": {
@@ -2780,8 +2780,8 @@
       "bytes": 152
     },
     "companion/floor-planner-wip/README.md": {
-      "sha256": "4c1bb23503db8cbb27ee6b36382e36023530fa3408db7f8f5ba20b1a17b05796",
-      "bytes": 1696
+      "sha256": "0d700f0681e9f7b665d7947b20dc3bb291c64833d25325b8e6cb748044aced42",
+      "bytes": 2622
     },
     "companion/floor-planner-wip/Run-Planner-Owned.py": {
       "sha256": "417f50d6efa423b20fb2aeba0d31e14c6306f925b9ba2c9468777292bda84640",
@@ -2874,6 +2874,18 @@
     "media/showcase/20261130-wip/wip-update.mp4": {
       "sha256": "48fa3f6e20bcd635b291c5002c72471ce1923b7b36868791d7be72158da36ea7",
       "bytes": 2418706
+    },
+    "companion/floor-planner-wip/Geometry/Build-Planner-Geometry.py": {
+      "sha256": "0e369937d177fc7a9791b1e2ef39d342195d1dfebc26b1c02473586655ab3b32",
+      "bytes": 13145
+    },
+    "companion/floor-planner-wip/Geometry/Extract-Saved-Nav-Planes.py": {
+      "sha256": "4771e19f817151cfc3d1de5c4895be2181936ac4f2915aefc1114e5455d23be9",
+      "bytes": 5504
+    },
+    "companion/floor-planner-wip/Geometry/Navigation-Research.md": {
+      "sha256": "0fb699909374a742ad857ffb02a0afcb20c30ed037cff90c9d126e01508e805c",
+      "bytes": 15050
     }
   }
 }
