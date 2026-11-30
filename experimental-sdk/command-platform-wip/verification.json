@@ -27,5 +27,22 @@
   },
   "nativeGameplay": "Existing per-drill results are recorded in gameplay-status.json",
   "publicCredentialScan": "passed",
-  "newNativeAssetFiles": 0
+  "newNativeAssetFiles": 0,
+  "planningUpdate": {
+    "date": "2026-11-30",
+    "existingIdeasRetained": 29,
+    "ideaCount": 34,
+    "diningExpansion": "IDEA-019",
+    "newIdeas": [
+      "IDEA-030",
+      "IDEA-031",
+      "IDEA-032",
+      "IDEA-033",
+      "IDEA-034"
+    ],
+    "linkedFutureTasks": 6,
+    "releaseGrouping": "proposed",
+    "v1Scope": "retained",
+    "executionGoal": "paused"
+  }
 }

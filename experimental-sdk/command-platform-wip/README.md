@@ -9,6 +9,7 @@ This is the Immersive Mother Base work in progress as of November 30, 2026. Arse
 - `development/Current-Command1` contains the latest standing-partner orientation and return-walk controller, its exact movement patch, route-entrance builder and focused fixtures.
 - [The planner source](../../companion/floor-planner-wip/README.md) contains the current combined planner and live-roster workspace implementation.
 - [The full roadmap](ROADMAP.md) retains the requested v1.0 scope across all departments and construction variants.
+- [The long-term roadmap](Long-Term-Roadmap.md) retains the earlier ideas, new post-v1.0 plans and version completion criteria.
 - [The short WIP video](../../media/showcase/20261130-wip/wip-update.mp4) and [post text](../../media/showcase/20261130-wip/post.txt) show the November gameplay work.
 
 The runtime depends on the existing local scene-resource build, registered walking routes and upstream Infinite Heaven/IHHook. The build scripts read separately owned local resources. Source motion paths and resource hashes are retained so a developer can trace the bindings. Obtain game content from your own installation and follow the builders' input checks. Development tools currently contain the tested workstation paths and private receipt requirements. They need corresponding local inputs and path configuration for another machine. Use [INSTALL.md](../../INSTALL.md) for the published alpha installer.

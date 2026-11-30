@@ -2656,8 +2656,8 @@
       "bytes": 2144
     },
     "experimental-sdk/command-platform-wip/README.md": {
-      "sha256": "28b435173e681b1d7302b1ec9156341d7198d2db1afbcd068546ca5ecd1b9660",
-      "bytes": 4277
+      "sha256": "226f671368a414715d897941d1832110b0114a2966148a6c40ad87748b8b3ce1",
+      "bytes": 4406
     },
     "experimental-sdk/command-platform-wip/ROADMAP.md": {
       "sha256": "0b8c3d7ad755d44762a47be6ac1d9df160b2ee1b900811976a62cfbf56a1e86b",
@@ -2756,8 +2756,8 @@
       "bytes": 84
     },
     "experimental-sdk/command-platform-wip/verification.json": {
-      "sha256": "90db3e0cd11cdbd97e25ccd9c51a17337a6648dfffbf842781946b93533844d5",
-      "bytes": 634
+      "sha256": "d040c9927f341c31312f19ea2355f61623ce8e8238514844e11a4c3e909409de",
+      "bytes": 1027
     },
     "companion/floor-planner-wip/Build-Counter-Station-References.py": {
       "sha256": "81442e609437f23033bfcbb82e45aa9cc9f5927bf7c70492197e35699dff77ac",
@@ -2886,6 +2886,14 @@
     "companion/floor-planner-wip/Geometry/Navigation-Research.md": {
       "sha256": "0fb699909374a742ad857ffb02a0afcb20c30ed037cff90c9d126e01508e805c",
       "bytes": 15050
+    },
+    "experimental-sdk/command-platform-wip/Long-Term-Roadmap.md": {
+      "sha256": "217c124adef8457cd08b0ec7a9749e93e53f7c19cf7ddc7af5752882dc41a68d",
+      "bytes": 23035
+    },
+    "experimental-sdk/command-platform-wip/Parked-Simulation-Ideas.json": {
+      "sha256": "d601f3b3e570f40209d60918434a966f921a8b32626b220aa3c48119bc0c4a30",
+      "bytes": 11419
     }
   }
 }

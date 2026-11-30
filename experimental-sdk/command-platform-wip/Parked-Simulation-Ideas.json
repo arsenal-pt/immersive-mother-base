@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "updated": "2026-10-09",
+  "status": "parked-by-user",
+  "scope": "Ideas only; stock animation/audio names are candidates requiring discovery and native compatibility evidence.",
+  "roomCreationAuthorized": false,
+  "ideas": [
+    {
+      "id": "IDEA-001",
+      "title": "Toxic CQC Loop",
+      "description": "Combat-platform fight circles, stock enemy hand-to-hand sparring and compatible crowd-cheering audio.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-002",
+      "title": "Sick Bay Congestion",
+      "description": "Low-health or deployment-returning staff seek Medical; injured sitting/leaning candidates.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-003",
+      "title": "Post-Traumatic Solitude",
+      "description": "Occasional quiet horizon-watching near safe railings; old Mother Base soldier behavior candidates.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-004",
+      "title": "Disciplinary Standing",
+      "description": "A junior soldier at attention and a senior soldier scolding. Command-room placement requires separately resumed room work.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-005",
+      "title": "Slacker Guard",
+      "description": "Rare patrol detours behind containers or into existing alcoves; standing-sleep or magazine-reading candidates.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-006",
+      "title": "Stink Repulsion",
+      "description": "Coughing/face-cover reactions to Snake's actual foul-odor status.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-007",
+      "title": "Motor Pool Inspection",
+      "description": "Mechanic inspects parked vehicles using compatible crouched repair actions and props.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-008",
+      "title": "Cardboard Box Club",
+      "description": "Very rare staff box hiding, player-triggered exit, salute and compatible Boss response.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-009",
+      "title": "Armory Inventory Check",
+      "description": "Shelf/ammunition inventory actions; locker-room placement depends on usable existing space or later room work.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-010",
+      "title": "Contraband Trading",
+      "description": "Two staff exchange an item/document and react to Snake's proximity.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-011",
+      "title": "Radio Banter Boredom",
+      "description": "Isolated guards use compatible mundane radio audio and Diamond Dogs voice candidates.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-012",
+      "title": "Night-Watch Exhaustion",
+      "description": "Around 03:00, tired guards occasionally yawn, stretch or rub their eyes.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-013",
+      "title": "Helicopter Ground Crew Bravo",
+      "description": "Nearby pad staff react to verified helicopter approach/rotor wash with suitable dust-cover gestures.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-014",
+      "title": "Procedural Saluting Errors",
+      "description": "Rare distracted/tired late salutes or fumbling props, subject to available assets.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-015",
+      "title": "Interactive Wildlife & Mascot Life",
+      "description": "Dogs/birds, feeding, petting or shooing where native entities/actions are supported.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-016",
+      "title": "Dear John Breakdown",
+      "description": "Occasional isolated letter-reading/distress scene with compatible peer responses.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-017",
+      "title": "Realistic Weather Adaptations",
+      "description": "Rain-driven shelter seeking, supply protection and compatible clothing/audio reactions.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-018",
+      "title": "Vehicle Maintenance Realism",
+      "description": "Varied repair stages, difficult bolts, grease, dropped tools and tire handling.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-019",
+      "title": "Mess Hall Rush Hour",
+      "description": "Scheduled meal peaks, queues, seat contention, food complaints or dessert trading; no new room construction now.",
+      "status": "parked",
+      "implementationAuthorized": false,
+      "postV1Planning": {
+        "updated": "2026-11-30",
+        "planningTarget": "v1.1 proposed",
+        "request": "Eating area, interpreted from easting area",
+        "scope": "Recognizable mess/dining space, real eating/drinking, serving queue, usable seats, multiple diners/rotation, cleanup/exit and normal duty return. Extend with meal rush and supported social/staff variations.",
+        "existingCoreMealCoverage": "Retain current basic meal/need-service requirements in their v1.0 tasks.",
+        "task": "MB-POST-DINING-001"
+      }
+    },
+    {
+      "id": "IDEA-020",
+      "title": "Imperfect Janitorial Work",
+      "description": "Detail-duty cleaning variations and distraction when officers are absent.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-021",
+      "title": "Prank Retaliation Loops",
+      "description": "Persistent rare prank/consequence chains involving lockers, boots or helmets.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-022",
+      "title": "Physical Fatigue Scaling",
+      "description": "Deployment fatigue influences gait, posture, treatment and sleep needs after verified deployment data integration.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-023",
+      "title": "Scared Straight Guard",
+      "description": "Player catches a slacker; startling response and a bounded period of heightened vigilance.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-024",
+      "title": "Black Market Trade",
+      "description": "Rare concealed contraband exchange interrupted by an officer/player; related to Contraband Trading.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-025",
+      "title": "Post-Traumatic Nightmares",
+      "description": "Rare night rest disturbances. Barracks placement stays dependent on later usable spaces.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-026",
+      "title": "Hyper-Reactive Stink Radius",
+      "description": "Stronger foul-odor reactions: gagging, collar cover and safe stepping aside; related to Stink Repulsion.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-027",
+      "title": "Overzealous Rookie",
+      "description": "New-recruit gear checks, salute rehearsal and stiff marching where compatible.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-028",
+      "title": "Dynamic Workout Failures",
+      "description": "Occasional workout error and spotter response; requires safe paired actions and suitable equipment.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-029",
+      "title": "Radio Chatter Realism",
+      "description": "Patrol humming/whistling/radio-check and mundane dialogue variations; related to Radio Banter Boredom.",
+      "status": "parked",
+      "implementationAuthorized": false
+    },
+    {
+      "id": "IDEA-030",
+      "title": "Base drones",
+      "description": "Visible drone/UAV base activity with a supported flight circuit, loiter/return and staff/operator or maintenance integration where compatible.",
+      "status": "planned-post-v1.0",
+      "implementationAuthorized": false,
+      "planningTarget": "v1.5 proposed",
+      "source": "User request 2026-11-30"
+    },
+    {
+      "id": "IDEA-031",
+      "title": "Soldiers operating Walker Gears",
+      "description": "Staff approach, mount, operate, park and dismount Walker Gears for supported training or duty, then resume their routines.",
+      "status": "planned-post-v1.0",
+      "implementationAuthorized": false,
+      "planningTarget": "v1.3 proposed",
+      "source": "User request 2026-11-30"
+    },
+    {
+      "id": "IDEA-032",
+      "title": "Soldier-driven vehicles",
+      "description": "Staff drive compatible vehicles for base work, transport or training with boarding, route/stops, parking, exit and duty return.",
+      "status": "planned-post-v1.0",
+      "implementationAuthorized": false,
+      "planningTarget": "v1.2 proposed",
+      "source": "User request 2026-11-30",
+      "relatedIdeas": [
+        "IDEA-007",
+        "IDEA-018"
+      ]
+    },
+    {
+      "id": "IDEA-033",
+      "title": "Helicopter and crew routines",
+      "description": "Supported helicopter approach, landing, service/loading, departure and standby with crew rotations and ground-crew coordination.",
+      "status": "planned-post-v1.0",
+      "implementationAuthorized": false,
+      "planningTarget": "v1.4 proposed",
+      "source": "User request 2026-11-30",
+      "relatedIdeas": [
+        "IDEA-013"
+      ]
+    },
+    {
+      "id": "IDEA-034",
+      "title": "Base security cameras and watch duty",
+      "description": "Security/CCTV camera entities, placements, orientations, supported scan/observation and associated operator/watch routines.",
+      "status": "planned-post-v1.0",
+      "implementationAuthorized": false,
+      "planningTarget": "v1.5 proposed",
+      "source": "User request 2026-11-30",
+      "interpretation": "Cameras interpreted as base CCTV/security. Exact viewing behavior is a design question."
+    }
+  ],
+  "assetCatalogue": {
+    "status": "parked",
+    "idea": "A separate chat and possibly a separate project to catalogue all game assets.",
+    "chatCreated": false,
+    "projectCreated": false,
+    "resumeCondition": "User explicitly resumes asset-catalogue work and chooses scope/destination."
+  },
+  "longTermPlanning": {
+    "updated": "2026-11-30",
+    "roadmap": "Long-Term-Roadmap.md",
+    "originalRegisterDate": "2026-10-09",
+    "originalIdeaCount": 29,
+    "ideaCount": 34,
+    "sourceRecordPolicy": "Original idea wording and historical parking fields are retained. Later CURRENT_CHECKPOINT.md and TASKS.json carry current authorization and native evidence.",
+    "newTopics": "IDEA-030 through IDEA-034; dining extends IDEA-019",
+    "versionTargets": "Proposed release grouping, subject to capability evidence and explicit scope decisions"
+  }
+}

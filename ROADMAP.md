@@ -1,5 +1,9 @@
 # Immersive Mother Base - roadmap
 
+## Long-term direction and post-v1.0 releases
+
+The [long-term roadmap](experimental-sdk/command-platform-wip/Long-Term-Roadmap.md) consolidates the earlier 29 ideas and the new drones, Walker Gear, driving, helicopter, security-camera and eating-area requests. It defines proposed release themes, acceptance criteria and milestone/agent handoff rules. Dining extends the existing mess-hall idea. Existing v1.0 requirements stay in their current acceptance scope.
+
 ## Current development snapshot — November 2026
 
 Follow the [full v1.0 roadmap](experimental-sdk/command-platform-wip/ROADMAP.md) and [native test status](experimental-sdk/command-platform-wip/gameplay-status.json). The immediate priority is clean, partner-facing CQC with natural walk-back resets. Standing strikes, arm checks, grounded counters and weapon-counter animations have completed two native role cycles per station. Kick recovery remains open. Continue the shared planner/roster workspace, actual shower and sick call, scheduled gatherings, placeable shooting targets and construction-aware platform coverage.

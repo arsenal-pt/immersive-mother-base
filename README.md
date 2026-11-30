@@ -1,5 +1,9 @@
 # Immersive Mother Base
 
+## Long-term development
+
+See the [long-term roadmap](experimental-sdk/command-platform-wip/Long-Term-Roadmap.md) for the proposed post-v1.0 release sequence, retained simulation ideas and version completion criteria.
+
 ## November 2026 work in progress
 
 The current [Command Platform source snapshot](experimental-sdk/command-platform-wip/README.md) contains the scene-derived CQC runtime, menu, development tools and native-test status. The [planner workspace source](companion/floor-planner-wip/README.md), [v1.0 development roadmap](experimental-sdk/command-platform-wip/ROADMAP.md) and [37-second progress clip](media/showcase/20261130-wip/wip-update.mp4) are available for review. Four CQC drill types have repeated two-station gameplay passes. Kick recovery, further animation polish, facilities, shooting practice and wider platform coverage remain in development.
